@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/07 17:15:11 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/07 17:31:33 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,11 @@ static bool	read_cub_file(int fd, char **argv)
 	nb_lines = 0;
 	while (true)
 	{
+		nb_lines++;
 		line = get_next_line(fd);
 		if (!line)
 			break ;
 		free(line);
-		nb_lines++;
 	}
 	close(fd);
 	if (open_cub_file(&fd, argv[1]) == 1)
@@ -55,13 +55,17 @@ static bool	read_cub_file(int fd, char **argv)
 		perror("Error: malloc");
 		return (1);
 	}
-	while (true)
+	size_t i;
+	i = 0;
+	while (i < nb_lines)
 	{
-		line = get_next_line(fd);
-		if (!line)
+		res[i] = get_next_line(fd);
+		if (!res[i])
+		{
+			nb_lines = i;
 			break ;
-		ft_printf("%s", line);
-		free(line);
+		}
+		i++;
 		// if (ft_isspace(c) == true)
 		// 	continue ;
 		// if ()
@@ -74,12 +78,13 @@ si c'est un C > sauvegarder les 3 valeurs si elles sont correctes
 si c'est un 1, commencer à parser la map*/
 	}
 	close(fd);
-	// size_t i = 0;
-	// while(i < nb_lines)
-	// {
-	// 	free(res[i]);
-	// 	i++;
-	// }
+	i = 0;
+	while(i < nb_lines)
+	{
+		ft_printf("%s", res[i]);
+		free(res[i]);
+		i++;
+	}
 	free(res);
 	return (0);
 }
