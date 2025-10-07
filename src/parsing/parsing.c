@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/07 18:59:24 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/07 19:12:24 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,10 @@ static bool	read_cub_file(int fd, char *cub)
 	if (open_cub_file(&fd, cub) == 1)
 		return (1);
 	if (alloc_array(nb_lines, &res) == 1)
+	{
+		close(fd);
 		return (1);
+	}
 	fill_array(fd, &nb_lines, &res);
 	close(fd);
 	display_array(res);
