@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+         #
+#    By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/22 09:55:14 by spunyapr          #+#    #+#              #
-#    Updated: 2025/10/03 16:28:19 by spunyapr         ###   ########.fr        #
+#    Updated: 2025/10/07 11:00:16 by spunyapr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 

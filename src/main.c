@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/07 13:31:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/07 15:49:52 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int main(int argc, char **argv)
 {
-    if (parser(argc, argv) == 1)
-        return (1);
+	if (parser(argc, argv) == 1)
+		return (1);
     return (0);
 }
