@@ -6,11 +6,12 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/02 18:00:00 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/07 14:18:10 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "raycasting.h"
+#include "cub3d.h"
+#include <X11/keysym.h>
 
 int handle_input(int keysym, t_data *data)
 {
