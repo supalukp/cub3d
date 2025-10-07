@@ -6,21 +6,11 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 17:37:02 by spunyapr          #+#    #+#             */
-/*   Updated: 2024/12/06 13:52:55 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:13:40 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
-
-size_t	ft_strlen(const char *s)
-{
-	size_t	i;
-
-	i = 0;
-	while (s[i])
-		i++;
-	return (i);
-}
+#include "libft.h"
 
 size_t	ft_printchar(int c)
 {

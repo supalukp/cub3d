@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/07 10:06:07 by rose              #+#    #+#             */
-/*   Updated: 2025/09/23 12:04:57 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:25:25 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,11 @@
 # include <stddef.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <stdarg.h>
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1000000
+# endif
 
 typedef struct s_list
 {
@@ -72,5 +77,23 @@ void				ft_lstclear(t_list **lst, void (*del)(void *));
 void				ft_lstiter(t_list *lst, void (*f)(void *));
 t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 						void (*del)(void *));
+
+char				*split_next_line(char *lines, char *buf, int i);
+char				*get_buf(int fd, int *status, int i);
+char				*get_next_line(int fd);
+void				ft_string_bzero(char *str);
+int					find_char(char *str, char c);
+
+int					ft_printf(const char *format, ...);
+size_t				ft_printchar(int c);
+size_t				ft_printstr(char const *str);
+size_t				ft_printnbr(int n);
+size_t				ft_print_unsigned_nbr(unsigned int n);
+size_t				ft_convert_base(unsigned int n, char *base, int alpha);
+size_t				ft_convert_pointer(unsigned long n, char *base, int alpha);
+size_t				ft_print_ptr(void *ptr);
+char				find_percent(const char *format, int index);
+size_t				call_function(const char *format, int index,\
+	va_list ptr, char percent);
 
 #endif

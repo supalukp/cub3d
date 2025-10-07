@@ -6,11 +6,11 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/13 10:40:08 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/02 17:40:27 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:00:56 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "libft.h"
 
 int	find_char(char *str, char c)
 {
@@ -98,18 +98,18 @@ char	*get_next_line(int fd)
 	if (find_char(st_buf, '\n') > 0)
 	{
 		tmp = ft_strdup(st_buf);
-		ft_bzero(st_buf);
+		ft_string_bzero(st_buf);
 		return (split_next_line(tmp, st_buf, 0));
 	}
 	tmp = get_buf(fd, &status, 0);
 	if (status == -1 || (!tmp && ft_strlen(st_buf) == 0))
-		return (ft_bzero(st_buf), NULL);
+		return (ft_string_bzero(st_buf), NULL);
 	if (!tmp)
 		line = ft_strdup(st_buf);
 	else
 		line = ft_strjoin(st_buf, tmp);
 	if (!line)
 		return (free(tmp), NULL);
-	ft_bzero(st_buf);
+	ft_string_bzero(st_buf);
 	return (free(tmp), split_next_line(line, st_buf, 0));
 }

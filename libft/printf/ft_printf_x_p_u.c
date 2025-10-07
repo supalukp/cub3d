@@ -6,11 +6,11 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:33:06 by spunyapr          #+#    #+#             */
-/*   Updated: 2024/12/06 13:46:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/07 15:11:30 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "libft.h"
 
 size_t	ft_print_unsigned_nbr(unsigned int n)
 {
