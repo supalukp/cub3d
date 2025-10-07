@@ -3,17 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/02 17:37:26 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/07 13:31:55 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int main(void)
+int main(int argc, char **argv)
 {
-    
+    if (parser(argc, argv) == 1)
+        return (1);
     return (0);
 }
