@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/07 16:36:15 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/07 17:15:11 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,32 @@ static bool	open_cub_file(int *fd, char *cub)
 	return (0);
 }
 
-static bool	read_cub_file(int fd)
+static bool	read_cub_file(int fd, char **argv)
 {
 	char *line;
+	char **res;
+	size_t nb_lines;
 
+	if (open_cub_file(&fd, argv[1]) == 1)
+		return (1);
+	nb_lines = 0;
+	while (true)
+	{
+		line = get_next_line(fd);
+		if (!line)
+			break ;
+		free(line);
+		nb_lines++;
+	}
+	close(fd);
+	if (open_cub_file(&fd, argv[1]) == 1)
+		return (1);
+	res = malloc(sizeof(char *) * nb_lines);
+	if (!res)
+	{
+		perror("Error: malloc");
+		return (1);
+	}
 	while (true)
 	{
 		line = get_next_line(fd);
@@ -51,6 +73,14 @@ si c'est un F > sauvegarder les 3 valeurs si elles sont correctes
 si c'est un C > sauvegarder les 3 valeurs si elles sont correctes
 si c'est un 1, commencer à parser la map*/
 	}
+	close(fd);
+	// size_t i = 0;
+	// while(i < nb_lines)
+	// {
+	// 	free(res[i]);
+	// 	i++;
+	// }
+	free(res);
 	return (0);
 }
 
@@ -58,18 +88,13 @@ int	parser(int argc, char **argv)
 {
 	int	fd;
 
+	fd = -1;
 	if (argc <= 1)
 	{
 		write(STDERR_FILENO, "Error: missing .cub file\n", 25);
 		return (1);
 	}
-	if (open_cub_file(&fd, argv[1]) == 1)
+	if (read_cub_file(fd, argv) == 1)
 		return (1);
-	if (read_cub_file(fd) == 1)
-	{	
-		close(fd);
-		return (1);
-	} 
-	close(fd);
 	return (0);
 }
