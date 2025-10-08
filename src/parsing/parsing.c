@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/07 19:20:47 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/08 16:40:19 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,66 +36,72 @@ static bool	get_nb_lines(int fd, size_t *nb_lines)
 	*nb_lines = 0;
 	while (true)
 	{
-		(*nb_lines)++;
 		line = get_next_line(fd);
 		if (!line)
 			break ;
+		(*nb_lines)++;
 		free(line);
 	}
 	return (0);
 }
 
-static bool	alloc_array(size_t nb_lines, char ***res)
+static bool	alloc_array(size_t nb_lines, char ***array)
 {
-	*res = malloc(sizeof(char *) * nb_lines);
-	if (!*res)
+	*array = malloc(sizeof(char *) * (nb_lines + 1));
+	if (!*array)
 	{
 		perror("Error: malloc");
 		return (1);
 	}
+	(*array)[nb_lines] = NULL;
 	return (0);
 }
 
-static void	fill_array(int fd, size_t *nb_lines, char ***res)
+static bool	fill_array(t_map *map, int fd)
 {
 	size_t	i;
 
 	i = 0;
-	while (i < *nb_lines)
+	while (i < map->line)
 	{
-		(*res)[i] = get_next_line(fd);
-		if (!(*res)[i])
+		(map->array)[i] = get_next_line(fd);
+		if (!(map->array)[i])
 			break ;
+		if (i == 0)
+			map->col = ft_strlen((map->array)[i]);
+		else
+		{
+			if (ft_strlen((map->array)[i]) != map->col)
+				return (1);
+		}
 		i++;
 	}
+	(map->array)[map->line] = NULL;
+	return (0);
 }
 
-static bool	read_cub_file(int fd, char *cub)
+static bool	get_map(t_data *data, int fd, char *cub)
 {
-	char	**res;
-	size_t	nb_lines;
-
 	if (open_cub_file(&fd, cub) == 1)
 		return (1);
-	if (get_nb_lines(fd, &nb_lines) == 1)
+	if (get_nb_lines(fd, &data->map.line) == 1)
 		return (1);
 	close(fd);
 	if (open_cub_file(&fd, cub) == 1)
 		return (1);
-	if (alloc_array(nb_lines, &res) == 1)
+	if (alloc_array(data->map.line, &data->map.array) == 1)
 	{
 		close(fd);
 		return (1);
 	}
-	fill_array(fd, &nb_lines, &res);
+	fill_array(&data->map, fd);
 	close(fd);
-	display_array(res);
-	clean_array(res);
 	return (0);
 }
 
 int	parser(int argc, char **argv)
 {
+	t_data data;
 	int	fd;
 
 	fd = -1;
@@ -104,7 +110,9 @@ int	parser(int argc, char **argv)
 		write(STDERR_FILENO, "Error: missing .cub file\n", 25);
 		return (1);
 	}
-	if (read_cub_file(fd, argv[1]) == 1)
+	if (get_map(&data, fd, argv[1]) == 1)
 		return (1);
+	display_array(data.map.array);
+	clean_array(data.map.array);
 	return (0);
 }

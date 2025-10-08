@@ -6,20 +6,20 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/07 19:19:14 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/08 16:11:21 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	display_array(char **res)
+void	display_array(char **array)
 {
 	size_t	i;
 
 	i = 0;
-	while (res[i])
+	while (array[i])
 	{
-		ft_printf("%s", res[i]);
+		ft_printf("%s", array[i]);
 		i++;
 	}
 }

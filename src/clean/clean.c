@@ -6,21 +6,21 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:20:15 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/07 19:21:08 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/08 16:11:34 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	clean_array(char **res)
+void	clean_array(char **array)
 {
 	size_t	i;
 
 	i = 0;
-	while (res[i])
+	while (array[i])
 	{
-		free(res[i]);
+		free(array[i]);
 		i++;
 	}
-	free(res);
+	free(array);
 }
