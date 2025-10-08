@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/07 19:12:24 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/07 19:20:47 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,31 +68,6 @@ static void	fill_array(int fd, size_t *nb_lines, char ***res)
 			break ;
 		i++;
 	}
-}
-
-static void	display_array(char **res)
-{
-	size_t	i;
-
-	i = 0;
-	while (res[i])
-	{
-		ft_printf("%s", res[i]);
-		i++;
-	}
-}
-
-static void	clean_array(char **res)
-{
-	size_t	i;
-
-	i = 0;
-	while (res[i])
-	{
-		free(res[i]);
-		i++;
-	}
-	free(res);
 }
 
 static bool	read_cub_file(int fd, char *cub)

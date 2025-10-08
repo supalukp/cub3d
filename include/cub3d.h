@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/07 16:10:28 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/07 19:21:06 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,5 +18,11 @@
 
 /*PARSING*/
 int parser(int argc, char **argv);
+
+/*UTILS*/
+void	display_array(char **res);
+
+/*CLEAN*/
+void	clean_array(char **res);
 
 #endif
