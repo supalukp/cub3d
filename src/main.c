@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/07 16:36:19 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/08 19:33:28 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,10 @@
 
 int main(int argc, char **argv)
 {
-	if (parser(argc, argv) == 1)
-		return (1);
-    return (0);
+	t_data	data;
+	
+	if (parser(argc, argv, &data) == ERROR)
+		return (ERROR);
+	clean_array(data.map.array);
+    return (SUCCESS);
 }

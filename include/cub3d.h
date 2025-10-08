@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/08 15:56:24 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/08 19:29:26 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,9 @@
 
 #include <mlx.h>
 #include "../libft/libft.h"
+
+# define SUCCESS 0
+# define ERROR 1
 
 typedef struct	s_map
 {
@@ -56,12 +59,13 @@ typedef struct	s_data
 }	t_data;
 
 /*PARSING*/
-int parser(int argc, char **argv);
+int parser(int argc, char **argv, t_data *data);
 
 /*UTILS*/
-void	display_array(char **res);
+void	display_array(char **array);
+int	ft_strcmp(const char *s1, const char *s2);
 
 /*CLEAN*/
-void	clean_array(char **res);
+void	clean_array(char **array);
 
 #endif
