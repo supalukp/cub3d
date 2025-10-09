@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/07 15:15:46 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/09 09:02:26 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,34 +18,33 @@
 
 typedef struct s_img
 {
-    void    *mlx_img;
-    char    *addr;
-    int     bpp;
-    int		line_len;
-    int		endian;
-} t_img;
+	void	*mlx_img;
+	char	*addr;
+	int		bpp;
+	int		line_len;
+	int		endian;
+}	t_img;
 
-typedef struct s_data 
+typedef struct s_game
 {
-    void *mlx_ptr;
-    void *win_ptr;
+	void	*mlx_ptr;
+	void	*win_ptr;
 
-    t_img *img;
-    
-} t_data;
+	t_img	*img;
 
+}	t_game;
 
 /* init */
-void game_init(t_data *data);
+void	game_init(t_game *game);
 
 /* keypress*/
-int handle_input(int keysym, t_data *data);
+int		handle_input(int keysym, t_game *game);
 
 /* rendering */
-void put_pixel(t_data *data, int x, int y, int color);
-void draw_square(int x, int y, int size, int color, t_data *data);
+void	put_pixel(t_game *game, int x, int y, int color);
+void	draw_square(int x, int y, int size, int color, t_game *game);
 
 /* free */
-void free_data(t_data *data);
+void	free_data(t_game *game);
 
 #endif

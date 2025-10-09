@@ -6,18 +6,19 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/07 15:33:47 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/09 08:56:57 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	game_init(t_data *data)
+void	game_init(t_game *game)
 {
-	data->mlx_ptr = mlx_init();
-	data->win_ptr = mlx_new_window(data->mlx_ptr, WIN_WIDTH, WIN_HEIGHT, "cub3D");
-	data->img = malloc(sizeof(t_img));
-	data->img->mlx_img = mlx_new_image(data->mlx_ptr, WIN_WIDTH, WIN_HEIGHT);
-	data->img->addr = mlx_get_data_addr(data->img->mlx_img, &data->img->bpp, \
-&data->img->line_len, &data->img->endian);
+	game->mlx_ptr = mlx_init();
+	game->win_ptr = mlx_new_window(game->mlx_ptr, WIN_WIDTH, WIN_HEIGHT, \
+"cub3D");
+	game->img = malloc(sizeof(t_img));
+	game->img->mlx_img = mlx_new_image(game->mlx_ptr, WIN_WIDTH, WIN_HEIGHT);
+	game->img->addr = mlx_get_data_addr(game->img->mlx_img, &game->img->bpp, \
+&game->img->line_len, &game->img->endian);
 }

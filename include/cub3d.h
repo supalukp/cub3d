@@ -6,28 +6,24 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/07 14:19:02 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/09 09:01:56 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
-#define CUB3D_H
+# define CUB3D_H
 
 /* ************************************************************************** */
 /* ***************************EXTERNAL LIBRARIES***************************** */
 /* ************************************************************************** */
 
+# include <mlx.h>
+# include "../libft/libft.h"
 
-#include <mlx.h>
-#include "../libft/libft.h"
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <mlx.h>
-#include <math.h>
-#include "raycasting.h"
-
-# define WIN_WIDTH 1280
-# define WIN_HEIGHT 720
+# include <stdio.h>
+# include <stdlib.h>
+# include <mlx.h>
+# include <math.h>
+# include "raycasting.h"
 
 #endif
