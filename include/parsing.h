@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/08 17:48:41 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/13 15:50:39 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,10 @@
 /*PARSING*/
 bool	open_cub_file(int *fd, char *cub);
 
-/*GET_MAP*/
-bool	get_map(t_data *data, int fd, char *cub);
+/*PARSING MAP*/
+bool	parse_map(t_data *data, int fd, char *cub);
+
+/*PARSING PLAYER POSITION*/
+bool	parse_player_pos(char **map, t_data *data);
 
 #endif

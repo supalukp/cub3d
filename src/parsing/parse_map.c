@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_map.c                                          :+:      :+:    :+:   */
+/*   parse_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 17:42:45 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/08 19:26:56 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/13 16:07:02 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,13 @@
 static bool	get_nb_columns(int fd, size_t *nb_columns)
 {
 	char	*line;
-	size_t i = 0;
-	
+
 	*nb_columns = 0;
 	while (true)
 	{
 		line = get_next_line(fd);
 		if (!line)
 			break ;
-		i++;
 		if (ft_strcmp(line, "\n") != 0)
 			(*nb_columns)++;
 		free(line);
@@ -71,7 +69,7 @@ static void	fill_array(t_map *map, int fd)
 	(map->array)[map->col] = NULL;
 }
 
-bool	get_map(t_data *data, int fd, char *cub)
+bool	parse_map(t_data *data, int fd, char *cub)
 {
 	if (get_nb_columns(fd, &data->map.col) == ERROR)
 		return (ERROR);
@@ -85,5 +83,7 @@ bool	get_map(t_data *data, int fd, char *cub)
 	}
 	fill_array(&data->map, fd);
 	close(fd);
+	if (parse_player_pos(data->map.array, data) == ERROR)
+		return (ERROR);
 	return (SUCCESS);
 }

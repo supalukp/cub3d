@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/08 19:29:26 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/13 14:47:12 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,14 @@ typedef struct s_pos
 	// int z;
 }	t_pos; //2D position
 
+typedef enum e_cd
+{
+	N,
+	E,
+	S,
+	W,
+}	t_cd; //cardinal direction
+
 typedef struct	s_data
 {
 	t_map		map;
@@ -55,7 +63,7 @@ typedef struct	s_data
 	t_color		f; //floor
 	t_color		c; //ceiling
 	t_pos		p; //player
-	char		ortt; //orientation
+	t_cd		d; //cardinal direction
 }	t_data;
 
 /*PARSING*/
