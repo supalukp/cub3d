@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 17:42:45 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/13 16:57:37 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/13 19:59:08 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ static void	fill_array(t_map *map, int fd)
 	size_t	i;
 
 	i = 0;
+	map->x = 0;
 	while (i < map->y)
 	{
 		(map->array)[i] = get_next_line(fd);
@@ -69,13 +70,6 @@ static void	fill_array(t_map *map, int fd)
 	(map->array)[map->y] = NULL;
 }
 
-static bool	check_map_errors(char **map, size_t x, size_t y)
-{
-	map[y][x] = '0'; //replace player pos by 0 in map
-	//check if every zero is surrounded by 1 or 0
-	return (0);
-}
-
 bool	parse_map(t_data *data, int fd, char *cub)
 {
 	if (get_nb_columns(fd, &data->map.y) == ERROR)
@@ -92,7 +86,7 @@ bool	parse_map(t_data *data, int fd, char *cub)
 	close(fd);
 	if (parse_player_pos(data->map.array, data) == ERROR)
 		return (ERROR);
-	if (check_map_errors(data->map.array, data->p.x, data->p.y) == ERROR)
+	if (check_map(&data->map, data->p.x, data->p.y) == ERROR)
 		return (ERROR);
 	return (SUCCESS);
 }
