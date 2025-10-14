@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 17:42:45 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/14 14:32:51 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 18:02:22 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ static int	get_width(char *line, int *curr_width, int i)
 		len++;
 	if (i > 0)
 	{
-		if (len - 1 > *curr_width)
-			width = len - 1;
+		if (len > *curr_width)
+			width = len;
 		else
 			width = *curr_width;
 	}
 	else
-		width = len - 1;
+		width = len;
 	return (width);
 }
 
@@ -76,7 +76,6 @@ static bool	fill_array(t_map *map, int fd)
 	int bytes;
 
 	i = 0;
-	map->x = 0; // à suppr
 	nb_lines = map->y + 1;
 	while (i < nb_lines)
 	{
@@ -109,7 +108,7 @@ bool	parse_map(t_data *data, int fd, char *cub)
 	data->map.y = get_map_size(fd, &data->map.x);
 	if (data->map.y == -1)
 		return (ERROR);
-	printf("map: x: %d, y: %d\n", data->map.x, data->map.y);
+	// ft_printf("map: x: %d, y: %d\n", data->map.x, data->map.y);
 	close(fd);
 	if (open_cub_file(&fd, cub) == ERROR)
 		return (ERROR);

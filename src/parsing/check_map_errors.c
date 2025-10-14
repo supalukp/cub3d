@@ -6,22 +6,11 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/14 13:46:43 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 18:03:11 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
-
-static void	get_xmax(char **map, int y, int *xmax)
-{
-	int	len;
-
-	len = 0;
-	while (map[y][len] && map[y][len] != '\n')
-		len++;
-	if (len - 1 > *xmax)
-		*xmax = len - 1;
-}
 
 static bool	check_wall(char c)
 {
@@ -30,7 +19,6 @@ static bool	check_wall(char c)
 	return (SUCCESS);
 }
 
-// #include <stdio.h>
 static bool	check_map_walls(t_map *m, int x, int y)
 {
 	char	**map;
@@ -39,9 +27,8 @@ static bool	check_map_walls(t_map *m, int x, int y)
 
 	map = m->array;
 	ymax = m->y;
-	get_xmax(map, y, &m->x);
 	xmax = m->x;
-	// printf("x: %zu, xmax: %zu, y: %zu, ymax: %zu\n", x, xmax, y, ymax);
+	// ft_printf("x: %d, xmax: %d, y: %d, ymax: %d\n", x, xmax, y, ymax);
 	if (y == 1)
 		return (check_wall(map[y][x - 1]));//checker celui d'avant
 	if (y < ymax)
@@ -82,7 +69,7 @@ bool	check_map(t_map *m, int x, int y)
 			}
 			else if (map[y][x] != '1' && map[y][x] != ' '
 				&& map[y][x] != '\n' && map[y][x] != '\0')
-				// printf("c: %c\n", map[y][x]);
+				// ft_printf("c: %c\n", map[y][x]);
 				return (display_map_error(map, MAP_ERROR));
 			x++;
 		}
