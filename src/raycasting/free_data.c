@@ -6,11 +6,11 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/09 08:56:40 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/14 10:40:04 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "raycasting.h"
 
 void	free_data(t_game *game)
 {

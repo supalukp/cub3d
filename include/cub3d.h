@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/09 09:01:56 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/14 10:24:16 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,5 @@
 # include <stdlib.h>
 # include <mlx.h>
 # include <math.h>
-# include "raycasting.h"
 
 #endif
