@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/13 20:13:38 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 14:38:34 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	parser(int argc, char **argv, t_data *data)
 	if (parse_map(data, fd, argv[1]) == ERROR)
 		return (ERROR);
 	// printf("player: x: %d, y: %d, dir: %d\n", data->p.x, data->p.y, data->d);
-	// printf("map: x: %zu, y: %zu\n", data->map.x, data->map.y);
+	// printf("map: x: %d, y: %d\n", data->map.x, data->map.y);
 	// display_array(data->map.array);
 	return (SUCCESS);
 }

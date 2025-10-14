@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 17:42:45 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/13 19:59:08 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 14:32:51 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,44 +14,73 @@
 #include <stdio.h> //perror
 #include <stdlib.h> //malloc et free
 
-static bool	get_nb_columns(int fd, size_t *col)
+static int	get_width(char *line, int *curr_width, int i)
+{
+	int	len;
+	int width;
+
+	len = 0;
+	while (line[len] && line[len] != '\n')
+		len++;
+	if (i > 0)
+	{
+		if (len - 1 > *curr_width)
+			width = len - 1;
+		else
+			width = *curr_width;
+	}
+	else
+		width = len - 1;
+	return (width);
+}
+
+static int	get_map_size(int fd, int *width)
 {
 	char	*line;
+	int		height;
 
-	*col = 0;
+	height = -1;
 	while (true)
 	{
 		line = get_next_line(fd);
 		if (!line)
 			break ;
 		if (ft_strcmp(line, "\n") != 0)
-			(*col)++;
+		{
+			height++;
+			*width = get_width(line, width, height);
+		}
 		free(line);
 	}
-	return (SUCCESS);
+	if (height == -1)
+		ft_printf("Error: map: nb of columns not found\n");
+	return (height);
 }
 
-static bool	alloc_array(size_t nb_columns, char ***array)
+static bool	alloc_array(int nb_columns, char ***array)
 {
-	*array = malloc(sizeof(char *) * (nb_columns + 1));
+	*array = malloc(sizeof(char *) * (nb_columns + 2));
 	if (!*array)
 	{
 		perror("Error: malloc");
 		return (ERROR);
 	}
-	(*array)[nb_columns] = NULL;
+	(*array)[nb_columns + 1] = NULL;
 	return (SUCCESS);
 }
 
-static void	fill_array(t_map *map, int fd)
+static bool	fill_array(t_map *map, int fd)
 {
-	size_t	i;
+	int	i;
+	int	nb_lines;
+	int bytes;
 
 	i = 0;
-	map->x = 0;
-	while (i < map->y)
+	map->x = 0; // à suppr
+	nb_lines = map->y + 1;
+	while (i < nb_lines)
 	{
-		(map->array)[i] = get_next_line(fd);
+		bytes = gnl_int(fd, &(map->array)[i]); //faire un tab fixe de la taille de x
 		if (!(map->array)[i])
 		{
 			map->y = i;
@@ -59,21 +88,28 @@ static void	fill_array(t_map *map, int fd)
 		}
 		if (ft_strcmp((map->array)[i], "\n") == SUCCESS)
 		{
-			free((map->array)[i]);
 			if (i == 0)
+			{
+				free((map->array)[i]);
 				continue ;
+			}
 			map->y = i;
-			break ;
+			clean_array(map->array);
+			close (fd);
+			return (ERROR);
 		}
 		i++;
 	}
-	(map->array)[map->y] = NULL;
+	(map->array)[nb_lines] = NULL;
+	return (SUCCESS);
 }
 
 bool	parse_map(t_data *data, int fd, char *cub)
 {
-	if (get_nb_columns(fd, &data->map.y) == ERROR)
+	data->map.y = get_map_size(fd, &data->map.x);
+	if (data->map.y == -1)
 		return (ERROR);
+	printf("map: x: %d, y: %d\n", data->map.x, data->map.y);
 	close(fd);
 	if (open_cub_file(&fd, cub) == ERROR)
 		return (ERROR);
@@ -82,7 +118,8 @@ bool	parse_map(t_data *data, int fd, char *cub)
 		close(fd);
 		return (ERROR);
 	}
-	fill_array(&data->map, fd);
+	if (fill_array(&data->map, fd) == ERROR)
+		return (ERROR);
 	close(fd);
 	if (parse_player_pos(data->map.array, data) == ERROR)
 		return (ERROR);

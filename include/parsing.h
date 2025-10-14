@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/13 19:23:26 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 14:36:00 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,6 @@ bool	parse_map(t_data *data, int fd, char *cub);
 bool	parse_player_pos(char **map, t_data *data);
 
 /*CHECK ERROR MAP*/
-bool	check_map(t_map *m, size_t x, size_t y);
+bool	check_map(t_map *m, int x, int y);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/13 16:18:53 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 14:07:37 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@
 typedef struct	s_map
 {
 	char **array;
-	size_t x;
-	size_t y;
+	int		x;
+	int		y;
 }	t_map;
 
 typedef struct s_texture

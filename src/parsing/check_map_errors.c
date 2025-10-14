@@ -6,15 +6,15 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/13 20:17:15 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 13:46:43 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-static void	get_xmax(char **map, size_t y, size_t *xmax)
+static void	get_xmax(char **map, int y, int *xmax)
 {
-	size_t	len;
+	int	len;
 
 	len = 0;
 	while (map[y][len] && map[y][len] != '\n')
@@ -31,11 +31,11 @@ static bool	check_wall(char c)
 }
 
 // #include <stdio.h>
-static bool	check_map_walls(t_map *m, size_t x, size_t y)
+static bool	check_map_walls(t_map *m, int x, int y)
 {
 	char	**map;
-	size_t	xmax;
-	size_t	ymax;
+	int		xmax;
+	int		ymax;
 
 	map = m->array;
 	ymax = m->y;
@@ -63,7 +63,7 @@ static bool	display_map_error(char **map, int error)
 	return (ERROR);
 }
 
-bool	check_map(t_map *m, size_t x, size_t y)
+bool	check_map(t_map *m, int x, int y)
 {
 	char	**map;
 
