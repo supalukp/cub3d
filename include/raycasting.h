@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 11:28:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:01:53 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,6 @@
 
 # define WIDTH 1280
 # define HEIGHT 720
-
-# define W 119
-# define A 97
-# define S 115
-# define D 100
 
 typedef struct s_img
 {
@@ -60,11 +55,16 @@ typedef struct s_game
 	t_img	*img;
 	t_ray	*ray;
 	t_player	player;
-	float	tile_size;
+	double	tile_size;
 	double	rotate_speed;
 	double	move_speed;
 
+	char **map;
+
 }	t_game;
+
+
+char **create_map(void);
 
 /* init */
 void	game_init(t_game *game);
@@ -72,9 +72,9 @@ void	player_init(t_player *player);
 
 /* keypress*/
 int		handle_input(int keysym, t_game *game);
-int	key_press(int keycode, t_game *game);
-int	key_release(int keycode, t_game *game);
-void	move_player(t_player *player);
+int	key_press(int keysym, t_game *game);
+int	key_release(int keysym, t_game *game);
+void	move_player(t_player *player, t_game *game);
 
 /* rendering */
 void	put_pixel(t_game *game, int x, int y, int color);

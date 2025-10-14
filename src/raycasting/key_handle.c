@@ -6,65 +6,88 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 11:39:44 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:39:03 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting.h"
 #include <X11/keysym.h>
 
-int	handle_input(int keysym, t_game *game)
+int	key_press(int keysym, t_game *game)
 {
 	if (keysym == XK_Escape)
 	{
 		free_data(game);
 		exit(1);
 	}
-	return (0);
-}
-
-int	key_press(int keycode, t_game *game)
-{
-	if (keycode == XK_Escape)
-	{
-		free_data(game);
-		exit(1);
-	}
-	if (keycode == W)
+	if (keysym == XK_w)
 		game->player.key_press_w = true;
-	if (keycode == S)
+	if (keysym == XK_s)
 		game->player.key_press_s = true;
-	if (keycode == A)
+	if (keysym == XK_a)
 		game->player.key_press_a = true;
-	if (keycode == D)
+	if (keysym == XK_d)
 		game->player.key_press_d = true;
 	return (0);
 }
 
-int	key_release(int keycode, t_game *game)
+int	key_release(int keysym, t_game *game)
 {
-	if (keycode == W)
+	if (keysym == XK_w)
 		game->player.key_press_w = false;
-	if (keycode == S)
+	if (keysym == XK_s)
 		game->player.key_press_s = false;
-	if (keycode == A)
+	if (keysym == XK_a)
 		game->player.key_press_a = false;
-	if (keycode == D)
+	if (keysym == XK_d)
 		game->player.key_press_d = false;
 	return (0);
 }
 
-void	move_player(t_player *player)
+static bool check_able_to_move(t_game *game, double new_x, double new_y)
 {
-	int	spreed;
+	int tile_x;
+	int tile_y;
+	double	wall_distance;
 
-	spreed = 5;
+	wall_distance = game->tile_size * 0.1;
+	tile_x = (int)((new_x + wall_distance) / game->tile_size);
+	tile_y = (int)((new_y) / game->tile_size);
+	if (game->map[tile_y][tile_x] == '1')
+		return (false);
+	tile_x = (int)((new_x - wall_distance) / game->tile_size);
+	tile_y = (int)(new_y / game->tile_size);
+	if (game->map[tile_y][tile_x] == '1')
+		return (false);
+	tile_x = (int)((new_x) / game->tile_size);
+	tile_y = (int)((new_y + wall_distance) / game->tile_size);
+	if (game->map[tile_y][tile_x] == '1')
+		return (false);
+	tile_x = (int)((new_x) / game->tile_size);
+	tile_y = (int)((new_y - wall_distance) / game->tile_size);
+	if (game->map[tile_y][tile_x] == '1')
+		return (false);
+	return (true);
+}
+
+void	move_player(t_player *player, t_game *game)
+{
+	double	new_x;
+	double	new_y;
+
+	new_x = player->x;
+	new_y = player->y;
 	if (player->key_press_w)
-		player->y -= spreed;
+		new_y -= game->move_speed;
 	if (player->key_press_s)
-		player->y += spreed;
+		new_y += game->move_speed;
 	if (player->key_press_a)
-		player->x -= spreed;
+		new_x -= game->move_speed;
 	if (player->key_press_d)
-		player->x += spreed;
+		new_x += game->move_speed;
+
+	if (check_able_to_move(game, new_x, player->y))
+		player->x = new_x;
+	if (check_able_to_move(game, player->x, new_y))
+		player->y = new_y;
 }

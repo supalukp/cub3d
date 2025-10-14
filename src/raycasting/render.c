@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 11:40:38 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:39:58 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,14 +62,38 @@ void	clean_window(t_game *game)
 	}
 }
 
+void	draw_map(t_game *game)
+{
+	char	**map;
+	int		color;
+	int		x;
+	int		y;
+
+	map = game->map;
+	color = 0x0000FF;
+	y = 0;
+	while (map[y])
+	{
+		x = 0;
+		while(map[y][x])
+		{
+			if (map[y][x] == '1')
+				draw_square(x * game->tile_size, y *game->tile_size, game->tile_size, color, game);
+			x++;
+		}
+		y++;
+	}
+}
+
 int	draw_all(t_game *game)
 {
 	t_player *player;
 
 	player = &game->player;
-	move_player(player);
+	move_player(player, game);
 	clean_window(game);
-	draw_square(player->x, player->y, 10, 0xFFFFFF, game);
+	draw_square(player->x, player->y, 1, 0xFFFFFF, game);
+	draw_map(game);
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img->mlx_img, 0, 0);
 	return (0);
 }
