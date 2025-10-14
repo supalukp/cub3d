@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 14:01:53 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/14 16:55:47 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,14 @@ typedef struct s_player
 {
 	double	x;
 	double	y;
+	double	angle; // direction
+
 	bool	key_press_w;
 	bool	key_press_a;
 	bool	key_press_s;
 	bool	key_press_d;
+	bool	key_press_left;
+	bool	key_press_right;
 }	t_player;
 
 typedef struct s_ray

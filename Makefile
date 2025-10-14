@@ -6,7 +6,7 @@
 #    By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/22 09:55:14 by spunyapr          #+#    #+#              #
-#    Updated: 2025/10/07 11:00:16 by spunyapr         ###   ########.fr        #
+#    Updated: 2025/10/14 16:59:29 by spunyapr         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,13 +39,13 @@ HEADERS := $(shell find $(INC_DIR) -name "*.h")
 OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 DEPS := $(OBJS:.o=.d)
 
-all: $(LIBFT) $(MLX_LIB) $(NAME) 
+all: $(LIBFT) $(MLX_LIB) $(NAME)
 
 -include $(DEPS)
 
 # Build libft
 $(LIBFT): FORCE
-	make -C $(LIB_DIR) 
+	make -C $(LIB_DIR)
 
 # Build the mlx library
 $(MLX_LIB):
@@ -53,7 +53,7 @@ $(MLX_LIB):
 
 # cub3D
 $(NAME): $(OBJS) $(LIBFT) Makefile
-	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LIBFT) $(MLX_FLAGS)
+	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LIBFT) $(MLX_FLAGS) -lm
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 	mkdir -p $(dir $@)
