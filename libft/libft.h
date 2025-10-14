@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/07 10:06:07 by rose              #+#    #+#             */
-/*   Updated: 2025/10/07 15:25:25 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/14 14:26:33 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,18 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdarg.h>
+# include <stdbool.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1000000
 # endif
+
+typedef struct s_buffer
+{
+	char	*data;
+	size_t	length;
+	size_t	capacity;
+}	t_buffer;
 
 typedef struct s_list
 {
@@ -54,6 +62,7 @@ int					ft_atoi(const char *nptr);
 
 void				*ft_calloc(size_t nmemb, size_t size);
 char				*ft_strdup(const char *s);
+char				*ft_strndup(char *ptr, size_t n);
 
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 char				*ft_strjoin(char const *s1, char const *s2);
@@ -81,6 +90,7 @@ t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 char				*split_next_line(char *lines, char *buf, int i);
 char				*get_buf(int fd, int *status, int i);
 char				*get_next_line(int fd);
+int					gnl_int(const int fd, char **line);
 void				ft_string_bzero(char *str);
 int					find_char(char *str, char c);
 
