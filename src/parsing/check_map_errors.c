@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/14 18:03:11 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 18:10:50 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ static bool	check_map_walls(t_map *m, int x, int y)
 		return (check_wall(map[y - 1][x]));//checker celui du dessus
 	if (map[y][x + 1] && x < xmax)
 		return (check_wall(map[y + 1][x]));//checker celui du dessous
+	//check les coins
 	return (SUCCESS);
 }
 

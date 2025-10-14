@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/08 17:40:11 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 18:27:42 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	display_array(char **array)
 	i = 0;
 	while (array[i])
 	{
-		ft_printf("%s", array[i]);
+		ft_printf("-%s-\n", array[i]);
 		i++;
 	}
 }

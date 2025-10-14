@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/08 17:42:45 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/14 18:02:22 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/14 18:27:26 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,51 +57,69 @@ static int	get_map_size(int fd, int *width)
 	return (height);
 }
 
-static bool	alloc_array(int nb_columns, char ***array)
+static bool	alloc_array(int nb_columns, int nb_lines, char ***array)
 {
+	int i;
+
+	i = 0;
 	*array = malloc(sizeof(char *) * (nb_columns + 2));
 	if (!*array)
 	{
 		perror("Error: malloc");
 		return (ERROR);
 	}
+	while (i <= nb_columns)
+	{
+		(*array)[i] = malloc(sizeof(char) * (nb_lines + 1));
+		if (!(*array)[i])
+		{
+			perror("Error: malloc");
+			while (--i >= 0)
+				free((*array)[i]);
+			free(*array);
+			return (ERROR);
+		}
+		ft_memset((*array)[i], ' ', nb_lines);
+		(*array)[i][nb_lines] = '\0';
+		i++;
+	}
 	(*array)[nb_columns + 1] = NULL;
 	return (SUCCESS);
 }
 
-static bool	fill_array(t_map *map, int fd)
-{
-	int	i;
-	int	nb_lines;
-	int bytes;
+// static bool	fill_array(t_map *map, int fd)
+// {
+// 	int	i;
+// 	int	nb_lines;
+// 	int bytes;
 
-	i = 0;
-	nb_lines = map->y + 1;
-	while (i < nb_lines)
-	{
-		bytes = gnl_int(fd, &(map->array)[i]); //faire un tab fixe de la taille de x
-		if (!(map->array)[i])
-		{
-			map->y = i;
-			break ;
-		}
-		if (ft_strcmp((map->array)[i], "\n") == SUCCESS)
-		{
-			if (i == 0)
-			{
-				free((map->array)[i]);
-				continue ;
-			}
-			map->y = i;
-			clean_array(map->array);
-			close (fd);
-			return (ERROR);
-		}
-		i++;
-	}
-	(map->array)[nb_lines] = NULL;
-	return (SUCCESS);
-}
+// 	i = 0;
+// 	nb_lines = map->y + 1;
+// 	while (i < nb_lines)
+// 	{
+// 		bytes = gnl_int(fd, &(map->array)[i]); //faire un tab fixe de la taille de x
+// 		if (!(map->array)[i])
+// 		{
+// 			map->y = i;
+// 			break ;
+// 		}
+// 		if (ft_strcmp((map->array)[i], "\n") == SUCCESS)
+// 		{
+// 			if (i == 0)
+// 			{
+// 				free((map->array)[i]);
+// 				continue ;
+// 			}
+// 			map->y = i;
+// 			clean_array(map->array);
+// 			close (fd);
+// 			return (ERROR);
+// 		}
+// 		i++;
+// 	}
+// 	(map->array)[nb_lines] = NULL;
+// 	return (SUCCESS);
+// }
 
 bool	parse_map(t_data *data, int fd, char *cub)
 {
@@ -112,17 +130,17 @@ bool	parse_map(t_data *data, int fd, char *cub)
 	close(fd);
 	if (open_cub_file(&fd, cub) == ERROR)
 		return (ERROR);
-	if (alloc_array(data->map.y, &data->map.array) == ERROR)
+	if (alloc_array(data->map.y, data->map.x, &data->map.array) == ERROR)
 	{
 		close(fd);
 		return (ERROR);
 	}
-	if (fill_array(&data->map, fd) == ERROR)
-		return (ERROR);
-	close(fd);
-	if (parse_player_pos(data->map.array, data) == ERROR)
-		return (ERROR);
-	if (check_map(&data->map, data->p.x, data->p.y) == ERROR)
-		return (ERROR);
+	// if (fill_array(&data->map, fd) == ERROR)
+	// 	return (ERROR);
+	// close(fd);
+	// if (parse_player_pos(data->map.array, data) == ERROR)
+	// 	return (ERROR);
+	// if (check_map(&data->map, data->p.x, data->p.y) == ERROR)
+	// 	return (ERROR);
 	return (SUCCESS);
 }
