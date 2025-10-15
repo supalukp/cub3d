@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/15 17:03:49 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/15 17:53:22 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ bool	display_map_error(char **map, int error)
 		ft_printf("Error: map can contain N, E, S, W, 1, 0, space\n");
 	if (!map)
 		return (ERROR);
-	// clean_array(map);
+	clean_array(map);
 	return (ERROR);
 }
 

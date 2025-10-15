@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/15 17:23:16 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/15 18:36:15 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ static bool	parse_map(t_data *data, int fd, char *cub)
 {
 	if (fill_array(data, fd, cub) == ERROR)
 		return (ERROR);
-	// if (parse_player_pos(data->map.array, data) == ERROR)
-	// 	return (ERROR);
-	// if (check_map(&data->map, data->p.x, data->p.y) == ERROR)
-	// 	return (ERROR);
+	if (parse_player_pos(data->map.array, data) == ERROR)
+		return (ERROR);
+	if (check_map(&data->map, data->p.x, data->p.y) == ERROR)
+		return (ERROR);
 	return (SUCCESS);
 }
 
@@ -52,8 +52,8 @@ int	parser(int argc, char **argv, t_data *data)
 		return (ERROR);
 	if (parse_map(data, fd, argv[1]) == ERROR)
 		return (ERROR);
-	// ft_printf("player: x: %d, y: %d, dir: %d\n", data->p.x, data->p.y, data->d);
-	// ft_printf("map: x: %d, y: %d\n", data->map.x, data->map.y);
+	ft_printf("player: x: %d, y: %d, dir: %d\n", data->p.x, data->p.y, data->d);
+	ft_printf("map: x: %d, y: %d\n", data->map.x, data->map.y);
 	display_array(data->map.array);
 	return (SUCCESS);
 }
