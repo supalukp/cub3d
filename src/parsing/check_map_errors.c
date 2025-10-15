@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/14 18:10:50 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/15 17:00:12 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,16 +41,6 @@ static bool	check_map_walls(t_map *m, int x, int y)
 	return (SUCCESS);
 }
 
-static bool	display_map_error(char **map, int error)
-{
-	clean_array(map);
-	if (error == WALL_ERROR)
-		ft_printf("Error: map must be surrounded by walls\n");
-	if (error == MAP_ERROR)
-		ft_printf("Error: map can contain N, E, S, W, 1, 0, space\n");
-	return (ERROR);
-}
-
 bool	check_map(t_map *m, int x, int y)
 {
 	char	**map;
@@ -71,7 +61,7 @@ bool	check_map(t_map *m, int x, int y)
 			else if (map[y][x] != '1' && map[y][x] != ' '
 				&& map[y][x] != '\n' && map[y][x] != '\0')
 				// ft_printf("c: %c\n", map[y][x]);
-				return (display_map_error(map, MAP_ERROR));
+				return (display_map_error(map, MAP_CHAR_ERROR));
 			x++;
 		}
 		y++;

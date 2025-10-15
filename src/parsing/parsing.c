@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/14 18:21:45 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/15 17:23:16 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,17 @@ bool	open_cub_file(int *fd, char *cub)
 		perror("Error: .cub file failed to open");
 		return (ERROR);
 	}
+	return (SUCCESS);
+}
+
+static bool	parse_map(t_data *data, int fd, char *cub)
+{
+	if (fill_array(data, fd, cub) == ERROR)
+		return (ERROR);
+	// if (parse_player_pos(data->map.array, data) == ERROR)
+	// 	return (ERROR);
+	// if (check_map(&data->map, data->p.x, data->p.y) == ERROR)
+	// 	return (ERROR);
 	return (SUCCESS);
 }
 

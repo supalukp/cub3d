@@ -6,18 +6,18 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/08 19:33:28 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/15 16:42:37 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
 	t_data	data;
-	
+
 	if (parser(argc, argv, &data) == ERROR)
 		return (ERROR);
 	clean_array(data.map.array);
-    return (SUCCESS);
+	return (SUCCESS);
 }
