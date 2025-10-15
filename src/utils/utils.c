@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/15 17:53:22 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/15 20:06:41 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,14 @@ void	display_array(char **array)
 		ft_printf("- \n");
 		i++;
 	}
+}
+
+void	display_string(char *id, char *s)
+{
+	if (!id)
+		ft_printf("%s\n", s);
+	else
+		ft_printf("%s: %s\n", id, s);
 }
 
 bool	display_map_error(char **map, int error)

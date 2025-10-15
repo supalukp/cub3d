@@ -6,13 +6,14 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:18:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/15 18:36:10 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/15 20:12:26 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include <stdio.h> //perror
+#include <stdlib.h> //malloc
+#include <unistd.h> //read
 
 static int	get_width(char *line, int *curr_width, int i)
 {

@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/15 17:22:12 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/15 20:29:57 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,6 @@ bool	check_map(t_map *m, int x, int y);
 
 /*UTILS*/
 bool	display_map_error(char **map, int error);
+void	display_string(char *id, char *s);
 
 #endif
