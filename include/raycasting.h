@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 16:55:47 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/15 15:49:16 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,13 @@ typedef struct s_ray
 	double	dif_angle;
 	double	delta_x;
 	double	delta_y;
+	int		map_x;
+	int		map_y;
+	double	one_unit_x;
+	double	one_unit_y;
+	int		dir_x;
+	int		dir_y;
+
 }	t_ray;
 
 typedef struct s_game
@@ -68,22 +75,23 @@ typedef struct s_game
 }	t_game;
 
 
-char **create_map(void);
+char	**create_map(void);
 
 /* init */
 void	game_init(t_game *game);
 void	player_init(t_player *player);
 
 /* keypress*/
-int		handle_input(int keysym, t_game *game);
-int	key_press(int keysym, t_game *game);
-int	key_release(int keysym, t_game *game);
+int		key_press(int keysym, t_game *game);
+int		key_release(int keysym, t_game *game);
 void	move_player(t_player *player, t_game *game);
 
 /* rendering */
 void	put_pixel(t_game *game, int x, int y, int color);
 void	draw_square(int x, int y, int size, int color, t_game *game);
-int	draw_all(t_game *game);
+void	draw_square_from_center(int x, int y, int size, int color, t_game *game);
+void	draw_line(t_game *game, int line_len, int color);
+int		draw_all(t_game *game);
 
 /* free */
 void	free_data(t_game *game);

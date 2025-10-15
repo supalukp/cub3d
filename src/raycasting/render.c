@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 17:16:10 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/15 13:34:50 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,55 @@ void	draw_square(int x, int y, int size, int color, t_game *game)
 	while (i < size)
 	{
 		j = 0;
-		while (j < size + 5)
+		while (j < size)
 		{
 			put_pixel(game, x + i, y + j, color);
 			j++;
 		}
 		i++;
+	}
+}
+
+void	draw_square_from_center(int x, int y, int size, int color, t_game *game)
+{
+	// int	i;
+	// int	j;
+	int	start_y = y - (size / 2);
+	int	start_x = x - (size / 2);
+	int	end_y = start_y + size;
+	int	end_x = start_x + size;
+
+	y = start_y;
+	while (y < end_y)
+	{
+		x = start_x;
+		while (x < end_x)
+		{
+			put_pixel(game, x, y, color);
+			x++;
+		}
+		y++;
+	}
+}
+
+void	draw_line(t_game *game, int line_len, int color)
+{
+	double	x;
+	double	y;
+	int	start_y;
+	int	start_x;
+	int	step = 0;
+
+	start_y = game->player.y;
+	start_x = game->player.x;
+	y = start_y;
+	x = start_x;
+	while (step < line_len)
+	{
+		put_pixel(game, (int)x, (int)y, color);
+		x += cos(game->player.angle);
+		y -= sin(game->player.angle);
+		step++;
 	}
 }
 
@@ -92,7 +135,8 @@ int	draw_all(t_game *game)
 	player = &game->player;
 	move_player(player, game);
 	clean_window(game);
-	draw_square(player->x, player->y, 10, 0xFFFFFF, game);
+	draw_square_from_center(player->x, player->y, 10, 0xFFFFFF, game);
+	draw_line(game, 100, 0xFF0000);
 	draw_map(game);
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img->mlx_img, 0, 0);
 	return (0);

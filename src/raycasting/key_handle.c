@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 17:09:59 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/15 15:50:02 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,13 +87,13 @@ void	move_player(t_player *player, t_game *game)
 	double	sin_angle;
 
 	if (player->key_press_left)
-	player->angle -= game->rotate_speed;
+		player->angle += game->rotate_speed;
 	if (player->key_press_right)
-	player->angle += game->rotate_speed;
+		player->angle -= game->rotate_speed;
 	if (player->angle > 2 * M_PI)
-	player->angle = 0;
+		player->angle = 0;
 	if (player->angle < 0)
-	player->angle = 2 * M_PI;
+		player->angle = 2 * M_PI;
 	new_x = player->x;
 	new_y = player->y;
 	cos_angle = cos(player->angle);
@@ -101,52 +101,27 @@ void	move_player(t_player *player, t_game *game)
 	if (player->key_press_w)
 	{
 		new_x += cos_angle * game->move_speed;
-		new_y += sin_angle * game->move_speed;
+		new_y -= sin_angle * game->move_speed;
 	}
-		// new_y -= game->move_speed;
 	if (player->key_press_s)
 	{
 		new_x -= cos_angle * game->move_speed;
-		new_y -= sin_angle * game->move_speed;
-	}
-		// new_y += game->move_speed;
-	if (player->key_press_a)
-	{
-		new_x += cos_angle * game->move_speed;
-		new_y -= sin_angle * game->move_speed;
-	}
-		// new_x -= game->move_speed;
-	if (player->key_press_d)
-	{
-		new_x -= cos_angle * game->move_speed;
 		new_y += sin_angle * game->move_speed;
 	}
-		// new_x += game->move_speed;
-
+	if (player->key_press_a)
+	{
+		double angle_a = player->angle + M_PI / 2;
+		new_x += cos(angle_a) * game->move_speed;
+		new_y -= sin(angle_a) * game->move_speed;
+	}
+	if (player->key_press_d)
+	{
+		double angle_d = player->angle - M_PI / 2;
+		new_x += cos(angle_d) * game->move_speed;
+		new_y -= sin(angle_d) * game->move_speed;
+	}
 	if (check_able_to_move(game, new_x, player->y))
 		player->x = new_x;
 	if (check_able_to_move(game, player->x, new_y))
 		player->y = new_y;
 }
-
-// void	move_player(t_player *player, t_game *game)
-// {
-// 	double	new_x;
-// 	double	new_y;
-
-// 	new_x = player->x;
-// 	new_y = player->y;
-// 	if (player->key_press_w)
-// 		new_y -= game->move_speed;
-// 	if (player->key_press_s)
-// 		new_y += game->move_speed;
-// 	if (player->key_press_a)
-// 		new_x -= game->move_speed;
-// 	if (player->key_press_d)
-// 		new_x += game->move_speed;
-
-// 	if (check_able_to_move(game, new_x, player->y))
-// 		player->x = new_x;
-// 	if (check_able_to_move(game, player->x, new_y))
-// 		player->y = new_y;
-// }
