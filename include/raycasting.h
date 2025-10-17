@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 16:02:55 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/17 16:21:34 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ typedef struct s_game
 	void	*win_ptr;
 
 	t_img	*img;
-	t_ray	*ray;
+	t_ray	ray;
 	t_player	player;
 	double	tile_size;
 	double	rotate_speed;
@@ -100,6 +100,7 @@ int		draw_all(t_game *game);
 /* raycasting */
 void	ray_init(t_game *game);
 bool	hit_wall(double x, double y, t_game *game);
+void	print_ray_data(t_ray *ray);
 
 /* free */
 void	free_data(t_game *game);
