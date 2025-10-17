@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/15 14:56:23 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/17 14:25:02 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,19 @@ static double	set_angle(char angle)
 		return (M_PI);
 	return (0);
 }
-
-void	player_init(t_player *player)
+/*
+	Funciton : player_init(t_game *game, t_data *data)
+	- transform data from parsing (read a map file) to t_player for player position and player movement
+	- player position : -0.5 to start in the middle of tiles
+	- player angle : read the data from parsing to see the direction and set it to angle
+ */
+void	player_init(t_game *game)
 {
-	player->x = WIDTH / 2;
-	player->y = HEIGHT / 2;
+	t_player *player;
+
+	player = &game->player;
+	player->x = (2 - 0.5) * game->tile_size; // 1.5 == player position in map
+	player->y = (2 - 0.5) * game->tile_size;
 	player->key_press_w = false;
 	player->key_press_s = false;
 	player->key_press_a = false;

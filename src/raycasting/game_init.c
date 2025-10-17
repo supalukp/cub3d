@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 15:53:24 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/17 14:14:53 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,8 @@ void	game_init(t_game *game)
 	game->map = create_map();
 	game->tile_size = calculate_tile_size(15, 10);
 	game->move_speed = game->tile_size * 0.03;
-	game->rotate_speed = M_PI / 360;
-	player_init(&game->player);
+	game->rotate_speed = M_PI / 180;
+	player_init(game);
 	game->mlx_ptr = mlx_init();
 	game->win_ptr = mlx_new_window(game->mlx_ptr, WIDTH, HEIGHT, "cub3D");
 	game->img = malloc(sizeof(t_img));
