@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 16:48:42 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/17 17:14:04 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,4 +104,3 @@ void	print_ray_data(t_ray *ray)
 	printf("ray->one_unit_dist_x = %f\n", ray->one_unit_dist_x);
 	printf("ray->one_unit_dist_y = %f\n", ray->one_unit_dist_y);
 }
-

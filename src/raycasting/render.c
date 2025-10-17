@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 14:24:15 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/17 17:12:09 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,10 @@ void	put_pixel(t_game *game, int x, int y, int color)
 		return ;
 	// pixel = game->img->addr + (y * game->img->line_len + x * (game->img->bpp / 8));
 	// *(unsigned int *)pixel = color;
-	index = y * game->img->size_line + x * game->img->bpp / 8;
-	game->img->addr[index] = color & 0xFF;
-	game->img->addr[index + 1] = (color >> 8) & 0xFF;
-	game->img->addr[index + 2] = (color >> 16) & 0xFF;
+	index = y * game->img.size_line + x * game->img.bpp / 8;
+	game->img.addr[index] = color & 0xFF;
+	game->img.addr[index + 1] = (color >> 8) & 0xFF;
+	game->img.addr[index + 2] = (color >> 16) & 0xFF;
 }
 
 void	draw_square(int x, int y, int size, int color, t_game *game)
@@ -139,6 +139,6 @@ int	draw_all(t_game *game)
 	draw_line(game, 100, 0xFF0000);
 	draw_map(game);
 
-	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img->mlx_img, 0, 0);
+	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img.mlx_img, 0, 0);
 	return (0);
 }

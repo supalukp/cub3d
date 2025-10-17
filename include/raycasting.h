@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 16:21:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/17 17:09:34 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ typedef struct s_game
 	void	*mlx_ptr;
 	void	*win_ptr;
 
-	t_img	*img;
+	t_img	img;
 	t_ray	ray;
 	t_player	player;
 	double	tile_size;
