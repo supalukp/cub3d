@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 14:25:02 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/21 13:56:35 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,13 +35,13 @@ void	player_init(t_game *game)
 	t_player *player;
 
 	player = &game->player;
-	player->x = (2 - 0.5) * game->tile_size; // 1.5 == player position in map
-	player->y = (2 - 0.5) * game->tile_size;
+	player->x = (5 - 0.5) * game->tile_size; // 1.5 == player position in map
+	player->y = (5 - 0.5) * game->tile_size;
 	player->key_press_w = false;
 	player->key_press_s = false;
 	player->key_press_a = false;
 	player->key_press_d = false;
 	player->key_press_left = false;
 	player->key_press_right = false;
-	player->angle = set_angle('E');
+	player->angle = set_angle('S');
 }

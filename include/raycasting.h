@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/20 16:29:12 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/21 11:37:37 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,18 +50,16 @@ typedef struct s_ray
 	double	r_y;
 	int		map_x;
 	int		map_y;
-	int		dir_x;
-	int		dir_y;
+	double	dir_x;
+	double	dir_y;
 	int		step_x;
 	int		step_y;
-	double	start_angle;
-	double	dif_angle;
 	double	one_unit_dist_x;
 	double	one_unit_dist_y;
 	double	first_dist_x;
 	double	first_dist_y;
 	double	total_distance;
-	int		side;
+	bool	on_x_axis;
 }	t_ray;
 
 typedef struct s_game
@@ -104,7 +102,7 @@ int		draw_all(t_game *game);
 /* raycasting */
 void	ray_init(t_game *game);
 void	print_ray_data(t_ray *ray);
-void	raycasting(t_game *game);
+void	raycasting_2D(t_game *game);
 
 /* free */
 void	free_data(t_game *game);

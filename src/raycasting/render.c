@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/20 17:28:02 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/21 13:51:58 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,7 +135,7 @@ int	draw_all(t_game *game)
 	player = &game->player;
 	move_player(player, game);
 	clean_window(game);
-	// raycasting(game);
+	raycasting_2D(game);
 	draw_line(game, 100, 0xFF0000);
 	draw_map(game);
 	draw_square_from_center(player->x, player->y, 10, 0xFFFFFF, game);

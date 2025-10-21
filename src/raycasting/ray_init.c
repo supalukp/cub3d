@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 17:14:04 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/21 13:18:43 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,11 +64,11 @@ static void	calculate_one_unit_dist(t_game *game)
 	if (ray->dir_x == 0)
     	ray->one_unit_dist_x = INFINITY;
 	else
-		ray->one_unit_dist_x = game->tile_size / abs(ray->dir_x);
+		ray->one_unit_dist_x = game->tile_size / fabs(ray->dir_x);
 	if (ray->dir_y == 0)
     	ray->one_unit_dist_y = INFINITY;
 	else
-		ray->one_unit_dist_y = game->tile_size / abs(ray->dir_y);
+		ray->one_unit_dist_y = game->tile_size / fabs(ray->dir_y);
 }
 
 /*
@@ -82,8 +82,8 @@ void	ray_init(t_game *game)
 	ray = &game->ray;
 	ray->r_x = game->player.x;
 	ray->r_y = game->player.y;
-	ray->map_x = (int) game->player.x / game->tile_size;
-	ray->map_y = (int) game->player.y / game->tile_size;
+	ray->map_x = (int) ray->r_x / game->tile_size;
+	ray->map_y = (int) ray->r_y  / game->tile_size;
 	ray->dir_x = cos(game->player.angle);
 	ray->dir_y = sin(game->player.angle);
 	set_movement_step(game);
@@ -97,10 +97,12 @@ void	print_ray_data(t_ray *ray)
 	printf("ray->r_y = %f\n", ray->r_y);
 	printf("ray->map_x = %d\n", ray->map_x);
 	printf("ray->map_y = %d\n", ray->map_y);
-	printf("ray->dir_x = %d\n", ray->dir_x);
-	printf("ray->dir_y = %d\n", ray->dir_y);
+	printf("ray->dir_x = %f\n", ray->dir_x);
+	printf("ray->dir_y = %f\n", ray->dir_y);
 	printf("ray->first_dist_x = %f\n", ray->first_dist_x);
 	printf("ray->first_dist_y = %f\n", ray->first_dist_y);
 	printf("ray->one_unit_dist_x = %f\n", ray->one_unit_dist_x);
 	printf("ray->one_unit_dist_y = %f\n", ray->one_unit_dist_y);
+	printf("ray->step_x = %d\n", ray->step_x);
+	printf("ray->step_y = %d\n", ray->step_y);
 }
