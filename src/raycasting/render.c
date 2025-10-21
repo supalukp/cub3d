@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 17:12:09 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/20 17:28:02 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,10 +135,10 @@ int	draw_all(t_game *game)
 	player = &game->player;
 	move_player(player, game);
 	clean_window(game);
-	draw_square_from_center(player->x, player->y, 10, 0xFFFFFF, game);
+	// raycasting(game);
 	draw_line(game, 100, 0xFF0000);
 	draw_map(game);
-
+	draw_square_from_center(player->x, player->y, 10, 0xFFFFFF, game);
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img.mlx_img, 0, 0);
 	return (0);
 }

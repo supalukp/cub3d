@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_init.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 17:11:12 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/20 14:30:42 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ static double	calculate_tile_size(int map_width, int map_height)
 void	game_init(t_game *game)
 {
 	game->map = create_map();
+	game->map_width = 15;
+	game->map_height = 10;
 	game->tile_size = calculate_tile_size(15, 10);
 	game->move_speed = game->tile_size * 0.03;
 	game->rotate_speed = M_PI / 180;

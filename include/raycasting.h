@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 17:09:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/20 16:29:12 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 
 # define WIDTH 1280
 # define HEIGHT 720
-# define FOV 66
+# define FOV (66 * (M_PI / 180.0))
 
 typedef struct s_img
 {
@@ -60,6 +60,8 @@ typedef struct s_ray
 	double	one_unit_dist_y;
 	double	first_dist_x;
 	double	first_dist_y;
+	double	total_distance;
+	int		side;
 }	t_ray;
 
 typedef struct s_game
@@ -75,6 +77,8 @@ typedef struct s_game
 	double	move_speed;
 
 	char **map;
+	int		map_width;
+	int		map_height;
 
 }	t_game;
 
@@ -99,8 +103,8 @@ int		draw_all(t_game *game);
 
 /* raycasting */
 void	ray_init(t_game *game);
-bool	hit_wall(double x, double y, t_game *game);
 void	print_ray_data(t_ray *ray);
+void	raycasting(t_game *game);
 
 /* free */
 void	free_data(t_game *game);
