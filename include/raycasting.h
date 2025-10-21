@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/21 11:37:37 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/21 17:13:06 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,9 +100,10 @@ void	draw_line(t_game *game, int line_len, int color);
 int		draw_all(t_game *game);
 
 /* raycasting */
-void	ray_init(t_game *game);
+void	ray_init(t_game *game, double ray_angle);
 void	print_ray_data(t_ray *ray);
 void	raycasting_2D(t_game *game);
+void	draw_line_ray(t_game *game, t_ray *ray, int line_len, int color);
 
 /* free */
 void	free_data(t_game *game);
