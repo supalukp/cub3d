@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/21 17:13:38 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/22 15:05:02 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,13 +50,13 @@ void	calculate_lenght_to_wall(t_game *game)
 	{
 		ray->total_distance = ray->first_dist_x - ray->one_unit_dist_x;
 		draw_line_ray(game, &game->ray, game->ray.total_distance, 0xFF0000);
-		printf("total dist from x = %f\n", ray->total_distance);
+		// printf("total dist from x = %f\n", ray->total_distance);
 	}
 	else
 	{
 		ray->total_distance = ray->first_dist_y - ray->one_unit_dist_y;
 		draw_line_ray(game, &game->ray, game->ray.total_distance, 0x00FFFF);
-		printf("total dist from y = %f\n", ray->total_distance);
+		// printf("total dist from y = %f\n", ray->total_distance);
 	}
 }
 
@@ -86,12 +86,16 @@ void	raycasting_2D(t_game *game)
 	double	ray_angle;
 
 	col = 0;
-	start_angle = game->player.angle - (FOV /2 );
+	start_angle = game->player.angle - (FOV / 2);
+	// printf("player angle = %f\n", game->player.angle);
+	// printf("start angle = %f\n", start_angle);
+
 	angle_step = FOV / WIDTH;
 	while (col < WIDTH)
 	{
 		ray_angle = start_angle + (col * angle_step);
-		printf("ray angle = %f\n", ray_angle);
+		// printf("ray angle = %f\n", ray_angle);
+		
 		ray_init(game, ray_angle);
 		// game->ray.dir_x = cos(ray_angle);
 		// game->ray.dir_y = sin(ray_angle);

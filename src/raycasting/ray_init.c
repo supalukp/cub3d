@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_init.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/21 17:19:27 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/22 15:03:42 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,16 +53,16 @@ static void	calculate_one_unit_dist(t_game *game)
 	t_ray *ray;
 
 	ray = &game->ray;
-	ray->one_unit_dist_x = fabs(game->tile_size / ray->dir_x);
-	ray->one_unit_dist_y = fabs(game->tile_size / ray->dir_y);
-	// if (fabs(ray->dir_x) == 0)
-    // 	ray->one_unit_dist_x = INFINITY;
-	// else
-	// 	ray->one_unit_dist_x = game->tile_size / fabs(ray->dir_x);
-	// if (fabs(ray->dir_y) == 0)
-    // 	ray->one_unit_dist_y = INFINITY;
-	// else
-	// 	ray->one_unit_dist_y = game->tile_size / fabs(ray->dir_y);
+	// ray->one_unit_dist_x = fabs(game->tile_size / ray->dir_x);
+	// ray->one_unit_dist_y = fabs(game->tile_size / ray->dir_y);
+	if (fabs(ray->dir_x) == 0)
+    	ray->one_unit_dist_x = INFINITY;
+	else
+		ray->one_unit_dist_x = game->tile_size / fabs(ray->dir_x);
+	if (fabs(ray->dir_y) == 0)
+    	ray->one_unit_dist_y = INFINITY;
+	else
+		ray->one_unit_dist_y = game->tile_size / fabs(ray->dir_y);
 }
 
 /*
@@ -79,7 +79,7 @@ void	ray_init(t_game *game, double ray_angle)
 	ray->map_x = (int) ray->r_x / game->tile_size;
 	ray->map_y = (int) ray->r_y  / game->tile_size;
 	ray->dir_x = cos(ray_angle);
-	ray->dir_y = sin(ray_angle);
+	ray->dir_y = -sin(ray_angle);
 	set_movement_step(game);
 	calculate_one_unit_dist(game);
 	calculate_first_dist(game);
