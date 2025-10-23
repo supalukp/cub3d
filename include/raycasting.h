@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/21 17:13:06 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/23 16:29:28 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,15 @@ typedef struct s_ray
 	bool	on_x_axis;
 }	t_ray;
 
+typedef struct s_wall
+{
+	double	dist_fixed_fish_eye;
+	int		wall_height;
+	int		start_point;
+	int		end_point;
+
+}	t_wall;
+
 typedef struct s_game
 {
 	void	*mlx_ptr;
@@ -69,8 +78,10 @@ typedef struct s_game
 
 	t_img	img;
 	t_ray	ray;
+	t_wall	wall;
 	t_player	player;
 	double	tile_size;
+	double	minimap_tile_size;
 	double	rotate_speed;
 	double	move_speed;
 
@@ -102,7 +113,7 @@ int		draw_all(t_game *game);
 /* raycasting */
 void	ray_init(t_game *game, double ray_angle);
 void	print_ray_data(t_ray *ray);
-void	raycasting_2D(t_game *game);
+void	raycasting(t_game *game);
 void	draw_line_ray(t_game *game, t_ray *ray, int line_len, int color);
 
 /* free */

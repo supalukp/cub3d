@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   key_handle.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/22 14:46:33 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/23 16:20:52 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ static bool check_able_to_move(t_game *game, double new_x, double new_y)
 	int tile_y;
 	double	wall_distance;
 
-	wall_distance = game->tile_size * 0.1;
+	wall_distance = game->tile_size * 0.2;
 	tile_x = (int)((new_x + wall_distance) / game->tile_size);
 	tile_y = (int)((new_y) / game->tile_size);
 	if (game->map[tile_y][tile_x] == '1')
@@ -87,9 +87,9 @@ void	move_player(t_player *player, t_game *game)
 	double	sin_angle;
 
 	if (player->key_press_left)
-		player->angle += game->rotate_speed;
-	if (player->key_press_right)
 		player->angle -= game->rotate_speed;
+	if (player->key_press_right)
+		player->angle += game->rotate_speed;
 	if (player->angle > 2 * M_PI)
 		player->angle = 0;
 	if (player->angle < 0)

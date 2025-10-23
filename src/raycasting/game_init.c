@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_init.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/20 14:30:42 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/23 16:52:26 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	game_init(t_game *game)
 	game->map_width = 15;
 	game->map_height = 10;
 	game->tile_size = calculate_tile_size(15, 10);
+	game->minimap_tile_size = game->tile_size / 3;
 	game->move_speed = game->tile_size * 0.03;
 	game->rotate_speed = M_PI / 180;
 	player_init(game);
