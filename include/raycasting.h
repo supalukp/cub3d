@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/23 16:29:28 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/24 16:09:09 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,7 @@ void	draw_square(int x, int y, int size, int color, t_game *game);
 void	draw_square_from_center(int x, int y, int size, int color, t_game *game);
 void	draw_line(t_game *game, int line_len, int color);
 int		draw_all(t_game *game);
+void	draw_floor_and_ceiling(t_game *game, int floor_color, int ceiling_color);
 
 /* raycasting */
 void	ray_init(t_game *game, double ray_angle);

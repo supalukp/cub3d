@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/23 16:52:10 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/24 16:15:00 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,8 @@ void	draw_vertical_line(int col, t_game *game)
 	wall = &game->wall;
 	while (y < HEIGHT)
 	{
-		if (y < wall->start_point)
-			put_pixel(game, col, (int)y, 0xFFFFFF);
-		else if (y >= wall->start_point && y <= wall->end_point)
+		if (y >= wall->start_point && y <= wall->end_point)
 			put_pixel(game, col, (int)y, 0x0000FF);
-		else
-			put_pixel(game, col, (int)y, 0xFFFFFF);
 		y++;
 	}
 }

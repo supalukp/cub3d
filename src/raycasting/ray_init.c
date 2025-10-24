@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_init.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/23 15:57:16 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/24 15:45:58 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,13 +53,11 @@ static void	calculate_one_unit_dist(t_game *game)
 	t_ray *ray;
 
 	ray = &game->ray;
-	// ray->one_unit_dist_x = fabs(game->tile_size / ray->dir_x);
-	// ray->one_unit_dist_y = fabs(game->tile_size / ray->dir_y);
-	if (fabs(ray->dir_x) == 0)
+	if (ray->dir_x == 0)
     	ray->one_unit_dist_x = INFINITY;
 	else
 		ray->one_unit_dist_x = game->tile_size / fabs(ray->dir_x);
-	if (fabs(ray->dir_y) == 0)
+	if (ray->dir_y == 0)
     	ray->one_unit_dist_y = INFINITY;
 	else
 		ray->one_unit_dist_y = game->tile_size / fabs(ray->dir_y);

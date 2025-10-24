@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/23 16:58:10 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/24 16:17:29 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,6 +155,26 @@ void	draw_minimap(t_game *game)
 	draw_square_from_center(game->player.x / game->tile_size * game->minimap_tile_size,game->player.y / game->tile_size *game->minimap_tile_size, 5, 0xFF0000, game);
 	draw_line(game, 20 , 0xFF0000);
 }
+void	draw_floor_and_ceiling(t_game *game, int floor_color, int ceiling_color)
+{
+	int	y;
+	int x;
+
+	y = 0;
+	while (y < HEIGHT)
+	{
+		x = 0;
+		while (x < WIDTH)
+		{
+			if (y < HEIGHT / 2)
+				put_pixel(game, x, y, ceiling_color);
+			else
+				put_pixel(game, x, y, floor_color);
+			x++;
+		}
+		y++;
+	}
+}
 
 int	draw_all(t_game *game)
 {
@@ -163,6 +183,7 @@ int	draw_all(t_game *game)
 	player = &game->player;
 	move_player(player, game);
 	clean_window(game);
+	draw_floor_and_ceiling(game, 0xFFFFFF, 0x000000);
 	raycasting(game);
 	// draw_line(game, 100, 0xFF0000);
 	// draw_map(game);

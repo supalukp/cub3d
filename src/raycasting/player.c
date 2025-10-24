@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/21 16:38:37 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/24 16:16:26 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ void	player_init(t_game *game)
 	t_player *player;
 
 	player = &game->player;
-	player->x = (5) * game->tile_size; // 1.5 == player position in map
-	player->y = (5) * game->tile_size;
+	player->x = (6 - 0.5) * game->tile_size; // 1.5 == player position in map
+	player->y = (6 - 0.5) * game->tile_size;
 	player->key_press_w = false;
 	player->key_press_s = false;
 	player->key_press_a = false;
