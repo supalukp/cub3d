@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/07 10:06:07 by rose              #+#    #+#             */
-/*   Updated: 2025/10/14 14:26:33 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/26 21:49:28 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,6 @@ t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 char				*split_next_line(char *lines, char *buf, int i);
 char				*get_buf(int fd, int *status, int i);
 char				*get_next_line(int fd);
-int					gnl_int(const int fd, char **line);
 void				ft_string_bzero(char *str);
 int					find_char(char *str, char c);
 

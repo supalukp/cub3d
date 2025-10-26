@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 14:07:37 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/26 19:04:53 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,8 +70,7 @@ typedef struct	s_data
 int parser(int argc, char **argv, t_data *data);
 
 /*UTILS*/
-void	display_array(char **array);
-int	ft_strcmp(const char *s1, const char *s2);
+int		ft_strcmp(const char *s1, const char *s2);
 
 /*CLEAN*/
 void	clean_array(char **array);
