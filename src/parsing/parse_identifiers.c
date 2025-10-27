@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 15:24:43 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 15:32:01 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ static bool	parse_texture(t_data *data, char c, int fd, char *id)
 
 static bool	parse_color(t_data *data, char c, int fd, char id)
 {
+	(void) data;
 	if (c == id)
 	{
 		if (read_bytes(fd, &c) == ERROR)
@@ -54,6 +55,10 @@ static bool	parse_color(t_data *data, char c, int fd, char id)
 		if (c == ' ')
 		{
 			ft_printf("GET COLORS\n");
+			if (read_bytes(fd, &c) == ERROR)
+				return (ERROR);
+			if (c == '\n' || c == '\0')
+				return (SUCCESS) ;
 			// if (get_colors(data, c, fd, id) == ERROR)
 			// 	return (ERROR);
 			//check if colors are valid (between 0 and 255)
