@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 15:32:01 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 16:02:44 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	init_textures(t_texture *t)
 	t->west = NULL;
 }
 
-static bool	parse_texture(t_data *data, char c, int fd, char *id)
+static bool	parse_texture(char **path, char c, int fd, char *id)
 {
 	if (c == id[0])
 	{
@@ -32,7 +32,7 @@ static bool	parse_texture(t_data *data, char c, int fd, char *id)
 				return (ERROR); //to break
 			if (c == ' ')
 			{
-				if (get_path(data, c, fd, id) == ERROR)
+				if (get_path(path, c, fd, id) == ERROR)
 					return (ERROR);
 				//check if path is valid
 			}
@@ -45,9 +45,9 @@ static bool	parse_texture(t_data *data, char c, int fd, char *id)
 	return (SUCCESS);
 }
 
-static bool	parse_color(t_data *data, char c, int fd, char id)
+static bool	parse_color(t_color *rgb, char c, int fd, char id)
 {
-	(void) data;
+	(void) rgb;
 	if (c == id)
 	{
 		if (read_bytes(fd, &c) == ERROR)
@@ -59,7 +59,7 @@ static bool	parse_color(t_data *data, char c, int fd, char id)
 				return (ERROR);
 			if (c == '\n' || c == '\0')
 				return (SUCCESS) ;
-			// if (get_colors(data, c, fd, id) == ERROR)
+			// if (get_colors(rgb, c, fd, id) == ERROR)
 			// 	return (ERROR);
 			//check if colors are valid (between 0 and 255)
 		}
@@ -79,12 +79,12 @@ int	parse_identifiers(t_data *data, int fd)
 	{
 		if (read_bytes(fd, &c) == ERROR)
 			break ;
-		if (parse_texture(data, c, fd, "NO") == ERROR
-			|| parse_texture(data, c, fd, "SO") == ERROR
-			|| parse_texture(data, c, fd, "EA") == ERROR
-			|| parse_texture(data, c, fd, "WE") == ERROR
-			|| parse_color(data, c, fd, 'F') == ERROR
-			|| parse_color(data, c, fd, 'C') == ERROR)
+		if (parse_texture(&data->t.north, c, fd, "NO") == ERROR
+			|| parse_texture(&data->t.south, c, fd, "SO") == ERROR
+			|| parse_texture(&data->t.east, c, fd, "EA") == ERROR
+			|| parse_texture(&data->t.west, c, fd, "WE") == ERROR
+			|| parse_color(&data->f, c, fd, 'F') == ERROR
+			|| parse_color(&data->c, c, fd, 'C') == ERROR)
 			return (ERROR);
 		if (c == '1' || c == '0')
 			break ;

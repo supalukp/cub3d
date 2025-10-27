@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 15:01:01 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 15:57:40 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	init_textures(t_texture *t);
 int		parse_identifiers(t_data *data, int fd);
 
 /*GET PATH*/
-bool	get_path(t_data *data, char c, int fd, char *id);
+bool	get_path(char **path, char c, int fd, char *id);
 
 /*FILL ARRAY*/
 bool	fill_array(t_data *data, int fd, char *cub);
