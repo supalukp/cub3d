@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 15:59:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 16:58:06 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,9 @@ static bool	realloc_path(char ***path, int *size, int i)
 	if (i >= (*size) - 1)
 	{
 		new_size = (*size) * 2;
-		tmp_path = realloc(**path, sizeof(char) * (new_size + 1));
+		tmp_path = realloc(**path, sizeof(char) * (new_size + 1)); //TODO change to only authorised functions
 		if (!tmp_path)
 		{
-			ft_printf("ERROR REALLOC\n");
 			free(**path);
 			return (ERROR);
 		}
@@ -45,39 +44,19 @@ static bool	realloc_path(char ***path, int *size, int i)
 	return (SUCCESS);
 }
 
-static bool	find_doubles(char *path)
-{
-	if (path)
-	{
-		free(path);
-		return (ERROR);
-	}
-	return (SUCCESS);
-}
-
-static void	copy_read_char(char ***path, char c, int *i)
-{
-	*i = 0;
-	if (c != ' ')
-	{
-		(**path)[0] = c;
-		(*i)++;
-	}
-}
-
 bool	get_path(char **path, char c, int fd, char *id)
 {
 	int		size;
 	int		i;
 
-	if (c == '\n' || c == '\0')
-		return (SUCCESS);
-	if (find_doubles(*path) == ERROR)
+	if (*path)
 		return (display_err(PATH_DOUBLE_ERROR, id));
+	if (c == '\n' || c == '\0')
+		return (display_err(NO_PATH_ERROR, id));
 	if (alloc_path(&path, &size) == ERROR)
 		return (display_err(PATH_ALLOC_ERROR, id));
 	// ft_printf("GETTING PATH for %s\n", id);
-	copy_read_char(&path, c, &i);
+	i = 0;
 	while (true)
 	{
 		if (read_bytes(fd, &(c)) == ERROR)

@@ -6,11 +6,11 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 18:35:51 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/26 19:27:36 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 17:06:51 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "cub3d.h"
 
 void	display_array(char **array)
 {
@@ -46,16 +46,10 @@ bool	display_err(char *error, char *id)
 	return (ERROR);
 }
 
-bool	display_map_error(char **map, int error)
+bool	display_map_error(char **map, char *error)
 {
-	if (error == NO_MAP)
-		ft_printf("Error: map does not exist\n");
-	if (error == MAP_TOO_SMALL)
-		ft_printf("Error: map is too small\n");
-	if (error == WALL_ERROR)
-		ft_printf("Error: map must be surrounded by walls\n");
-	if (error == MAP_CHAR_ERROR)
-		ft_printf("Error: map can contain N, E, S, W, 1, 0, space\n");
+	ft_printf("Error: ");
+	display_string(NULL, error);
 	if (!map)
 		return (ERROR);
 	clean_array(map);

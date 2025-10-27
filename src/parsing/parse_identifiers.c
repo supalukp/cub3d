@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 16:27:04 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 17:11:08 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,20 +24,20 @@ void	init_textures(t_texture *t)
 	t->west = NULL;
 }
 
-static bool	path_is_valid(char *path, char *id)
-{
-	int	fd;
+// static bool	path_is_valid(char *path, char *id)
+// {
+// 	int	fd;
 	
-	fd = open(path, O_RDONLY);
-	if (fd == -1)
-	{
-		ft_printf("Error: %s: ", id);
-		perror("");
-		return (ERROR);
-	}
-	close(fd);
-	return (SUCCESS);
-}
+// 	fd = open(path, O_RDONLY);
+// 	if (fd == -1)
+// 	{
+// 		ft_printf("Error: %s: ", id);
+// 		perror("");
+// 		return (ERROR);
+// 	}
+// 	close(fd);
+// 	return (SUCCESS);
+// }
 
 static bool	parse_texture(char **path, char c, int fd, char *id)
 {
@@ -53,11 +53,11 @@ static bool	parse_texture(char **path, char c, int fd, char *id)
 			{
 				if (get_path(path, c, fd, id) == ERROR)
 					return (ERROR);
-				if (path_is_valid(*path, id) == ERROR)
-					return (ERROR);
+				// if (path_is_valid(*path, id) == ERROR)
+				// 	return (ERROR);
 			}
 			else
-				return (display_err(SPACE_ERROR, id));
+				return (display_err(PATH_SPACE_ERROR, id));
 		}
 		else
 			return (display_err(ID_ERROR, id));
@@ -84,7 +84,7 @@ static bool	parse_color(t_color *rgb, char c, int fd, char id)
 			//check if colors are valid (between 0 and 255)
 		}
 		else
-			return (display_err(SPACE_ERROR, &id));
+			return (display_err(COLOR_SPACE_ERROR, &id));
 	}
 	return (SUCCESS);
 }
