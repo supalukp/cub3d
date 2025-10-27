@@ -6,11 +6,17 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/17 17:10:25 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 13:38:34 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting.h"
+
+int	ft_close(t_game *game)
+{
+	free_data(game);
+	exit(0);
+}
 
 void	free_data(t_game *game)
 {
