@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/26 19:04:53 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 14:44:21 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,13 +66,11 @@ typedef struct	s_data
 	t_cd		d; //cardinal direction
 }	t_data;
 
-/*PARSING*/
-int parser(int argc, char **argv, t_data *data);
-
 /*UTILS*/
 int		ft_strcmp(const char *s1, const char *s2);
 
 /*CLEAN*/
 void	clean_array(char **array);
+void	clean_textures(t_texture *t);
 
 #endif
