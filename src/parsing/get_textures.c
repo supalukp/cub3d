@@ -6,11 +6,15 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 17:21:37 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 17:54:40 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
+#include <sys/stat.h> //open
+#include <fcntl.h> //open
+#include <unistd.h> //write, read, FILENO
+#include <stdio.h> //perror
 #include <stdlib.h> //malloc, realloc
 
 void	init_textures(t_texture *t)
@@ -19,6 +23,23 @@ void	init_textures(t_texture *t)
 	t->south = NULL;
 	t->east = NULL;
 	t->west = NULL;
+}
+
+bool	path_is_valid(char *path, char *id)
+{
+	// int	fd;
+	
+	if (path[0] == '\0')
+		return (display_err(NO_PATH_ERROR, id));
+	// fd = open(path, O_RDONLY); //TODO to put back once we have working textures
+	// if (fd == -1)
+	// {
+	// 	ft_printf("Error: %s: ", id);
+	// 	perror("");
+	// 	return (ERROR);
+	// }
+	// close(fd);
+	return (SUCCESS);
 }
 
 static bool	alloc_path(char ***path, int *size)
@@ -59,8 +80,6 @@ bool	get_path(char **path, char c, int fd, char *id)
 
 	if (*path)
 		return (display_err(PATH_DOUBLE_ERROR, id));
-	if (c == '\n' || c == '\0')
-		return (display_err(NO_PATH_ERROR, id));
 	if (alloc_path(&path, &size) == ERROR)
 		return (display_err(PATH_ALLOC_ERROR, id));
 	// ft_printf("GETTING PATH for %s\n", id);
@@ -69,7 +88,7 @@ bool	get_path(char **path, char c, int fd, char *id)
 	{
 		if (read_bytes(fd, &(c)) == ERROR)
 			break ;
-		if (c == '\n' || c == '\0')
+		if (c == '\n')
 			break ;
 		if (c == ' ')
 			continue ;

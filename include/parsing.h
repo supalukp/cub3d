@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 17:24:58 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 17:50:12 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@
 # define PATH_SPACE_ERROR "missing space between identifier and path"
 
 # define COLOR_SPACE_ERROR "missing space between identifier and values"
+# define NO_COLOR_ERROR "no color found"
 
 # define ID_ERROR "invalid identifier"
 
@@ -46,6 +47,7 @@ bool	parse_identifiers(t_data *data, int fd);
 /*GET TEXTURES*/
 void	init_textures(t_texture *t);
 bool	get_path(char **path, char c, int fd, char *id);
+bool	path_is_valid(char *path, char *id);
 
 /*GET COLORS*/
 // static bool	get_color(char *rgb, char c, int fd, char id);

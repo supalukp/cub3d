@@ -6,30 +6,11 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 17:25:02 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 18:03:19 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
-#include <sys/stat.h> //open
-#include <fcntl.h> //open
-#include <unistd.h> //write, read, FILENO
-#include <stdio.h> //perror
-
-// static bool	path_is_valid(char *path, char *id)
-// {
-// 	int	fd;
-	
-// 	fd = open(path, O_RDONLY);
-// 	if (fd == -1)
-// 	{
-// 		ft_printf("Error: %s: ", id);
-// 		perror("");
-// 		return (ERROR);
-// 	}
-// 	close(fd);
-// 	return (SUCCESS);
-// }
 
 static bool	parse_texture(char **path, char c, int fd, char *id)
 {
@@ -45,8 +26,8 @@ static bool	parse_texture(char **path, char c, int fd, char *id)
 			{
 				if (get_path(path, c, fd, id) == ERROR)
 					return (ERROR);
-				// if (path_is_valid(*path, id) == ERROR)
-				// 	return (ERROR);
+				if (path_is_valid(*path, id) == ERROR)
+					return (ERROR);
 			}
 			else
 				return (display_err(PATH_SPACE_ERROR, id));
@@ -57,8 +38,16 @@ static bool	parse_texture(char **path, char c, int fd, char *id)
 	return (SUCCESS);
 }
 
-// static bool	get_color(char *rgb, char c, int fd, char id)
-// {}
+static bool	get_color(t_color *rgb, char c, int fd, char id)
+{
+	(void) rgb;
+	ft_printf("GET COLORS\n");
+	if (read_bytes(fd, &c) == ERROR)
+		return (ERROR);
+	if (c == '\n' || c == '\0')
+		return (display_err(NO_COLOR_ERROR, &id)) ;
+	return (SUCCESS);
+}
 
 static bool	parse_color(t_color *rgb, char c, int fd, char id)
 {
@@ -69,13 +58,8 @@ static bool	parse_color(t_color *rgb, char c, int fd, char id)
 			return (ERROR);
 		if (c == ' ')
 		{
-			ft_printf("GET COLORS\n");
-			if (read_bytes(fd, &c) == ERROR)
+			if (get_color(rgb, c, fd, id) == ERROR)
 				return (ERROR);
-			if (c == '\n' || c == '\0')
-				return (SUCCESS) ;
-			// if (get_colors(rgb, c, fd, id) == ERROR)
-			// 	return (ERROR);
 			//check if colors are valid (between 0 and 255)
 		}
 		else
