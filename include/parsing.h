@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 17:10:44 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 17:24:58 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,14 @@ bool	open_cub_file(int *fd, char *cub);
 bool	read_bytes(int fd, char *c);
 
 /*PARSE IDENTIFIERS*/
-void	init_textures(t_texture *t);
-int		parse_identifiers(t_data *data, int fd);
+bool	parse_identifiers(t_data *data, int fd);
 
-/*GET PATH*/
+/*GET TEXTURES*/
+void	init_textures(t_texture *t);
 bool	get_path(char **path, char c, int fd, char *id);
+
+/*GET COLORS*/
+// static bool	get_color(char *rgb, char c, int fd, char id);
 
 /*FILL ARRAY*/
 bool	fill_array(t_data *data, int fd, char *cub);

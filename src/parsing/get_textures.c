@@ -1,17 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_path.c                                         :+:      :+:    :+:   */
+/*   get_textures.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 16:58:06 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 17:21:37 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 #include <stdlib.h> //malloc, realloc
+
+void	init_textures(t_texture *t)
+{
+	t->north = NULL;
+	t->south = NULL;
+	t->east = NULL;
+	t->west = NULL;
+}
 
 static bool	alloc_path(char ***path, int *size)
 {

@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 17:11:08 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 17:25:02 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,6 @@
 #include <fcntl.h> //open
 #include <unistd.h> //write, read, FILENO
 #include <stdio.h> //perror
-
-void	init_textures(t_texture *t)
-{
-	t->north = NULL;
-	t->south = NULL;
-	t->east = NULL;
-	t->west = NULL;
-}
 
 // static bool	path_is_valid(char *path, char *id)
 // {
@@ -65,6 +57,9 @@ static bool	parse_texture(char **path, char c, int fd, char *id)
 	return (SUCCESS);
 }
 
+// static bool	get_color(char *rgb, char c, int fd, char id)
+// {}
+
 static bool	parse_color(t_color *rgb, char c, int fd, char id)
 {
 	(void) rgb;
@@ -89,7 +84,7 @@ static bool	parse_color(t_color *rgb, char c, int fd, char id)
 	return (SUCCESS);
 }
 
-int	parse_identifiers(t_data *data, int fd)
+bool	parse_identifiers(t_data *data, int fd)
 {
 	ssize_t	i;
 	char	c;
