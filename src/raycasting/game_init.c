@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/23 16:52:26 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 17:36:27 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,19 @@ void	game_init(t_game *game)
 	game->rotate_speed = M_PI / 180;
 	player_init(game);
 	game->mlx_ptr = mlx_init();
+	// game->win_ptr = mlx_new_window(game->mlx_ptr, WIDTH, HEIGHT, "cub3D");
+	// game->img.mlx_img = mlx_new_image(game->mlx_ptr, WIDTH, HEIGHT);
+	// game->img.addr = mlx_get_data_addr(game->img.mlx_img, &game->img.bpp, &game->img.size_line, &game->img.endian);
+	// mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img.mlx_img, 0, 0);
+}
+
+int	open_window(t_game *game)
+{
 	game->win_ptr = mlx_new_window(game->mlx_ptr, WIDTH, HEIGHT, "cub3D");
+	if (!game->win_ptr)
+		return (ERROR);
 	game->img.mlx_img = mlx_new_image(game->mlx_ptr, WIDTH, HEIGHT);
 	game->img.addr = mlx_get_data_addr(game->img.mlx_img, &game->img.bpp, &game->img.size_line, &game->img.endian);
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img.mlx_img, 0, 0);
+	return (SUCCESS);
 }

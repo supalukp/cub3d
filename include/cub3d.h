@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/14 12:00:23 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 16:55:22 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,10 @@
 # include <stdlib.h>
 # include <mlx.h>
 # include <math.h>
+# include <stdbool.h>
+
+# define SUCCESS 0
+# define ERROR 1
 
 typedef struct	s_map
 {
@@ -71,5 +75,8 @@ typedef struct	s_data
 	t_pos		p; //player
 	t_cd		d; //cardinal direction
 }	t_data;
+
+void	display_string(char *id, char *s);
+bool	display_err(char *error, char *id);
 
 #endif

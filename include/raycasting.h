@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 13:39:06 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 17:41:12 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,16 @@
 # define RAYCASTING_H
 
 #include <stdbool.h>
-
 #include "cub3d.h"
 
 # define WIDTH 1280
 # define HEIGHT 720
 # define FOV (66 * (M_PI / 180.0))
+
+# define NORTH "textures/north.xpm"
+# define SOUTH "textures/south.xpm"
+# define EAST "textures/east.xpm"
+# define WEST "textures/west.xpm"
 
 typedef struct s_img
 {
@@ -30,12 +34,31 @@ typedef struct s_img
 	int		endian;
 }	t_img;
 
+typedef struct s_xpm_img
+{
+	void	*img;
+	char	*addr;
+	int		bpp;
+	int		size_line;
+	int		endian;
+	int		width;
+	int		height;
+}	t_xpm_img;
+
+typedef struct s_texture_img
+{
+	t_xpm_img	NO;
+	t_xpm_img	SO;
+	t_xpm_img	WE;
+	t_xpm_img	EA;
+
+}	t_texture_img;
+
 typedef struct s_player
 {
 	double	x;
 	double	y;
-	double	angle; // direction
-
+	double	angle;
 	bool	key_press_w;
 	bool	key_press_a;
 	bool	key_press_s;
@@ -68,40 +91,41 @@ typedef struct s_wall
 	int		wall_height;
 	int		start_point;
 	int		end_point;
-
 }	t_wall;
 
 typedef struct s_game
 {
-	void	*mlx_ptr;
-	void	*win_ptr;
-
-	t_img	img;
-	t_ray	ray;
-	t_wall	wall;
+	void		*mlx_ptr;
+	void		*win_ptr;
+	t_img		img;
+	t_ray		ray;
+	t_wall		wall;
 	t_player	player;
-	double	tile_size;
-	double	minimap_tile_size;
-	double	rotate_speed;
-	double	move_speed;
-
-	char **map;
-	int		map_width;
-	int		map_height;
-
+	t_texture_img	texture;
+	double		tile_size;
+	double		minimap_tile_size;
+	double		rotate_speed;
+	double		move_speed;
+	char		**map;
+	int			map_width;
+	int			map_height;
 }	t_game;
-
 
 char	**create_map(void);
 
 /* init */
 void	game_init(t_game *game);
 void	player_init(t_game *game);
+int		open_window(t_game *game);
 
 /* keypress*/
+void	event_manage(t_game *game);
 int		key_press(int keysym, t_game *game);
 int		key_release(int keysym, t_game *game);
 void	move_player(t_player *player, t_game *game);
+
+/* texture */
+int		texture_load(t_game *game);
 
 /* rendering */
 void	put_pixel(t_game *game, int x, int y, int color);
@@ -119,6 +143,8 @@ void	draw_line_ray(t_game *game, t_ray *ray, int line_len, int color);
 
 /* free */
 void	free_data(t_game *game);
-int	ft_close(t_game *game);
+void	texture_free(t_game *game);
+int		err_texture_free(t_game *game);
+int		ft_close(t_game *game);
 
 #endif

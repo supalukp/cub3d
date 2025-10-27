@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 13:21:05 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 17:11:58 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -176,6 +176,7 @@ void	draw_minimap(t_game *game)
 	draw_square_from_center(game->player.x / game->tile_size * game->minimap_tile_size,game->player.y / game->tile_size *game->minimap_tile_size, 5, 0xFF0000, game);
 	draw_line(game, 20 , 0xFF0000);
 }
+
 void	draw_floor_and_ceiling(t_game *game, int floor_color, int ceiling_color)
 {
 	int	y;

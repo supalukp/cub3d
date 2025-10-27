@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 13:17:03 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 13:43:09 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ static void	set_movement_step(t_game *game)
 	else if (ray->dir_y == 0)
 		ray->step_y = 0;
 }
-
 
 static void	calculate_first_dist(t_game *game)
 {

@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 13:20:40 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 13:51:31 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,7 @@
 int	key_press(int keysym, t_game *game)
 {
 	if (keysym == XK_Escape)
-	{
-		free_data(game);
-		exit(1);
-	}
+		ft_close(game);
 	if (keysym == XK_w)
 		game->player.key_press_w = true;
 	if (keysym == XK_s)
@@ -122,4 +119,11 @@ void	move_player(t_player *player, t_game *game)
 		player->x = new_x;
 	if (check_able_to_move(game, player->x, new_y))
 		player->y = new_y;
+}
+
+void	event_manage(t_game *game)
+{
+	mlx_hook(game->win_ptr, 17, 0, ft_close, game);
+	mlx_hook(game->win_ptr, 2, 1L<<0, key_press, game);
+	mlx_hook(game->win_ptr, 3, 1L<<1, key_release, game);
 }

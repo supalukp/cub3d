@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 13:20:13 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 17:11:45 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ void	draw_vertical_line(int col, t_game *game)
 	while (y < HEIGHT)
 	{
 		if (y >= wall->start_point && y <= wall->end_point)
-			put_pixel(game, col, (int)y, 0x0000FF);
+			put_pixel(game, col, (int)y, 0xAEDFFD);
 		y++;
 	}
 }

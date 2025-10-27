@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 13:38:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 17:15:50 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ int	ft_close(t_game *game)
 
 void	free_data(t_game *game)
 {
+	texture_free(game);
 	if (game->map)
 		free(game->map);
 	if (game->img.mlx_img)
