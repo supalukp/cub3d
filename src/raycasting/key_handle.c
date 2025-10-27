@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/23 16:20:52 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 13:20:40 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,24 +101,22 @@ void	move_player(t_player *player, t_game *game)
 	if (player->key_press_w)
 	{
 		new_x += cos_angle * game->move_speed;
-		new_y -= sin_angle * game->move_speed;
+		new_y += sin_angle * game->move_speed;
 	}
 	if (player->key_press_s)
 	{
 		new_x -= cos_angle * game->move_speed;
-		new_y += sin_angle * game->move_speed;
+		new_y -= sin_angle * game->move_speed;
 	}
 	if (player->key_press_a)
 	{
-		double angle_a = player->angle + M_PI / 2;
-		new_x += cos(angle_a) * game->move_speed;
-		new_y -= sin(angle_a) * game->move_speed;
+		new_x += sin_angle * game->move_speed;
+		new_y -= cos_angle * game->move_speed;
 	}
 	if (player->key_press_d)
 	{
-		double angle_d = player->angle - M_PI / 2;
-		new_x += cos(angle_d) * game->move_speed;
-		new_y -= sin(angle_d) * game->move_speed;
+		new_x -= sin_angle * game->move_speed;
+		new_y += cos_angle * game->move_speed;
 	}
 	if (check_able_to_move(game, new_x, player->y))
 		player->x = new_x;

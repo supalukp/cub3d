@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/24 16:17:29 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/27 13:21:05 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,8 @@ void	put_pixel(t_game *game, int x, int y, int color)
 {
 	int	index;
 
-	if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT           )
+	if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT)
 		return ;
-	// pixel = game->img->addr + (y * game->img->line_len + x * (game->img->bpp / 8));
-	// *(unsigned int *)pixel = color;
 	index = y * game->img.size_line + x * game->img.bpp / 8;
 	game->img.addr[index] = color & 0xFF;
 	game->img.addr[index + 1] = (color >> 8) & 0xFF;
@@ -85,7 +83,7 @@ void	draw_line(t_game *game, int line_len, int color)
 	{
 		put_pixel(game, (int)x, (int)y, color);
 		x += cos(game->player.angle);
-		y -= sin(game->player.angle);
+		y += sin(game->player.angle);
 		step++;
 	}
 }
@@ -131,14 +129,37 @@ void	draw_map(t_game *game)
 	}
 }
 
+void	draw_big_map(t_game *game)
+{
+	char	**map;
+	int		x;
+	int		y;
+
+	map = game->map;
+	y = 0;
+	while (map[y])
+	{
+		x = 0;
+		while(map[y][x])
+		{
+			if (map[y][x] == '1')
+				draw_square(x * game->tile_size, y *game->tile_size, game->tile_size, 0xFF0000, game);
+			else
+				draw_square(x * game->tile_size, y *game->tile_size, game->tile_size, 0x000000, game);
+			x++;
+		}
+		y++;
+	}
+}
+
 void	draw_line_ray(t_game *game, t_ray *ray, int line_len, int color)
 {
     double x;
     double y;
     int step ;
 
-	x = game->player.x / game->tile_size * game->minimap_tile_size;
-	y = game->player.y/ game->tile_size * game->minimap_tile_size;
+	x = game->player.x;
+	y = game->player.y;
 	step = 0;
     while (step < line_len)
     {
@@ -185,9 +206,6 @@ int	draw_all(t_game *game)
 	clean_window(game);
 	draw_floor_and_ceiling(game, 0xFFFFFF, 0x000000);
 	raycasting(game);
-	// draw_line(game, 100, 0xFF0000);
-	// draw_map(game);
-	// draw_square_from_center(player->x, player->y, 10, 0xFFFFFF, game);
 	draw_minimap(game);
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img.mlx_img, 0, 0);
 	return (0);
