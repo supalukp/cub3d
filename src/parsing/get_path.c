@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 14:51:05 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 15:06:59 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,14 +47,14 @@ static bool	realloc_path(char **path, int *size, int i)
 
 static bool	find_texture_orientation(t_data *data, char *id, char *path)
 {
-	if (id[0] == 'N' && !data->t.NO)
-		data->t.NO = path;
-	else if (id[0] == 'E' && !data->t.EA)
-		data->t.EA = path;
-	else if (id[0] == 'S' && !data->t.SO)
-		data->t.SO = path;
-	else if (id[0] == 'W' && !data->t.WE)
-		data->t.WE = path;
+	if (id[0] == 'N' && !data->t.north)
+		data->t.north = path;
+	else if (id[0] == 'E' && !data->t.east)
+		data->t.east = path;
+	else if (id[0] == 'S' && !data->t.south)
+		data->t.south = path;
+	else if (id[0] == 'W' && !data->t.west)
+		data->t.west = path;
 	else
 	{
 		free(path);

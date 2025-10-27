@@ -6,17 +6,15 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 14:44:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 15:01:01 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PARSING_H
 # define PARSING_H
 
-#include "cub3d.h"
-#include <stdbool.h>
-
-
+# include "cub3d.h"
+# include <stdbool.h>
 
 # define NO_MAP 2
 # define MAP_TOO_SMALL 3
@@ -31,7 +29,7 @@
 # define ID_ERROR "invalid identifier"
 
 /*PARSING*/
-int 	parser(int argc, char **argv, t_data *data);
+int		parser(int argc, char **argv, t_data *data);
 
 /*PARSING UTILS*/
 bool	open_cub_file(int *fd, char *cub);

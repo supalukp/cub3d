@@ -6,46 +6,46 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 14:44:21 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 15:25:42 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
-#define CUB3D_H
+# define CUB3D_H
 
-#include <mlx.h>
-#include "../libft/libft.h"
+# include <mlx.h>
+# include "../libft/libft.h"
 
 # define SUCCESS 0
 # define ERROR 1
 
-typedef struct	s_map
+typedef struct s_map
 {
-	char **array;
+	char	**array;
 	int		x;
 	int		y;
 }	t_map;
 
 typedef struct s_texture
 {
-	char	*NO;
-	char	*SO;
-	char	*WE;
-	char	*EA;
-} t_texture;
+	char	*north;
+	char	*south;
+	char	*west;
+	char	*east;
+}	t_texture;
 
-typedef struct	s_color
+typedef struct s_color
 {
-	int r;
-	int g;
-	int b;
+	int		r;
+	int		g;
+	int		b;
 }	t_color; //color conv: int color = (r << 16) | (g << 8) | b;
 
 typedef struct s_pos
 {
-	int x;
-	int y;
-	// int z;
+	int		x;
+	int		y;
+	// int		z;
 }	t_pos; //2D position
 
 typedef enum e_cd
@@ -56,7 +56,7 @@ typedef enum e_cd
 	W,
 }	t_cd; //cardinal direction
 
-typedef struct	s_data
+typedef struct s_data
 {
 	t_map		map;
 	t_texture	t;
