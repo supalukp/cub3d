@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 15:08:18 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/27 16:24:24 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,12 @@ int	parser(int argc, char **argv, t_data *data)
 		return (ERROR);
 	init_textures(&data->t);
 	ret = parse_identifiers(data, fd);
-	if (ret == -1)
+	if (ret != 0)
+	{
+		close(fd);
+		clean_textures(&data->t);
 		return (ERROR);
+	}
 	display_string("NO", data->t.north);
 	display_string("SO", data->t.south);
 	display_string("WE", data->t.west);
