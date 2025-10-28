@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 17:11:45 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/28 16:13:54 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,16 @@ void	draw_vertical_line(int col, t_game *game)
 	}
 }
 
+// t_texture_img	set_wall_direction(t_game *game)
+// {
+// 	t_ray *ray;
+
+// 	ray = &game->ray;
+// 	if (ray->on_x_axis && ray->dir_x > 0)
+
+
+// }
+
 void	calculate_wall_height(t_game *game, double ray_angle)
 {
 	t_wall	*wall;
@@ -94,6 +104,7 @@ void	raycasting(t_game *game)
 		ray_angle = start_angle + (col * angle_step);
 		ray_init(game, ray_angle);
 		calculate_lenght_to_wall(game);
+		// set_wall_direction(game); // TODO
 		calculate_wall_height(game, ray_angle);
 		draw_vertical_line(col, game);
 		col++;

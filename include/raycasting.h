@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 17:41:12 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/28 18:02:09 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,15 +27,6 @@
 
 typedef struct s_img
 {
-	void	*mlx_img;
-	char	*addr;
-	int		bpp;
-	int		size_line;
-	int		endian;
-}	t_img;
-
-typedef struct s_xpm_img
-{
 	void	*img;
 	char	*addr;
 	int		bpp;
@@ -43,16 +34,25 @@ typedef struct s_xpm_img
 	int		endian;
 	int		width;
 	int		height;
-}	t_xpm_img;
+}	t_img;
 
-typedef struct s_texture_img
-{
-	t_xpm_img	NO;
-	t_xpm_img	SO;
-	t_xpm_img	WE;
-	t_xpm_img	EA;
+// typedef struct s_xpm_img
+// {
+// 	void	*img;
+// 	char	*addr;
+// 	int		bpp;
+// 	int		size_line;
+// 	int		endian;
+// }	t_xpm_img;
 
-}	t_texture_img;
+// typedef struct s_texture_img
+// {
+// 	t_xpm_img	NO;
+// 	t_xpm_img	SO;
+// 	t_xpm_img	WE;
+// 	t_xpm_img	EA;
+
+// }	t_texture_img;
 
 typedef struct s_player
 {
@@ -83,6 +83,7 @@ typedef struct s_ray
 	double	first_dist_y;
 	double	total_distance;
 	bool	on_x_axis;
+	int		wall_side;
 }	t_ray;
 
 typedef struct s_wall
@@ -97,11 +98,11 @@ typedef struct s_game
 {
 	void		*mlx_ptr;
 	void		*win_ptr;
-	t_img		img;
+	t_img		mlx_img;
 	t_ray		ray;
-	t_wall		wall;
 	t_player	player;
-	t_texture_img	texture;
+	t_wall		wall;
+	t_img		textures[4];
 	double		tile_size;
 	double		minimap_tile_size;
 	double		rotate_speed;

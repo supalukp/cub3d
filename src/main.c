@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 17:36:18 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/28 17:50:41 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ int	main(void)
 	t_game	game;
 
 	game_init(&game);
-	if (texture_load(&game))
-		return (err_texture_free(&game));
+	// if (texture_load(&game))
+	// 	return (err_texture_free(&game));
 	open_window(&game);
 	event_manage(&game);
 	mlx_loop_hook(game.mlx_ptr, draw_all, &game);

@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 17:11:58 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/28 17:50:20 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@ void	put_pixel(t_game *game, int x, int y, int color)
 
 	if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT)
 		return ;
-	index = y * game->img.size_line + x * game->img.bpp / 8;
-	game->img.addr[index] = color & 0xFF;
-	game->img.addr[index + 1] = (color >> 8) & 0xFF;
-	game->img.addr[index + 2] = (color >> 16) & 0xFF;
+	index = y * game->mlx_img.size_line + x * game->mlx_img.bpp / 8;
+	game->mlx_img.addr[index] = color & 0xFF;
+	game->mlx_img.addr[index + 1] = (color >> 8) & 0xFF;
+	game->mlx_img.addr[index + 2] = (color >> 16) & 0xFF;
 }
 
 void	draw_square(int x, int y, int size, int color, t_game *game)
@@ -120,7 +120,7 @@ void	draw_map(t_game *game)
 		while(map[y][x])
 		{
 			if (map[y][x] == '1')
-				draw_square(x * game->minimap_tile_size, y *game->minimap_tile_size, game->minimap_tile_size, 0x00FF00, game);
+				draw_square(x * game->minimap_tile_size, y *game->minimap_tile_size, game->minimap_tile_size, 0xFEB1B5, game);
 			else
 				draw_square(x * game->minimap_tile_size, y *game->minimap_tile_size, game->minimap_tile_size, 0x000000, game);
 			x++;
@@ -208,6 +208,6 @@ int	draw_all(t_game *game)
 	draw_floor_and_ceiling(game, 0xFFFFFF, 0x000000);
 	raycasting(game);
 	draw_minimap(game);
-	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->img.mlx_img, 0, 0);
+	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->mlx_img.img, 0, 0);
 	return (0);
 }
