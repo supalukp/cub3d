@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 17:54:40 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/28 14:54:57 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ bool	path_is_valid(char *path, char *id)
 	// int	fd;
 	
 	if (path[0] == '\0')
-		return (display_err(NO_PATH_ERROR, id));
+		return (display_err(NO_PATH, id));
 	// fd = open(path, O_RDONLY); //TODO to put back once we have working textures
 	// if (fd == -1)
 	// {
@@ -79,7 +79,7 @@ bool	get_path(char **path, char c, int fd, char *id)
 	int		i;
 
 	if (*path)
-		return (display_err(PATH_DOUBLE_ERROR, id));
+		return (display_err(DOUBLE_PATH_ERROR, id));
 	if (alloc_path(&path, &size) == ERROR)
 		return (display_err(PATH_ALLOC_ERROR, id));
 	// ft_printf("GETTING PATH for %s\n", id);

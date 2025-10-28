@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 14:45:41 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/28 17:11:09 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ int	main(int argc, char **argv)
 
 	if (parser(argc, argv, &data) == ERROR)
 		return (ERROR);
-	// clean_array(data.map.array);
+	clean_array(data.map.array);
+	clean_textures(&data.t);
 	return (SUCCESS);
 }

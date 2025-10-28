@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:18:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/15 20:12:26 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/28 18:01:51 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int	get_width(char *line, int *curr_width, int i)
 	return (width);
 }
 
-static bool	get_map_size(int fd, int *width, int *height)
+static bool	get_map_size(int fd, int *width, int *height, int start)
 {
 	char	*line;
 
@@ -45,6 +45,12 @@ static bool	get_map_size(int fd, int *width, int *height)
 		line = get_next_line(fd);
 		if (!line)
 			break ;
+		if (start > 0)
+		{
+			free(line);
+			start--;
+			continue ;
+		}
 		if (ft_strcmp(line, "\n") != 0)
 		{
 			(*height)++;
@@ -92,7 +98,7 @@ static bool	alloc_array(int height, int width, char ***array)
 	return (SUCCESS);
 }
 
-static bool	fill_array_lines(t_map *map, int fd, int i)
+static bool	fill_array_lines(t_map *map, int fd, int i, int *start)
 {
 	int		j;
 	int		bytes;
@@ -102,16 +108,19 @@ static bool	fill_array_lines(t_map *map, int fd, int i)
 	while (j <= map->x + 1)
 	{
 		bytes = read(fd, &c, 1);
+		if (bytes <= 0)
+			break ;
+		if (*start > 0)
+		{
+			if (c == '\n')
+				(*start)--;
+			continue ;	
+		}
 		if (i == 0 && c == '\n' && j == 0)
 			continue ;
 		if (i > 0 && c == '\n' && j == 0)
-		{
-			clean_array(map->array);
-			close(fd);
-			ft_printf("Error: newlines inside or after the map\n");
-			return (ERROR);
-		}
-		if (bytes <= 0 || c == '\n')
+			return (display_map_error(map->array, NEWLINES_IN_MAP));
+		if (c == '\n')
 			break ;
 		map->array[i][j] = c;
 		j++;
@@ -119,11 +128,11 @@ static bool	fill_array_lines(t_map *map, int fd, int i)
 	return (SUCCESS);
 }
 
-bool	fill_array(t_data *data, int fd, char *cub)
+bool	fill_array(t_data *data, int fd, char *cub, int start)
 {
 	int	i;
 
-	if (get_map_size(fd, &data->map.x, &data->map.y) == ERROR)
+	if (get_map_size(fd, &data->map.x, &data->map.y, start) == ERROR)
 		return (ERROR);
 	if (open_cub_file(&fd, cub) == ERROR)
 		return (ERROR);
@@ -135,8 +144,11 @@ bool	fill_array(t_data *data, int fd, char *cub)
 	i = 0;
 	while (i < data->map.y + 1)
 	{
-		if (fill_array_lines(&data->map, fd, i) == ERROR)
+		if (fill_array_lines(&data->map, fd, i, &start) == ERROR)
+		{
+			close(fd);
 			return (ERROR);
+		}
 		i++;
 	}
 	close(fd);
