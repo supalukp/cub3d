@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_init.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/28 17:52:39 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/29 16:27:02 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	open_window(t_game *game)
 	game->win_ptr = mlx_new_window(game->mlx_ptr, WIDTH, HEIGHT, "cub3D");
 	if (!game->win_ptr)
 		return (ERROR);
-	game->mlx_img.img = mlx_new_image(game->mlx_p+tr, WIDTH, HEIGHT);
+	game->mlx_img.img = mlx_new_image(game->mlx_ptr, WIDTH, HEIGHT);
 	game->mlx_img.addr = mlx_get_data_addr(game->mlx_img.img, &game->mlx_img.bpp, &game->mlx_img.size_line, &game->mlx_img.endian);
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->mlx_img.img, 0, 0);
 	game->mlx_img.width = WIDTH;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/28 17:51:07 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/29 16:52:08 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	ft_close(t_game *game)
 
 void	free_data(t_game *game)
 {
-	// texture_free(game);
+	texture_free(game);
 	if (game->map)
 		free(game->map);
 	if (game->mlx_img.img)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/28 18:02:09 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/29 16:49:02 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,7 @@ int		key_release(int keysym, t_game *game);
 void	move_player(t_player *player, t_game *game);
 
 /* texture */
-int		texture_load(t_game *game);
+int	load_texture(t_game *game);
 
 /* rendering */
 void	put_pixel(t_game *game, int x, int y, int color);
