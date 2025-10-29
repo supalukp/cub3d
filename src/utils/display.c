@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 18:35:51 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/27 17:06:51 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 13:56:03 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,14 +39,14 @@ void	display_string(char *id, char *s)
 		ft_printf("%s: %s\n", id, s);
 }
 
-bool	display_err(char *error, char *id)
+int	display_err(char *error, char *id)
 {
 	ft_printf("Error: ");
 	display_string(id, error);
 	return (ERROR);
 }
 
-bool	display_map_error(char **map, char *error)
+int	display_map_error(char **map, char *error)
 {
 	ft_printf("Error: ");
 	display_string(NULL, error);
@@ -54,4 +54,17 @@ bool	display_map_error(char **map, char *error)
 		return (ERROR);
 	clean_array(map);
 	return (ERROR);
+}
+
+void	display_data(t_data *data)
+{
+	display_string("NO", data->t.north);
+	display_string("SO", data->t.south);
+	display_string("WE", data->t.west);
+	display_string("EA", data->t.east);
+	ft_printf("C: R: %d G: %d B: %d\n", data->c.r, data->c.g, data->c.b);
+	ft_printf("F: R: %d G: %d B: %d\n", data->f.r, data->f.g, data->f.b);
+	ft_printf("player: x: %d, y: %d, dir: %d\n", data->p.x, data->p.y, data->d);
+	ft_printf("map: x: %d, y: %d\n", data->map.x, data->map.y);
+	display_array(data->map.array);
 }

@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/28 14:54:57 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 14:25:33 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,13 @@ void	init_textures(t_texture *t)
 	t->west = NULL;
 }
 
-bool	path_is_valid(char *path, char *id)
+int	path_is_valid(char *path, char *id)
 {
 	// int	fd;
-	
+	//
 	if (path[0] == '\0')
 		return (display_err(NO_PATH, id));
-	// fd = open(path, O_RDONLY); //TODO to put back once we have working textures
+	// fd = open(path, O_RDONLY); //TODO to put back when texture path exists
 	// if (fd == -1)
 	// {
 	// 	ft_printf("Error: %s: ", id);
@@ -42,7 +42,7 @@ bool	path_is_valid(char *path, char *id)
 	return (SUCCESS);
 }
 
-static bool	alloc_path(char ***path, int *size)
+static int	alloc_path(char ***path, size_t *size)
 {
 	*size = 5;
 	**path = malloc(sizeof(char) * ((*size) + 1));
@@ -52,15 +52,15 @@ static bool	alloc_path(char ***path, int *size)
 	return (SUCCESS);
 }
 
-static bool	realloc_path(char ***path, int *size, int i)
+static int	realloc_path(char ***path, size_t *size, size_t i)
 {
-	int		new_size;
+	size_t	new_size;
 	char	*tmp_path;
 
 	if (i >= (*size) - 1)
 	{
 		new_size = (*size) * 2;
-		tmp_path = realloc(**path, sizeof(char) * (new_size + 1)); //TODO change to only authorised functions
+		tmp_path = ft_realloc_char(**path, *size, new_size);
 		if (!tmp_path)
 		{
 			free(**path);
@@ -73,16 +73,15 @@ static bool	realloc_path(char ***path, int *size, int i)
 	return (SUCCESS);
 }
 
-bool	get_path(char **path, char c, int fd, char *id)
+int	get_path(char **path, char c, int fd, char *id)
 {
-	int		size;
-	int		i;
+	size_t	size;
+	size_t	i;
 
 	if (*path)
 		return (display_err(DOUBLE_PATH_ERROR, id));
 	if (alloc_path(&path, &size) == ERROR)
 		return (display_err(PATH_ALLOC_ERROR, id));
-	// ft_printf("GETTING PATH for %s\n", id);
 	i = 0;
 	while (true)
 	{
@@ -97,6 +96,5 @@ bool	get_path(char **path, char c, int fd, char *id)
 		(*path)[i] = c;
 		i++;
 	}
-	// ft_printf("%s\n", *path);
 	return (SUCCESS);
 }

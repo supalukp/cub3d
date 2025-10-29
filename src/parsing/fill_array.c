@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:18:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/28 18:01:51 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 14:55:47 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int	get_width(char *line, int *curr_width, int i)
 	return (width);
 }
 
-static bool	get_map_size(int fd, int *width, int *height, int start)
+static int	get_map_size(int fd, int *width, int *height, int start)
 {
 	char	*line;
 
@@ -58,18 +58,13 @@ static bool	get_map_size(int fd, int *width, int *height, int start)
 		}
 		free(line);
 	}
-	close(fd);
 	(*width)--;
-	if (*height < 2 || *width < 2)
-	{
-		if (*height < 0 || *width < 0)
-			return (display_map_error(NULL, NO_MAP));
-		return (display_map_error(NULL, MAP_TOO_SMALL));
-	}
+	if (check_error_map_size(fd, *height, *width) == ERROR)
+		return (ERROR);
 	return (SUCCESS);
 }
 
-static bool	alloc_array(int height, int width, char ***array)
+static int	alloc_array(int height, int width, char ***array)
 {
 	int	i;
 
@@ -98,23 +93,21 @@ static bool	alloc_array(int height, int width, char ***array)
 	return (SUCCESS);
 }
 
-static bool	fill_array_lines(t_map *map, int fd, int i, int *start)
+static int	fill_array_lines(t_map *map, int fd, int i, int *start)
 {
 	int		j;
-	int		bytes;
 	char	c;
 
 	j = 0;
 	while (j <= map->x + 1)
 	{
-		bytes = read(fd, &c, 1);
-		if (bytes <= 0)
+		if (read_bytes(fd, &c) == ERROR)
 			break ;
 		if (*start > 0)
 		{
 			if (c == '\n')
 				(*start)--;
-			continue ;	
+			continue ;
 		}
 		if (i == 0 && c == '\n' && j == 0)
 			continue ;
@@ -128,7 +121,7 @@ static bool	fill_array_lines(t_map *map, int fd, int i, int *start)
 	return (SUCCESS);
 }
 
-bool	fill_array(t_data *data, int fd, char *cub, int start)
+int	fill_array(t_data *data, int fd, char *cub, int start)
 {
 	int	i;
 

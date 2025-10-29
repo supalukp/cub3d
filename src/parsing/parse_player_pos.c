@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 15:30:19 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/13 16:12:20 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 13:55:23 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ static int	get_position(int x, int y, t_cd cd, t_data *data)
 	data->p.x = x;
 	data->p.y = y;
 	data->d = cd;
-	return (0);
+	return (SUCCESS);
 }
 
-bool	parse_player_pos(char **map, t_data *data)
+int	parse_player_pos(char **map, t_data *data)
 {
 	int	y;
 	int	x;

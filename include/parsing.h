@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/28 17:06:53 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 15:52:13 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,10 @@ three values: red, green and blue."
 # define COLOR_MISSING "missing value(s). Each color is composed of three\
  values: red, green and blue."
 # define COLOR_INVALID_CHAR "invalid character. Each color is composed of \
-three numbers separated by spaces."
+three numbers separated by commas."
+# define SPACE_IN_NB "space inside a color value"
+# define COMMA_END_ERROR "comma after all three values"
+# define SAME_COLOR "same color for both floor and ceiling is invalid."
 
 # define MISSING_COLOR_ID "identifier and color values missing"
 # define MISSING_POS_ID "identifier and path missing"
@@ -47,36 +50,33 @@ three numbers separated by spaces."
 /*PARSING*/
 int		parser(int argc, char **argv, t_data *data);
 
-/*PARSING UTILS*/
-bool	open_cub_file(int *fd, char *cub);
-bool	read_bytes(int fd, char *c);
-bool	check_missing_ids(t_data * data);
-
 /*PARSE IDENTIFIERS*/
-int	parse_identifiers(t_data *data, int fd);
+int		parse_identifiers(t_data *data, int fd);
+
+/*CHECK ERROR IDENTIFIERS*/
+int		check_error_ids(t_data *data);
+
+/*PARSING UTILS*/
+int		open_cub_file(int *fd, char *cub);
+int		read_bytes(int fd, char *c);
 
 /*GET TEXTURES*/
 void	init_textures(t_texture *t);
-bool	get_path(char **path, char c, int fd, char *id);
-bool	path_is_valid(char *path, char *id);
+int		get_path(char **path, char c, int fd, char *id);
+int		path_is_valid(char *path, char *id);
 
 /*GET COLORS*/
 void	init_colors(t_color *ceiling, t_color *floor);
-bool	get_color(t_color *rgb, char c, int fd, char id);
+int		get_color(t_color *rgb, char c, int fd, char id);
 
 /*FILL ARRAY*/
-bool	fill_array(t_data *data, int fd, char *cub, int start);
+int		fill_array(t_data *data, int fd, char *cub, int start);
 
 /*PARSING PLAYER POSITION*/
-bool	parse_player_pos(char **map, t_data *data);
+int		parse_player_pos(char **map, t_data *data);
 
 /*CHECK ERROR MAP*/
-bool	check_map(t_map *m, int x, int y);
-
-/*DISPLAY*/
-void	display_array(char **array);
-bool	display_map_error(char **map, char *error);
-bool	display_err(char *error, char *id);
-void	display_string(char *id, char *s);
+int		check_error_map_size(int fd, int height, int width);
+int		check_map(t_map *m, int x, int y);
 
 #endif

@@ -6,13 +6,13 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/28 16:55:06 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 14:38:58 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-static bool	parse_texture(char **path, char c, int fd, char *id)
+static int	parse_texture(char **path, char c, int fd, char *id)
 {
 	if (read_bytes(fd, &c) == ERROR)
 		return (ERROR);
@@ -35,9 +35,8 @@ static bool	parse_texture(char **path, char c, int fd, char *id)
 	return (SUCCESS);
 }
 
-static bool	parse_color(t_color *rgb, char c, int fd, char id)
+static int	parse_color(t_color *rgb, char c, int fd, char id)
 {
-
 	if (read_bytes(fd, &c) == ERROR)
 		return (ERROR);
 	if (c == ' ')
@@ -52,7 +51,7 @@ static bool	parse_color(t_color *rgb, char c, int fd, char id)
 	return (SUCCESS);
 }
 
-int parse_id(t_data *data, int fd, char c)
+static int	parse_id(t_data *data, int fd, char c)
 {
 	if (c == 'N')
 		return (parse_texture(&data->t.north, c, fd, "NO"));
@@ -68,16 +67,12 @@ int parse_id(t_data *data, int fd, char c)
 		return (parse_color(&data->c, c, fd, 'C'));
 }
 
-int	parse_identifiers(t_data *data, int fd)
+static int	read_ids(t_data *data, int fd)
 {
-	ssize_t	i;
+	int		count;
 	char	c;
-	int count;
-	
-	i = 0;
+
 	count = 0;
-	init_textures(&data->t);
-	init_colors(&data->c, &data->f);
 	while (true)
 	{
 		if (read_bytes(fd, &c) == ERROR)
@@ -88,22 +83,30 @@ int	parse_identifiers(t_data *data, int fd)
 			continue ;
 		if (c == '1' || c == '0')
 			break ;
-		if (c == 'N' || c == 'S' || c == 'W' || c == 'E' || c == 'F' || c == 'C')
+		if (c == 'N' || c == 'S' || c == 'W'
+			|| c == 'E' || c == 'F' || c == 'C')
 		{
-			if(parse_id(data, fd, c) == ERROR)
-				return (-1);
+			if (parse_id(data, fd, c) == ERROR)
+				return (ERROR);
 			count++;
 		}
 		else
-		{
-			ft_printf("c: -%c-\n", c);
-			display_err(INVALID_ID, NULL);
-			return (-1);
-		}
+			return (display_err(INVALID_ID, NULL));
 	}
-	ft_printf("C: RED: %d GREEN: %d BLUE: %d\n", data->c.r, data->c.g, data->c.b);
-	ft_printf("F: RED: %d GREEN: %d BLUE: %d\n", data->f.r, data->f.g, data->f.b);
-	if (check_missing_ids(data) == ERROR)
-		return (-1);
+	return (count);
+}
+
+int	parse_identifiers(t_data *data, int fd)
+{
+	int	count;
+
+	count = 0;
+	init_textures(&data->t);
+	init_colors(&data->c, &data->f);
+	count = read_ids(data, fd);
+	if (count == -1)
+		return (ERROR);
+	if (check_error_ids(data) == ERROR)
+		return (ERROR);
 	return (count);
 }

@@ -6,13 +6,25 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/15 18:34:58 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 14:49:55 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-static bool	check_wall(char c)
+int	check_error_map_size(int fd, int height, int width)
+{
+	close(fd);
+	if (height < 2 || width < 2)
+	{
+		if (height < 0 || width < 0)
+			return (display_map_error(NULL, NO_MAP));
+		return (display_map_error(NULL, MAP_TOO_SMALL));
+	}
+	return (SUCCESS);
+}
+
+static int	check_wall(char c)
 {
 	if (c == ' ')
 		return (ERROR);
@@ -27,7 +39,7 @@ static bool	check_wall(char c)
  * walkable areas ('0') are properly enclosed by walls ('1') and not adjacent
  * to void spaces.
  * */
-static bool	check_map_walls(t_map *m, int x, int y)
+static int	check_map_walls(t_map *m, int x, int y)
 {
 	char	**map;
 	int		xmax;
@@ -59,7 +71,7 @@ static bool	check_map_walls(t_map *m, int x, int y)
  * 2. Checking that all walkable areas ('0') are surrounded by walls or other
  * valid characters
  * 3. Verifying that only valid characters exist in the map ('1', '0', ' ')*/
-bool	check_map(t_map *m, int x, int y)
+int	check_map(t_map *m, int x, int y)
 {
 	char	**map;
 

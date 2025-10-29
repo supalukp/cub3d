@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/28 15:19:13 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 16:20:21 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ void	init_colors(t_color *ceiling, t_color *floor)
 	floor->b = -1;
 }
 
-static bool	get_each_color(char *nb, t_color *rgb, int *i, char id)
+static int	get_each_color(char *nb, t_color *rgb, int *i, char id)
 {
-	int color;
+	int	color;
 
 	if (*i != 0)
 	{
@@ -43,38 +43,49 @@ static bool	get_each_color(char *nb, t_color *rgb, int *i, char id)
 	return (SUCCESS);
 }
 
-bool	get_color(t_color *rgb, char c, int fd, char id)
+static int	copy_digits(char nb[4], int *i, char c, char *id)
 {
-	int	i;
-	char nb[4];
-	
+	if (ft_isdigit(c))
+	{
+		if (*i == 2)
+			return (display_err(COLOR_NB_ERROR, id));
+		nb[*i] = c;
+		(*i)++;
+	}
+	else
+		return (display_err(COLOR_INVALID_CHAR, id));
+	return (SUCCESS);
+}
+
+int	get_color(t_color *rgb, char c, int fd, char id)
+{
+	int		i;
+	char	nb[4];
+
 	i = 0;
 	ft_memset(nb, '\0', 4);
-	while(true)
+	while (true)
 	{
 		if (read_bytes(fd, &c) == ERROR)
 			return (ERROR);
-		if (c == '\n')
-		{
-			if (get_each_color(nb, rgb, &i, id) == ERROR)
-				return (ERROR);
-			break ;
-		}
 		if (c == ' ')
 		{
-			if (get_each_color(nb, rgb, &i, id) == ERROR)
-				return (ERROR);
+			if (nb[0])
+				return (display_err(SPACE_IN_NB, &id));
 			continue ;
 		}
-		else if (ft_isdigit(c))
+		if (c == ',' || c == '\n')
 		{
-			if (i == 2)
-				return (display_err(COLOR_NB_ERROR, &id)); //possibilite de rajouter la value fausse: char *nb
-			nb[i] = c;
-			i++;
+			if (c == ',' && rgb->b != -1)
+				return (display_err(COMMA_END_ERROR, &id));
+			if (get_each_color(nb, rgb, &i, id) == ERROR)
+				return (ERROR);
+			if (c == '\n')
+				break ;
+			continue ;
 		}
-		else
-			return (display_err(COLOR_INVALID_CHAR, &id));
+		if (copy_digits(nb, &i, c, &id) == ERROR)
+			return (ERROR);
 	}
 	return (SUCCESS);
 }

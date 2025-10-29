@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 15:25:42 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 14:56:20 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include "../libft/libft.h"
 
 # define SUCCESS 0
-# define ERROR 1
+# define ERROR -1
 
 typedef struct s_map
 {
@@ -67,7 +67,15 @@ typedef struct s_data
 }	t_data;
 
 /*UTILS*/
+void	*ft_realloc_char(void *ptr, size_t old_size, size_t new_size);
 int		ft_strcmp(const char *s1, const char *s2);
+
+/*DISPLAY*/
+void	display_array(char **array);
+int		display_map_error(char **map, char *error);
+int		display_err(char *error, char *id);
+void	display_string(char *id, char *s);
+void	display_data(t_data *data);
 
 /*CLEAN*/
 void	clean_array(char **array);
