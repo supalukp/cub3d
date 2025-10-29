@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 16:54:23 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/29 20:55:29 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,5 @@ int	err_texture_free(t_game *game)
 		mlx_destroy_display(game->mlx_ptr);
 	if (game->mlx_ptr)
 		free(game->mlx_ptr);
-	// display_err("Texture load failed", NULL);
 	return (ERROR);
 }

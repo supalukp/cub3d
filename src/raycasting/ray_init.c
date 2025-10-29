@@ -3,15 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   ray_init.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 13:43:09 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/29 22:12:27 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting.h"
 
+/**
+ * Function: set_movement_step
+ * 
+ * Determines the direction (step) the ray will move along X and Y axes
+ * based on the ray direction.
+ *
+ * @param game pointer to the main game structure
+ * @return void
+ */
 static void	set_movement_step(t_game *game)
 {
 	t_ray *ray;
@@ -31,6 +40,15 @@ static void	set_movement_step(t_game *game)
 		ray->step_y = 0;
 }
 
+/**
+ * Function: calculate_first_dist
+ * 
+ * Calculates the distance from the player position to the first vertical
+ * and horizontal grid lines along the ray.
+ *
+ * @param game pointer to the main game structure
+ * @return void
+ */
 static void	calculate_first_dist(t_game *game)
 {
 	t_ray	*ray;
@@ -47,6 +65,15 @@ static void	calculate_first_dist(t_game *game)
 		ray->first_dist_y = ((ray->map_y + 1) * game->tile_size - ray->r_y) * ray->one_unit_dist_y / game->tile_size;
 }
 
+/**
+ * Function: calculate_one_unit_dist
+ * 
+ * Calculates the distance the ray go along X or Y to cross one tile.
+ * Sets distance to INFINITY if the ray is exactly vertical or horizontal (for not devide by 0).
+ *
+ * @param game pointer to the main game structure
+ * @return void
+ */
 static void	calculate_one_unit_dist(t_game *game)
 {
 	t_ray *ray;
@@ -62,10 +89,20 @@ static void	calculate_one_unit_dist(t_game *game)
 		ray->one_unit_dist_y = game->tile_size / fabs(ray->dir_y);
 }
 
-/*
-	if one of dir_x/y is equal to 0, it means they are on 90 degree so it's only touching on axis
-	dir_x = 0; move on y-axis = only y direction will touch the next point
-*/
+/**
+ * Function: ray_init
+ * 
+ * Initializes a ray for a given angle: sets player position, player position in map coordinate,
+ * ray direction, step direction, distance per grid unit, and distance to first grid lines.
+ * 
+ * If dir_x or dir_y is 0, the ray is pointing exactly along one axis. 
+ * For example, if dir_x = 0, the ray moves only along the Y-axis, 
+ * so only the Y direction will advance to the next grid point.
+ *
+ * @param game pointer to the main game structure
+ * @param ray_angle the angle of the current ray
+ * @return void
+ */
 void	ray_init(t_game *game, double ray_angle)
 {
 	t_ray *ray;

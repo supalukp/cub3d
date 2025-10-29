@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 16:49:02 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/29 20:41:34 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,29 +36,11 @@ typedef struct s_img
 	int		height;
 }	t_img;
 
-// typedef struct s_xpm_img
-// {
-// 	void	*img;
-// 	char	*addr;
-// 	int		bpp;
-// 	int		size_line;
-// 	int		endian;
-// }	t_xpm_img;
-
-// typedef struct s_texture_img
-// {
-// 	t_xpm_img	NO;
-// 	t_xpm_img	SO;
-// 	t_xpm_img	WE;
-// 	t_xpm_img	EA;
-
-// }	t_texture_img;
-
 typedef struct s_player
 {
-	double	x;
+	double	x; // in pixel
 	double	y;
-	double	angle;
+	double	angle; //base on start direction (N S W E) on radian
 	bool	key_press_w;
 	bool	key_press_a;
 	bool	key_press_s;
@@ -69,29 +51,29 @@ typedef struct s_player
 
 typedef struct s_ray
 {
-	double	r_x;
+	double	r_x; //ray’s current position in world space
 	double	r_y;
-	int		map_x;
+	int		map_x; //tile coordinates in the map grid
 	int		map_y;
-	double	dir_x;
+	double	dir_x; //ray direction vector
 	double	dir_y;
-	int		step_x;
+	int		step_x; //direction the ray moves in the grid
 	int		step_y;
-	double	one_unit_dist_x;
+	double	one_unit_dist_x; //distance the ray travels to cross one grid square
 	double	one_unit_dist_y;
-	double	first_dist_x;
+	double	first_dist_x; //distance from player to the first grid intersection
 	double	first_dist_y;
-	double	total_distance;
-	bool	on_x_axis;
-	int		wall_side;
+	double	total_distance; //distance from player to the wall hit
+	bool	on_x_axis; //ray hit on vertical or horizontal
 }	t_ray;
 
 typedef struct s_wall
 {
-	double	dist_fixed_fish_eye;
-	int		wall_height;
-	int		start_point;
-	int		end_point;
+	double		dist_fixed_fish_eye; //corrected distance to avoid fish-eye
+	int			wall_height; // wall height on screen
+	int			start_point; // start of vertical pixel to draw a wall
+	int			end_point; // finish point on vertical
+	t_cd		wall_side; // N S W E
 }	t_wall;
 
 typedef struct s_game
@@ -102,13 +84,13 @@ typedef struct s_game
 	t_ray		ray;
 	t_player	player;
 	t_wall		wall;
-	t_img		textures[4];
+	t_img		textures[4]; // array of wall textures (N S E W)
 	double		tile_size;
 	double		minimap_tile_size;
 	double		rotate_speed;
 	double		move_speed;
 	char		**map;
-	int			map_width;
+	int			map_width; // map dimension
 	int			map_height;
 }	t_game;
 

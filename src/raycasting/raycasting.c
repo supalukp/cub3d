@@ -3,15 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/28 16:13:54 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/29 22:05:34 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting.h"
 
+/**
+ * Function: hit_wall
+ * 
+ * Checks if the given map coordinates correspond to a wall.
+ *
+ * @param x X-coordinate in the map
+ * @param y Y-coordinate in the map
+ * @param game pointer to the main game structure
+ * @return true if there is a wall, else false
+ */
 static bool	hit_wall(int x, int y, t_game *game)
 {
 	if (game->map[y][x] == '1')
@@ -19,6 +29,15 @@ static bool	hit_wall(int x, int y, t_game *game)
 	return (false);
 }
 
+/**
+ * Function: calculate_lenght_to_wall
+ * 
+ * Performs DDA raycasting to find the distance from the player to the nearest wall.
+ * Updates ray->total_distance and ray->on_x_axis.
+ *
+ * @param game pointer to the main game structure
+ * @return void
+ */
 void	calculate_lenght_to_wall(t_game *game)
 {
 	t_ray *ray;
@@ -49,6 +68,16 @@ void	calculate_lenght_to_wall(t_game *game)
 		ray->total_distance = ray->first_dist_y - ray->one_unit_dist_y;
 }
 
+/**
+ * Function: draw_vertical_line
+ * 
+ * Draws a vertical slice of the wall at the given screen column.
+ * Only draws pixels between wall->start_point and wall->end_point.
+ *
+ * @param col the column of the screen to draw
+ * @param game pointer to the main game structure
+ * @return void
+ */
 void	draw_vertical_line(int col, t_game *game)
 {
 	t_wall *wall;
@@ -64,16 +93,46 @@ void	draw_vertical_line(int col, t_game *game)
 	}
 }
 
-// t_texture_img	set_wall_direction(t_game *game)
-// {
-// 	t_ray *ray;
+/**
+ * Function: set_wall_direction
+ * 
+ * Check which wall side (N S E W) the ray hit.
+ * This is used for textures rendering.
+ *
+ * @param game pointer to the main game structure
+ * @return void
+ */
+void	set_wall_direction(t_game *game)
+{
+	t_ray *ray;
 
-// 	ray = &game->ray;
-// 	if (ray->on_x_axis && ray->dir_x > 0)
+	ray = &game->ray;
+	if (ray->on_x_axis)
+	{
+		if (ray->dir_x > 0)
+			game->wall.wall_side = E;
+		else
+			game->wall.wall_side = W;
+	}
+	else
+	{
+		if (ray->dir_y > 0)
+			game->wall.wall_side = S;
+		else
+			game->wall.wall_side = N;
+	}
+}
 
-
-// }
-
+/**
+ * Function: calculate_wall_height
+ * 
+ * Calculates the height of the wall slice on screen based on distance.
+ * Fixed fish-eye and sets wall->start_point and wall->end_point.
+ *
+ * @param game pointer to the main game structure
+ * @param ray_angle the angle of the current ray
+ * @return void
+ */
 void	calculate_wall_height(t_game *game, double ray_angle)
 {
 	t_wall	*wall;
@@ -89,6 +148,16 @@ void	calculate_wall_height(t_game *game, double ray_angle)
 		wall->end_point = HEIGHT - 1;
 }
 
+/**
+ * Function: raycasting
+ * 
+ * Main rendering loop: casts rays for every column of the screen,
+ * calculates wall distances, sets wall direction, calculates wall height, 
+ * and renders wall with correct wall texture (soon).
+ *
+ * @param game pointer to the main game structure
+ * @return void
+ */
 void	raycasting(t_game *game)
 {
 	int		col;
@@ -104,7 +173,8 @@ void	raycasting(t_game *game)
 		ray_angle = start_angle + (col * angle_step);
 		ray_init(game, ray_angle);
 		calculate_lenght_to_wall(game);
-		// set_wall_direction(game); // TODO
+		set_wall_direction(game);
+		// printf("wall side = %d\n", game->wall.wall_side);
 		calculate_wall_height(game, ray_angle);
 		draw_vertical_line(col, game);
 		col++;

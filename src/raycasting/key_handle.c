@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   key_handle.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/27 13:51:31 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/29 21:58:24 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,15 @@
 #include <math.h>
 #include <X11/keysym.h>
 
+/**
+ * Function: key_press
+ * 
+ * Handles key press events and updates player movement flags.
+ *
+ * @param keysym key code from X11
+ * @param game pointer to the main game structure
+ * @return 0
+ */
 int	key_press(int keysym, t_game *game)
 {
 	if (keysym == XK_Escape)
@@ -33,6 +42,15 @@ int	key_press(int keysym, t_game *game)
 	return (0);
 }
 
+/**
+ * Function: key_release
+ * 
+ * Handles key release events and resets player movement flags.
+ *
+ * @param keysym key code from X11
+ * @param game pointer to the main game structure
+ * @return 0
+ */
 int	key_release(int keysym, t_game *game)
 {
 	if (keysym == XK_w)
@@ -50,6 +68,16 @@ int	key_release(int keysym, t_game *game)
 	return (0);
 }
 
+/**
+ * Function: check_able_to_move
+ * 
+ * Checks if the player can move to a new position without colliding with walls.
+ *
+ * @param game pointer to the main game structure
+ * @param new_x new x-coordinate
+ * @param new_y new y-coordinate
+ * @return true if the position is valid, false if blocked
+ */
 static bool check_able_to_move(t_game *game, double new_x, double new_y)
 {
 	int tile_x;
@@ -76,6 +104,15 @@ static bool check_able_to_move(t_game *game, double new_x, double new_y)
 	return (true);
 }
 
+/**
+ * Function: move_player
+ * 
+ * Updates the player’s position & direction based on keyboard inputs and preventing movement through walls.
+ *  
+ * @param player pointer to player structure 
+ * @param game pointer to the main game structure
+ * @return void
+ */
 void	move_player(t_player *player, t_game *game)
 {
 	double	new_x;
@@ -87,14 +124,16 @@ void	move_player(t_player *player, t_game *game)
 		player->angle -= game->rotate_speed;
 	if (player->key_press_right)
 		player->angle += game->rotate_speed;
+	// Keeps the angle within 0 - 2π radians
 	if (player->angle > 2 * M_PI)
 		player->angle = 0;
 	if (player->angle < 0)
 		player->angle = 2 * M_PI;
+	// Store current position
 	new_x = player->x;
 	new_y = player->y;
-	cos_angle = cos(player->angle);
-	sin_angle = sin(player->angle);
+	cos_angle = cos(player->angle); // give x direction
+	sin_angle = sin(player->angle); // give y direction
 	if (player->key_press_w)
 	{
 		new_x += cos_angle * game->move_speed;
@@ -115,12 +154,22 @@ void	move_player(t_player *player, t_game *game)
 		new_x -= sin_angle * game->move_speed;
 		new_y += cos_angle * game->move_speed;
 	}
+	// Check both x and y to make movement feel natural, player can walk diagonally into a wall, 
+	// slide along it instead of stopping completely
 	if (check_able_to_move(game, new_x, player->y))
 		player->x = new_x;
 	if (check_able_to_move(game, player->x, new_y))
 		player->y = new_y;
 }
 
+/**
+ * Function: event_manage
+ * 
+ * Registers keyboard and window close event hooks.
+ *
+ * @param game pointer to the main game structure
+ * @return void
+ */
 void	event_manage(t_game *game)
 {
 	mlx_hook(game->win_ptr, 17, 0, ft_close, game);
