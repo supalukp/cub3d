@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 15:52:13 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 20:32:05 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ three values: red, green and blue."
 # define COLOR_INVALID_CHAR "invalid character. Each color is composed of \
 three numbers separated by commas."
 # define SPACE_IN_NB "space inside a color value"
-# define COMMA_END_ERROR "comma after all three values"
+# define COMMA_MISPLACED "a comma is misplaced"
+# define COMMA_END_ERROR "comma is unused at the end"
 # define SAME_COLOR "same color for both floor and ceiling is invalid."
 
 # define MISSING_COLOR_ID "identifier and color values missing"
@@ -53,6 +54,10 @@ int		parser(int argc, char **argv, t_data *data);
 /*PARSE IDENTIFIERS*/
 int		parse_identifiers(t_data *data, int fd);
 
+/*INIT IDENTIFIERS*/
+void	init_colors(t_color *ceiling, t_color *floor);
+void	init_textures(t_texture *t);
+
 /*CHECK ERROR IDENTIFIERS*/
 int		check_error_ids(t_data *data);
 
@@ -61,12 +66,10 @@ int		open_cub_file(int *fd, char *cub);
 int		read_bytes(int fd, char *c);
 
 /*GET TEXTURES*/
-void	init_textures(t_texture *t);
 int		get_path(char **path, char c, int fd, char *id);
 int		path_is_valid(char *path, char *id);
 
 /*GET COLORS*/
-void	init_colors(t_color *ceiling, t_color *floor);
 int		get_color(t_color *rgb, char c, int fd, char id);
 
 /*FILL ARRAY*/

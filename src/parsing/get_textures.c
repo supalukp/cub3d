@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 14:25:33 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/29 20:31:36 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,6 @@
 #include <unistd.h> //write, read, FILENO
 #include <stdio.h> //perror
 #include <stdlib.h> //malloc, realloc
-
-void	init_textures(t_texture *t)
-{
-	t->north = NULL;
-	t->south = NULL;
-	t->east = NULL;
-	t->west = NULL;
-}
 
 int	path_is_valid(char *path, char *id)
 {
