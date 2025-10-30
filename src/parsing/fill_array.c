@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:18:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 14:55:47 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 16:35:43 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static int	alloc_array(int height, int width, char ***array)
 	*array = malloc(sizeof(char *) * (height + 2));
 	if (!*array)
 	{
-		perror("Error: malloc");
+		perror("Error\nMalloc");
 		return (ERROR);
 	}
 	while (++i <= height)
@@ -80,7 +80,7 @@ static int	alloc_array(int height, int width, char ***array)
 		(*array)[i] = malloc(sizeof(char) * (width + 2));
 		if (!(*array)[i])
 		{
-			perror("Error: malloc");
+			perror("Error\nMalloc");
 			while (--i >= 0)
 				free((*array)[i]);
 			free(*array);

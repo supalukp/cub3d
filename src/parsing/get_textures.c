@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 20:31:36 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 17:43:34 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	path_is_valid(char *path, char *id)
 	// fd = open(path, O_RDONLY); //TODO to put back when texture path exists
 	// if (fd == -1)
 	// {
-	// 	ft_printf("Error: %s: ", id);
+	// 	ft_printf("Error\n %s: path:", id);
 	// 	perror("");
 	// 	return (ERROR);
 	// }

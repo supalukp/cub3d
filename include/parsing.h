@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 20:32:05 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 17:41:15 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,14 @@
 # include <stdbool.h>
 
 /*ERRORS*/
-# define NO_MAP "map does not exist"
-# define MAP_TOO_SMALL "map is too small"
-# define WALL_ERROR "map must be surrounded by walls"
-# define NEWLINES_IN_MAP "newlines inside or after the map"
-# define MAP_CHAR_ERROR "map can contain N, E, S, W, 1, 0, space" // D in bonus
+# define MISSING_FILE "Missing .cub file"
+
+# define NO_MAP "Map does not exist"
+# define MAP_TOO_SMALL "Map is too small"
+# define WALL_ERROR "Map must be surrounded by walls"
+# define NEWLINES_IN_MAP "Newlines inside or after the map"
+# define MAP_CHAR_ERROR "Map can contain N, E, S, W, 1, 0, space" // Dd bonus
+# define NO_PLAYER_POS "Player position not found. Use N, E, S or W."
 
 # define NO_PATH "no path found"
 # define PATH_ALLOC_ERROR "path allocation failed"
@@ -46,7 +49,7 @@ three numbers separated by commas."
 
 # define MISSING_COLOR_ID "identifier and color values missing"
 # define MISSING_POS_ID "identifier and path missing"
-# define INVALID_ID "invalid identifier"
+# define INVALID_ID "Invalid identifier"
 
 /*PARSING*/
 int		parser(int argc, char **argv, t_data *data);

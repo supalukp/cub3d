@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 14:56:20 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 17:05:59 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,5 +80,6 @@ void	display_data(t_data *data);
 /*CLEAN*/
 void	clean_array(char **array);
 void	clean_textures(t_texture *t);
+int		clean_and_return(char **array, t_texture *t, int ret);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 14:38:58 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 16:06:25 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,11 @@
 static int	parse_texture(char **path, char c, int fd, char *id)
 {
 	if (read_bytes(fd, &c) == ERROR)
-		return (ERROR);
+		return (display_err(INVALID_ID, id));
 	if (c == id[1])
 	{
 		if (read_bytes(fd, &c) == ERROR)
-			return (ERROR);
+			return (display_err(NO_PATH, id));
 		if (c == ' ')
 		{
 			if (get_path(path, c, fd, id) == ERROR)
@@ -38,7 +38,7 @@ static int	parse_texture(char **path, char c, int fd, char *id)
 static int	parse_color(t_color *rgb, char c, int fd, char id)
 {
 	if (read_bytes(fd, &c) == ERROR)
-		return (ERROR);
+		return (display_err(COLOR_MISSING, &id));
 	if (c == ' ')
 	{
 		if (get_color(rgb, c, fd, id) == ERROR)

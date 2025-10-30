@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 15:30:19 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 13:55:23 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 16:38:49 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ int	parse_player_pos(char **map, t_data *data)
 		}
 		y++;
 	}
-	clean_array(map);
-	ft_printf("Error: player position not found. Use N, E, S or W.\n");
+	display_map_error(map, NO_PLAYER_POS);
 	return (ERROR);
 }

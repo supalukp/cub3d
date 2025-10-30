@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 18:35:51 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 13:56:03 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 16:34:43 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,14 +41,14 @@ void	display_string(char *id, char *s)
 
 int	display_err(char *error, char *id)
 {
-	ft_printf("Error: ");
+	ft_printf("Error\n");
 	display_string(id, error);
 	return (ERROR);
 }
 
 int	display_map_error(char **map, char *error)
 {
-	ft_printf("Error: ");
+	ft_printf("Error\n");
 	display_string(NULL, error);
 	if (!map)
 		return (ERROR);

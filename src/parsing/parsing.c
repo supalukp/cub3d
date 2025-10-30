@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 14:53:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 17:08:04 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,22 +30,16 @@ int	parser(int argc, char **argv, t_data *data)
 
 	fd = -1;
 	if (argc <= 1)
-	{
-		write(STDERR_FILENO, "Error: missing .cub file\n", 25);
-		return (ERROR);
-	}
+		return (display_err(MISSING_FILE, NULL));
 	if (open_cub_file(&fd, argv[1]) == ERROR)
 		return (ERROR);
 	ret = parse_identifiers(data, fd);
 	close(fd);
 	if (ret == -1)
-	{
-		clean_textures(&data->t);
-		return (ERROR);
-	}
+		return (clean_and_return(NULL, &data->t, ERROR));
 	if (open_cub_file(&fd, argv[1]) == ERROR)
-		return (ERROR);
+		return (clean_and_return(NULL, &data->t, ERROR));
 	if (parse_map(data, fd, argv[1], ret) == ERROR)
-		return (ERROR);
+		return (clean_and_return(NULL, &data->t, ERROR));
 	return (SUCCESS);
 }
