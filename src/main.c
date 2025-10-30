@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 16:51:51 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/30 11:04:57 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ int	main(void)
 	open_window(&game);
 	event_manage(&game);
 	mlx_loop_hook(game.mlx_ptr, draw_all, &game);
+	// debug
+	// mlx_loop_hook(game.mlx_ptr, draw_debug, &game);
 	mlx_loop(game.mlx_ptr);
 	free_data(&game);
 	return (0);

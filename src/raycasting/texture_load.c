@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_load.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 20:55:29 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/30 16:09:41 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ int	get_texture(t_game *game, t_img *texture, char *path)
 		return (ERROR);
 	}
 	texture->addr = mlx_get_data_addr(texture->img, &texture->bpp, &texture->size_line, &texture->endian);
+	texture->width = 600;
+	texture->height = 600;
 	return (0);
 }
 

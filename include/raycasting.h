@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 20:41:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/30 16:23:59 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ typedef struct s_player
 {
 	double	x; // in pixel
 	double	y;
-	double	angle; //base on start direction (N S W E) on radian
+	double	angle; // base on start direction (N S W E) on radian
 	bool	key_press_w;
 	bool	key_press_a;
 	bool	key_press_s;
@@ -51,20 +51,20 @@ typedef struct s_player
 
 typedef struct s_ray
 {
-	double	r_x; //ray’s current position in world space
+	double	r_x; // ray’s current position in world space
 	double	r_y;
-	int		map_x; //tile coordinates in the map grid
+	int		map_x; // tile coordinates in the map grid
 	int		map_y;
-	double	dir_x; //ray direction vector
+	double	dir_x; // ray direction vector
 	double	dir_y;
-	int		step_x; //direction the ray moves in the grid
+	int		step_x; // direction the ray moves in the grid
 	int		step_y;
-	double	one_unit_dist_x; //distance the ray travels to cross one grid square
+	double	one_unit_dist_x; // distance the ray travels to cross one grid square
 	double	one_unit_dist_y;
-	double	first_dist_x; //distance from player to the first grid intersection
+	double	first_dist_x; // distance from player to the first grid intersection
 	double	first_dist_y;
-	double	total_distance; //distance from player to the wall hit
-	bool	on_x_axis; //ray hit on vertical or horizontal
+	double	total_distance; // distance from player to the wall hit
+	bool	on_x_axis; // ray hit on vertical or horizontal
 }	t_ray;
 
 typedef struct s_wall
@@ -74,6 +74,12 @@ typedef struct s_wall
 	int			start_point; // start of vertical pixel to draw a wall
 	int			end_point; // finish point on vertical
 	t_cd		wall_side; // N S W E
+	double		hit_x;
+	double		hit_y;
+	double		hit_ratio_x;
+	double		hit_ratio_y;
+	int			tex_x;
+	int			tex_y;
 }	t_wall;
 
 typedef struct s_game
@@ -94,7 +100,9 @@ typedef struct s_game
 	int			map_height;
 }	t_game;
 
+//delete later after merge
 char	**create_map(void);
+int	draw_debug(t_game *game);
 
 /* init */
 void	game_init(t_game *game);
@@ -108,9 +116,11 @@ int		key_release(int keysym, t_game *game);
 void	move_player(t_player *player, t_game *game);
 
 /* texture */
-int	load_texture(t_game *game);
+int		load_texture(t_game *game);
+void	texture_calculate(t_game *game, int col);
 
 /* rendering */
+void	clean_window(t_game *game);
 void	put_pixel(t_game *game, int x, int y, int color);
 void	draw_square(int x, int y, int size, int color, t_game *game);
 void	draw_square_from_center(int x, int y, int size, int color, t_game *game);

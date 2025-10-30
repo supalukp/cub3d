@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 22:05:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/30 16:38:46 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 /**
  * Function: hit_wall
- * 
+ *
  * Checks if the given map coordinates correspond to a wall.
  *
  * @param x X-coordinate in the map
@@ -31,7 +31,7 @@ static bool	hit_wall(int x, int y, t_game *game)
 
 /**
  * Function: calculate_lenght_to_wall
- * 
+ *
  * Performs DDA raycasting to find the distance from the player to the nearest wall.
  * Updates ray->total_distance and ray->on_x_axis.
  *
@@ -70,7 +70,7 @@ void	calculate_lenght_to_wall(t_game *game)
 
 /**
  * Function: draw_vertical_line
- * 
+ *
  * Draws a vertical slice of the wall at the given screen column.
  * Only draws pixels between wall->start_point and wall->end_point.
  *
@@ -94,38 +94,8 @@ void	draw_vertical_line(int col, t_game *game)
 }
 
 /**
- * Function: set_wall_direction
- * 
- * Check which wall side (N S E W) the ray hit.
- * This is used for textures rendering.
- *
- * @param game pointer to the main game structure
- * @return void
- */
-void	set_wall_direction(t_game *game)
-{
-	t_ray *ray;
-
-	ray = &game->ray;
-	if (ray->on_x_axis)
-	{
-		if (ray->dir_x > 0)
-			game->wall.wall_side = E;
-		else
-			game->wall.wall_side = W;
-	}
-	else
-	{
-		if (ray->dir_y > 0)
-			game->wall.wall_side = S;
-		else
-			game->wall.wall_side = N;
-	}
-}
-
-/**
  * Function: calculate_wall_height
- * 
+ *
  * Calculates the height of the wall slice on screen based on distance.
  * Fixed fish-eye and sets wall->start_point and wall->end_point.
  *
@@ -150,9 +120,9 @@ void	calculate_wall_height(t_game *game, double ray_angle)
 
 /**
  * Function: raycasting
- * 
+ *
  * Main rendering loop: casts rays for every column of the screen,
- * calculates wall distances, sets wall direction, calculates wall height, 
+ * calculates wall distances, sets wall direction, calculates wall height,
  * and renders wall with correct wall texture (soon).
  *
  * @param game pointer to the main game structure
@@ -173,10 +143,12 @@ void	raycasting(t_game *game)
 		ray_angle = start_angle + (col * angle_step);
 		ray_init(game, ray_angle);
 		calculate_lenght_to_wall(game);
-		set_wall_direction(game);
-		// printf("wall side = %d\n", game->wall.wall_side);
 		calculate_wall_height(game, ray_angle);
-		draw_vertical_line(col, game);
+		texture_calculate(game, col);
+
+		// for debug
+		// draw_vertical_line(col, game);
+		// draw_line_ray(game, &game->ray, game->ray.total_distance, 0xFFFFFF);
 		col++;
 	}
 }
