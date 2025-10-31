@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/30 17:43:34 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 11:02:00 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ int	get_path(char **path, char c, int fd, char *id)
 			break ;
 		if (c == '\n')
 			break ;
-		if (c == ' ')
+		if (c == ' ' && i == 0)
 			continue ;
 		if (realloc_path(&path, &size, i) == ERROR)
 			return (display_err(PATH_REALLOC_ERROR, id));
