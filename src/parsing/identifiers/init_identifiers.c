@@ -1,0 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_identifiers.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/29 20:31:12 by eelissal          #+#    #+#             */
+/*   Updated: 2025/10/31 12:00:17 by eelissal         ###   ########lyon.fr   */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "parsing.h"
+
+void	init_colors(t_color *ceiling, t_color *floor)
+{
+	ceiling->r = ERROR;
+	ceiling->g = ERROR;
+	ceiling->b = ERROR;
+	floor->r = ERROR;
+	floor->g = ERROR;
+	floor->b = ERROR;
+}
+
+void	init_textures(t_texture *t)
+{
+	t->north = NULL;
+	t->south = NULL;
+	t->east = NULL;
+	t->west = NULL;
+}
