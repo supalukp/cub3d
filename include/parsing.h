@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/30 17:41:15 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 12:52:43 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 
 /*ERRORS*/
 # define MISSING_FILE "Missing .cub file"
+# define WRONG_EXTENSION "file extension must be .cub"
 
 # define NO_MAP "Map does not exist"
 # define MAP_TOO_SMALL "Map is too small"

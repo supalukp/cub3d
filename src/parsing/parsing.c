@@ -6,11 +6,21 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/31 12:02:31 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 13:02:33 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
+
+static int	check_cub_extension(char *cub)
+{
+	char	*tmp;
+
+	tmp = ft_strrchr(cub, '.');
+	if (!tmp || ft_strncmp(tmp, ".cub", 4) != SUCCESS)
+		return (display_err(WRONG_EXTENSION, cub));
+	return (SUCCESS);
+}
 
 static int	parse_map(t_data *data, int fd, char *cub, int start)
 {
@@ -30,6 +40,8 @@ int	parser(int argc, char **argv, t_data *data)
 
 	if (argc <= 1)
 		return (display_err(MISSING_FILE, NULL));
+	if (check_cub_extension(argv[1]) == ERROR)
+		return (ERROR);
 	if (open_cub_file(&fd, argv[1]) == ERROR)
 		return (ERROR);
 	ret = parse_identifiers(data, fd);
