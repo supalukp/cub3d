@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/30 17:08:04 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 12:02:31 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,13 @@ int	parser(int argc, char **argv, t_data *data)
 	int	fd;
 	int	ret;
 
-	fd = -1;
 	if (argc <= 1)
 		return (display_err(MISSING_FILE, NULL));
 	if (open_cub_file(&fd, argv[1]) == ERROR)
 		return (ERROR);
 	ret = parse_identifiers(data, fd);
 	close(fd);
-	if (ret == -1)
+	if (ret == ERROR)
 		return (clean_and_return(NULL, &data->t, ERROR));
 	if (open_cub_file(&fd, argv[1]) == ERROR)
 		return (clean_and_return(NULL, &data->t, ERROR));

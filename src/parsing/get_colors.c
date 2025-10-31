@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 20:33:56 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 11:59:45 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,11 @@ static int	get_each_color(char *nb, t_color *rgb, int *i, char id)
 	{
 		color = ft_atoi(nb);
 		ft_memset(nb, '\0', *i);
-		if (rgb->r == -1)
+		if (rgb->r == ERROR)
 			rgb->r = color;
-		else if (rgb->g == -1)
+		else if (rgb->g == ERROR)
 			rgb->g = color;
-		else if (rgb->b == -1)
+		else if (rgb->b == ERROR)
 			rgb->b = color;
 		else
 			return (display_err(COLOR_VALUE_ERROR, &id));
@@ -77,7 +77,7 @@ static int	handle_commas(t_color *rgb, char nb[4], int *index, char *id)
 		return (display_err(COMMA_MISPLACED, id));
 	if (get_each_color(nb, rgb, &i, *id) == ERROR)
 		return (ERROR);
-	if (!nb[0] && rgb->b != -1)
+	if (!nb[0] && rgb->b != ERROR)
 		return (display_err(COMMA_MISPLACED, id));
 	*index = i;
 	return (SUCCESS);

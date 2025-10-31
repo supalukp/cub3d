@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/30 16:06:25 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 12:00:32 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static int	parse_color(t_color *rgb, char c, int fd, char id)
 	{
 		if (get_color(rgb, c, fd, id) == ERROR)
 			return (ERROR);
-		if (rgb->r == -1 || rgb->g == -1 || rgb->b == -1)
+		if (rgb->r == ERROR || rgb->g == ERROR || rgb->b == ERROR)
 			return (display_err(COLOR_MISSING, &id));
 	}
 	else
@@ -104,7 +104,7 @@ int	parse_identifiers(t_data *data, int fd)
 	init_textures(&data->t);
 	init_colors(&data->c, &data->f);
 	count = read_ids(data, fd);
-	if (count == -1)
+	if (count == ERROR)
 		return (ERROR);
 	if (check_error_ids(data) == ERROR)
 		return (ERROR);

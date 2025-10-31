@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 20:31:12 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/29 20:31:41 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 12:00:17 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 
 void	init_colors(t_color *ceiling, t_color *floor)
 {
-	ceiling->r = -1;
-	ceiling->g = -1;
-	ceiling->b = -1;
-	floor->r = -1;
-	floor->g = -1;
-	floor->b = -1;
+	ceiling->r = ERROR;
+	ceiling->g = ERROR;
+	ceiling->b = ERROR;
+	floor->r = ERROR;
+	floor->g = ERROR;
+	floor->b = ERROR;
 }
 
 void	init_textures(t_texture *t)

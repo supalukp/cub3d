@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:41:55 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/31 11:07:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 12:04:09 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,10 @@
 int	open_cub_file(int *fd, char *cub)
 {
 	*fd = open(cub, O_RDONLY);
-	if (*fd == -1)
+	if (*fd == ERROR)
 	{
 		if (cub)
-			ft_printf("%s: ",cub);
+			ft_printf("%s: ", cub);
 		perror("");
 		return (ERROR);
 	}

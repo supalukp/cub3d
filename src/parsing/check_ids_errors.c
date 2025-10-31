@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 13:19:34 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/30 16:33:14 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 11:58:29 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 static int	check_missing_ids(t_data *data)
 {
 	if (data->t.north && data->t.south && data->t.east && data->t.west
-		&& data->c.r != -1 && data->c.g != -1 && data->c.b != -1
-		&& data->f.r != -1 && data->f.g != -1 && data->f.b != -1)
+		&& data->c.r != ERROR && data->c.g != ERROR && data->c.b != ERROR
+		&& data->f.r != ERROR && data->f.g != ERROR && data->f.b != ERROR)
 		return (SUCCESS);
 	ft_printf("Error\nMissing ids:\n");
 	if (!data->t.north)
@@ -27,9 +27,9 @@ static int	check_missing_ids(t_data *data)
 		display_string("WE", MISSING_POS_ID);
 	if (!data->t.south)
 		display_string("SO", MISSING_POS_ID);
-	if (data->c.r == -1 && data->c.g == -1 && data->c.b == -1)
+	if (data->c.r == ERROR && data->c.g == ERROR && data->c.b == ERROR)
 		display_string("C", MISSING_COLOR_ID);
-	if (data->f.r == -1 && data->f.g == -1 && data->f.b == -1)
+	if (data->f.r == ERROR && data->f.g == ERROR && data->f.b == ERROR)
 		display_string("F", MISSING_COLOR_ID);
 	return (ERROR);
 }
