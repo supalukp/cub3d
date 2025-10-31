@@ -6,15 +6,80 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/07 13:33:20 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/30 17:05:59 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
-#define CUB3D_H
+# define CUB3D_H
 
-#include <mlx.h>
-#include "../libft/libft.h"
-#include "parsing.h"
+# include <mlx.h>
+# include "../libft/libft.h"
+
+# define SUCCESS 0
+# define ERROR -1
+
+typedef struct s_map
+{
+	char	**array;
+	int		x;
+	int		y;
+}	t_map;
+
+typedef struct s_texture
+{
+	char	*north;
+	char	*south;
+	char	*west;
+	char	*east;
+}	t_texture;
+
+typedef struct s_color
+{
+	int		r;
+	int		g;
+	int		b;
+}	t_color; //color conv: int color = (r << 16) | (g << 8) | b;
+
+typedef struct s_pos
+{
+	int		x;
+	int		y;
+	// int		z;
+}	t_pos; //2D position
+
+typedef enum e_cd
+{
+	N,
+	E,
+	S,
+	W,
+}	t_cd; //cardinal direction
+
+typedef struct s_data
+{
+	t_map		map;
+	t_texture	t;
+	t_color		f; //floor
+	t_color		c; //ceiling
+	t_pos		p; //player
+	t_cd		d; //cardinal direction
+}	t_data;
+
+/*UTILS*/
+void	*ft_realloc_char(void *ptr, size_t old_size, size_t new_size);
+int		ft_strcmp(const char *s1, const char *s2);
+
+/*DISPLAY*/
+void	display_array(char **array);
+int		display_map_error(char **map, char *error);
+int		display_err(char *error, char *id);
+void	display_string(char *id, char *s);
+void	display_data(t_data *data);
+
+/*CLEAN*/
+void	clean_array(char **array);
+void	clean_textures(t_texture *t);
+int		clean_and_return(char **array, t_texture *t, int ret);
 
 #endif

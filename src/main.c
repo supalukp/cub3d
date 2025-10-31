@@ -3,18 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/07 15:49:52 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/30 17:07:19 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include "parsing.h"
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-	if (parser(argc, argv) == 1)
+	t_data	data;
+
+	if (parser(argc, argv, &data) == ERROR)
 		return (1);
-    return (0);
+	display_data(&data);
+	clean_array(data.map.array);
+	clean_textures(&data.t);
+	return (SUCCESS);
 }

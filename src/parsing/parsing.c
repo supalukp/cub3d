@@ -6,38 +6,51 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/07 13:17:33 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/31 13:02:33 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h> //write et FILENO
-#include <stdbool.h> //boolean
-#include <sys/stat.h> //open
-#include <fcntl.h> //open
-#include <stdio.h> //perror
+#include "parsing.h"
 
-static bool	open_cub_file(int *fd, char *cub)
+static int	check_cub_extension(char *cub)
 {
-	*fd = open(cub, O_RDONLY);
-	if (*fd == -1)
-	{
-		perror("Error: .cub file failed to open");
-		return (1);
-	}
-	return (0);
+	char	*tmp;
+
+	tmp = ft_strrchr(cub, '.');
+	if (!tmp || ft_strncmp(tmp, ".cub", 4) != SUCCESS)
+		return (display_err(WRONG_EXTENSION, cub));
+	return (SUCCESS);
 }
 
-int	parser(int argc, char **argv)
+static int	parse_map(t_data *data, int fd, char *cub, int start)
+{
+	if (fill_array(data, fd, cub, start) == ERROR)
+		return (ERROR);
+	if (parse_player_pos(data->map.array, data) == ERROR)
+		return (ERROR);
+	if (check_map(&data->map, data->p.x, data->p.y) == ERROR)
+		return (ERROR);
+	return (SUCCESS);
+}
+
+int	parser(int argc, char **argv, t_data *data)
 {
 	int	fd;
+	int	ret;
 
 	if (argc <= 1)
-	{
-		write(STDERR_FILENO, "Error: missing .cub file\n", 25);
-		return (1);
-	}
-	if (open_cub_file(&fd, argv[1]) == 1)
-		return (1);
+		return (display_err(MISSING_FILE, NULL));
+	if (check_cub_extension(argv[1]) == ERROR)
+		return (ERROR);
+	if (open_cub_file(&fd, argv[1]) == ERROR)
+		return (ERROR);
+	ret = parse_identifiers(data, fd);
 	close(fd);
-	return (0);
+	if (ret == ERROR)
+		return (clean_and_return(NULL, &data->t, ERROR));
+	if (open_cub_file(&fd, argv[1]) == ERROR)
+		return (clean_and_return(NULL, &data->t, ERROR));
+	if (parse_map(data, fd, argv[1], ret) == ERROR)
+		return (clean_and_return(NULL, &data->t, ERROR));
+	return (SUCCESS);
 }
