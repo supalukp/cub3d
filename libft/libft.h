@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/07 10:06:07 by rose              #+#    #+#             */
-/*   Updated: 2025/10/26 21:49:28 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/10/07 15:25:25 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,18 +17,10 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdarg.h>
-# include <stdbool.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 1000000
 # endif
-
-typedef struct s_buffer
-{
-	char	*data;
-	size_t	length;
-	size_t	capacity;
-}	t_buffer;
 
 typedef struct s_list
 {
