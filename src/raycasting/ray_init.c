@@ -122,6 +122,7 @@ void	ray_init(t_game *game, double ray_angle)
 	calculate_first_dist(game);
 }
 
+#include <stdio.h>
 void	print_ray_data(t_ray *ray)
 {
 	printf("ray->r_x = %f\n", ray->r_x);

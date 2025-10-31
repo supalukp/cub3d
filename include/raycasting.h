@@ -14,6 +14,7 @@
 # define RAYCASTING_H
 
 #include <stdbool.h>
+#include <math.h>
 #include "cub3d.h"
 
 # define WIDTH 1280
