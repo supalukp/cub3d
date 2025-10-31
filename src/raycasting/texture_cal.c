@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_cal.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/31 11:27:11 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/31 16:30:08 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,6 +135,7 @@ void	draw_wall(t_game *game, t_wall *wall, int col)
 			wall_pos = (i - wall->start_point) / (double)wall->wall_height;
 			wall->tex_y = (int)(wall_pos * game->textures[wall->wall_side].height);
 			// TODO texture y when not draw full img
+			// if zoom not copy tex_y from the top
 			color = get_texture_color(&game->textures[wall->wall_side], wall->tex_x, wall->tex_y);
 			put_pixel(game, col, i, color);
 		}
