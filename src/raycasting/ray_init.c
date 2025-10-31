@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 22:12:27 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/31 10:03:41 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,9 +68,12 @@ static void	calculate_first_dist(t_game *game)
 /**
  * Function: calculate_one_unit_dist
  * 
- * Calculates the distance the ray go along X or Y to cross one tile.
+ * Calculates how far the ray must travel to go 
+ * - from one vertical line to the next 
+ * - from one horizontal line to the next
  * Sets distance to INFINITY if the ray is exactly vertical or horizontal (for not devide by 0).
- *
+ * double/float fabs(double/float) : absolute value of floating-point number (for non negative number)
+ * 
  * @param game pointer to the main game structure
  * @return void
  */
@@ -108,14 +111,14 @@ void	ray_init(t_game *game, double ray_angle)
 	t_ray *ray;
 
 	ray = &game->ray;
-	ray->r_x = game->player.x;
+	ray->r_x = game->player.x; // player position in pixel
 	ray->r_y = game->player.y;
-	ray->map_x = (int) ray->r_x / game->tile_size;
+	ray->map_x = (int) ray->r_x / game->tile_size; // player position in map coordinate
 	ray->map_y = (int) ray->r_y  / game->tile_size;
-	ray->dir_x = cos(ray_angle);
+	ray->dir_x = cos(ray_angle); // ray direction
 	ray->dir_y = sin(ray_angle);
-	set_movement_step(game);
-	calculate_one_unit_dist(game);
+	set_movement_step(game); // next move directio (left/right/up/down) on map
+	calculate_one_unit_dist(game); // 
 	calculate_first_dist(game);
 }
 

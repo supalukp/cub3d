@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/30 16:23:59 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/31 08:50:13 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,8 @@ void	move_player(t_player *player, t_game *game);
 
 /* texture */
 int		load_texture(t_game *game);
-void	texture_calculate(t_game *game, int col);
+void	texture_calculate(t_game *game);
+void	draw_wall(t_game *game, t_wall *wall, int col);
 
 /* rendering */
 void	clean_window(t_game *game);

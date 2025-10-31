@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_cal.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/30 16:55:22 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/31 11:27:11 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,28 +41,49 @@ static void	set_wall_direction(t_game *game)
 			game->wall.wall_side = N;
 	}
 }
-
+/**
+ * Function: calculate_hit_point
+ *
+ * Calculate the exact point where the ray hits the wall in world coordinates.
+ *
+ * @param game Pointer to the main game structure
+ * @param ray Pointer to the ray structure
+ * @param wall Pointer to the wall structure
+ * @return void
+ */
 static void	calculate_hit_point(t_game *game, t_ray *ray, t_wall *wall)
 {
 	wall->hit_x = (ray->r_x + ray->total_distance * ray->dir_x) / game->tile_size;
 	wall->hit_y = (ray->r_y + ray->total_distance * ray->dir_y) / game->tile_size;
-	// printf("r_x = %f\n", game->ray.r_x);
-	// printf("r_y = %f\n", game->ray.r_y);
-	// printf("hit_x = %f\n", game->wall.hit_x);
-	// printf("hit_y = %f\n", game->wall.hit_y);
 }
 
+/**
+ * Function: get_wall_hit_ratio
+ *
+ * Calculate the ratio of the hit point within the wall tile.
+ * This ratio (0.0 - 1.0) is used to determine thectexture coordinate.
+ *
+ * @param wall Pointer to the wall structure
+ * @return void
+ */
 static void	get_wall_hit_ratio(t_wall *wall)
 {
 	wall->hit_ratio_x = wall->hit_x - floor(wall->hit_x);
 	wall->hit_ratio_y = wall->hit_y - floor(wall->hit_y);
-	// printf("hit_ratio_x = %f\n", wall->hit_ratio_x);
-	// printf("hit_ratio_y = %f\n", wall->hit_ratio_y);
 }
 
+/**
+ * Function: texture_coordinate_point
+ *
+ * Convert the hit ratio into the corresponding texture X coordinate.
+ * Fixed wall mirror effect.
+ *
+ * @param game Pointer to the main game structure
+ * @param wall Pointer to the wall structure
+ * @return void
+ */
 static void	texture_coordinate_point(t_game *game, t_wall *wall)
 {
-	// tex_x
 	if (wall->wall_side == N || wall->wall_side == S)
 		wall->tex_x = wall->hit_ratio_x * game->textures[wall->wall_side].width;
 	else
@@ -71,6 +92,16 @@ static void	texture_coordinate_point(t_game *game, t_wall *wall)
 		wall->tex_x = game->textures[wall->wall_side].width - wall->tex_x - 1;
 }
 
+/**
+ * Function: get_texture_color
+ *
+ * Get the color of a pixel from a given texture image at coordinates (x, y).
+ *
+ * @param texture Pointer to the texture image
+ * @param x X coordinate in the texture
+ * @param y Y coordinate in the texture
+ * @return The color of the pixel as an unsigned int
+ */
 static unsigned int	get_texture_color(t_img *texture, int x, int y)
 {
 	char	*pixel;
@@ -79,6 +110,17 @@ static unsigned int	get_texture_color(t_img *texture, int x, int y)
 	return (*(unsigned int *)pixel);
 }
 
+/**
+ * Function: draw_wall
+ *
+ * Draw a vertical column of the wall on the screen.
+ * For each pixel, draw the correct texture pixel using calculated tex_x and tex_y.
+ *
+ * @param game Pointer to the main game structure
+ * @param wall Pointer to the wall structure
+ * @param col The screen column (X coordinate) to draw the wall
+ * @return void
+ */
 void	draw_wall(t_game *game, t_wall *wall, int col)
 {
 	int		i;
@@ -100,11 +142,18 @@ void	draw_wall(t_game *game, t_wall *wall, int col)
 	}
 }
 
-void texture_calculate(t_game *game, int col)
+/**
+ * Function: texture_calculate
+ *
+ * Perform all necessary calculations to determine the correct texture mapping for the current ray.
+ *
+ * @param game Pointer to the main game structure
+ * @return void
+ */
+void texture_calculate(t_game *game)
 {
 	set_wall_direction(game);
 	calculate_hit_point(game, &game->ray, &game->wall);
 	get_wall_hit_ratio(&game->wall);
 	texture_coordinate_point(game, &game->wall);
-	draw_wall(game, &game->wall, col);
 }

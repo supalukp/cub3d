@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/30 16:38:46 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/10/31 11:06:01 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ void	calculate_wall_height(t_game *game, double ray_angle)
 	t_wall	*wall;
 
 	wall = &game->wall;
-	wall->dist_fixed_fish_eye = game->ray.total_distance * cos(ray_angle - game->player.angle);
+	wall->dist_fixed_fish_eye = game->ray.total_distance * cos(game->player.angle - ray_angle);
 	wall->wall_height = (game->tile_size / wall->dist_fixed_fish_eye) * (WIDTH / 2) / tan(FOV / 2);
 	wall->start_point = (HEIGHT - wall->wall_height) / 2;
 	if (wall->start_point < 0)
@@ -123,7 +123,7 @@ void	calculate_wall_height(t_game *game, double ray_angle)
  *
  * Main rendering loop: casts rays for every column of the screen,
  * calculates wall distances, sets wall direction, calculates wall height,
- * and renders wall with correct wall texture (soon).
+ * calculate texture coordinates and renders wall with correct wall texture.
  *
  * @param game pointer to the main game structure
  * @return void
@@ -144,7 +144,8 @@ void	raycasting(t_game *game)
 		ray_init(game, ray_angle);
 		calculate_lenght_to_wall(game);
 		calculate_wall_height(game, ray_angle);
-		texture_calculate(game, col);
+		texture_calculate(game);
+		draw_wall(game, &game->wall, col);
 
 		// for debug
 		// draw_vertical_line(col, game);
