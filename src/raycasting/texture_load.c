@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_load.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/30 16:09:41 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/02 13:52:01 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ int	get_texture(t_game *game, t_img *texture, char *path)
 // Need to add parsing t_data and assign new path
 int	load_texture(t_game *game)
 {
+	// t_data / t_texture 
+	
 	texture_init(game);
 	if (get_texture(game, &game->textures[0], NORTH)
 		|| get_texture(game, &game->textures[1], SOUTH)
@@ -73,6 +75,7 @@ void	texture_free(t_game *game)
 
 int	err_texture_free(t_game *game)
 {
+	// also need to free parsing
 	if (game->map)
 		free(game->map);
 	if (game->mlx_ptr)

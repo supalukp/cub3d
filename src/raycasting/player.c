@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 21:15:20 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/02 13:49:12 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,9 @@ static double	set_angle(char angle)
  */
 void	player_init(t_game *game)
 {
+	// t_data
+	// add player x y + 
+	// set_angle need to take t_cd as a parameter
 	t_player *player;
 
 	player = &game->player;

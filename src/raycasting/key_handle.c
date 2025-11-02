@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 21:58:24 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/02 14:13:12 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@
 int	key_press(int keysym, t_game *game)
 {
 	if (keysym == XK_Escape)
-		ft_close(game);
+		ft_close(game); // free parsing too
 	if (keysym == XK_w)
 		game->player.key_press_w = true;
 	if (keysym == XK_s)

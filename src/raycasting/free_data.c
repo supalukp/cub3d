@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/29 16:52:08 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/02 14:13:25 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 int	ft_close(t_game *game)
 {
+	// also free parsing
 	free_data(game);
 	exit(0);
 }
@@ -22,7 +23,7 @@ void	free_data(t_game *game)
 {
 	texture_free(game);
 	if (game->map)
-		free(game->map);
+		free(game->map); // no need to free map if same pointer
 	if (game->mlx_img.img)
 		mlx_destroy_image(game->mlx_ptr, game->mlx_img.img);
 	if (game->mlx_ptr)
