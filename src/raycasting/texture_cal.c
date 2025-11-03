@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/03 13:42:32 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/03 19:18:02 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
  */
 static void	set_wall_direction(t_game *game)
 {
-	t_ray *ray;
+	t_ray	*ray;
 
 	ray = &game->ray;
 	if (ray->on_x_axis)
@@ -41,6 +41,7 @@ static void	set_wall_direction(t_game *game)
 			game->wall.wall_side = N;
 	}
 }
+
 /**
  * Function: calculate_hit_point
  *
@@ -53,8 +54,10 @@ static void	set_wall_direction(t_game *game)
  */
 static void	calculate_hit_point(t_game *game, t_ray *ray, t_wall *wall)
 {
-	wall->hit_x = (ray->r_x + ray->total_distance * ray->dir_x) / game->tile_size;
-	wall->hit_y = (ray->r_y + ray->total_distance * ray->dir_y) / game->tile_size;
+	wall->hit_x = (ray->r_x + ray->total_distance * ray->dir_x)
+		/ game->tile_size;
+	wall->hit_y = (ray->r_y + ray->total_distance * ray->dir_y)
+		/ game->tile_size;
 }
 
 /**
@@ -66,10 +69,19 @@ static void	calculate_hit_point(t_game *game, t_ray *ray, t_wall *wall)
  * @param wall Pointer to the wall structure
  * @return void
  */
-static void	get_wall_hit_ratio(t_wall *wall)
+static void	subtract_fractional_part(t_wall *wall)
 {
-	wall->hit_ratio_x = wall->hit_x - floor(wall->hit_x);
-	wall->hit_ratio_y = wall->hit_y - floor(wall->hit_y);
+	wall->hit_frac_x = wall->hit_x - floor(wall->hit_x);
+	wall->hit_frac_y = wall->hit_y - floor(wall->hit_y);
+}
+
+static int	wall_tex_limit(int value, int max)
+{
+	if (value < 0)
+		return (0);
+	if (value >= max)
+		return (max - 1);
+	return (value);
 }
 
 /**
@@ -82,17 +94,20 @@ static void	get_wall_hit_ratio(t_wall *wall)
  * @param wall Pointer to the wall structure
  * @return void
  */
-static void	texture_coordinate_point(t_game *game, t_wall *wall)
+static void	tex_x_coordinate_point(t_game *game, t_wall *wall)
 {
 	if (wall->wall_side == N || wall->wall_side == S)
-		wall->tex_x = wall->hit_ratio_x * game->textures[wall->wall_side].width;
+		wall->tex_x = wall->hit_frac_x * game->textures[wall->wall_side].width;
 	else
-		wall->tex_x = wall->hit_ratio_y * game->textures[wall->wall_side].width;
-
-	if (wall->wall_side == S || wall->wall_side == W)
+		wall->tex_x = wall->hit_frac_y * game->textures[wall->wall_side].width;
+	if ((wall->wall_side == S && game->ray.dir_y > 0) || (wall->wall_side == W
+			&& game->ray.dir_x < 0))
+	{
 		wall->tex_x = game->textures[wall->wall_side].width - wall->tex_x - 1;
+	}
+	wall->tex_x = wall_tex_limit((int)wall->tex_x,
+			game->textures[wall->wall_side].width - 1);
 }
-
 
 /**
  * Function: get_texture_color
@@ -112,51 +127,43 @@ static unsigned int	get_texture_color(t_img *texture, int x, int y)
 	return (*(unsigned int *)pixel);
 }
 
-/**
- * Function: draw_wall
- *
- * Draw a vertical column of the wall on the screen.
- * For each pixel, draw the correct texture pixel using calculated tex_x and tex_y.
- *
- * @param game Pointer to the main game structure
- * @param wall Pointer to the wall structure
- * @param col The screen column (X coordinate) to draw the wall
- * @return void
- */
 void	draw_wall(t_game *game, t_wall *wall, int col)
 {
-	int		i;
-	int		color;
-	double	wall_pos;
+	t_img	*tex;
+	double	step;
+	double	tex_pos;
+	int		y;
 
-	i = wall->start_point;
-	while (i < wall->end_point)
+	tex = &game->textures[wall->wall_side];
+	step = 1.0 * tex->height / wall->wall_height;
+	tex_pos = (wall->start_point - HEIGHT / 2 + wall->wall_height / 2) * step;
+	y = wall->start_point;
+	while (y < wall->end_point)
 	{
-		if (i >= 0 && i < HEIGHT)
+		if (y >= 0 && y < HEIGHT)
 		{
-			wall_pos = (i - wall->start_point) / (double)wall->wall_height;
-			wall->tex_y = (int)(wall_pos * game->textures[wall->wall_side].height);
-			// TODO texture y when not draw full img
-			// if zoom not copy tex_y from the top
-			color = get_texture_color(&game->textures[wall->wall_side], wall->tex_x, wall->tex_y);
-			put_pixel(game, col, i, color);
+			wall->tex_y = wall_tex_limit((int)tex_pos, tex->height - 1);
+			tex_pos += step;
+			put_pixel(game, col, y, get_texture_color(tex, wall->tex_x,
+					wall->tex_y));
 		}
-		i++;
+		y++;
 	}
 }
 
 /**
  * Function: texture_calculate
  *
- * Perform all necessary calculations to determine the correct texture mapping for the current ray.
+ * Perform all necessary calculations to determine the correct texture mapping 
+ * for the current ray.
  *
  * @param game Pointer to the main game structure
  * @return void
  */
-void texture_calculate(t_game *game)
+void	texture_calculate(t_game *game)
 {
 	set_wall_direction(game);
 	calculate_hit_point(game, &game->ray, &game->wall);
-	get_wall_hit_ratio(&game->wall);
-	texture_coordinate_point(game, &game->wall);
+	subtract_fractional_part(&game->wall);
+	tex_x_coordinate_point(game, &game->wall);
 }
