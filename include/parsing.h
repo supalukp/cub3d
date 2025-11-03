@@ -74,7 +74,7 @@ int		get_path(char **path, char c, int fd, char *id);
 int		path_is_valid(char *path, char *id);
 
 /*GET COLORS*/
-int		get_color(t_color *rgb, char c, int fd, char id);
+int		get_color(t_color *rgb, char c, int fd, char *id);
 
 /*FILL ARRAY*/
 int		fill_array(t_data *data, int fd, char *cub, int start);
