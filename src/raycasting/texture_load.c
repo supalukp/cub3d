@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/02 13:52:01 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/03 13:41:34 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,10 +51,10 @@ int	load_texture(t_game *game)
 	// t_data / t_texture 
 	
 	texture_init(game);
-	if (get_texture(game, &game->textures[0], NORTH)
-		|| get_texture(game, &game->textures[1], SOUTH)
-		|| get_texture(game, &game->textures[2], EAST)
-		|| get_texture(game, &game->textures[3], WEST))
+	if (get_texture(game, &game->textures[N], NORTH)
+		|| get_texture(game, &game->textures[E], EAST)
+		|| get_texture(game, &game->textures[S], SOUTH)
+		|| get_texture(game, &game->textures[W], WEST))
 	{
 		return (ERROR);
 	}
@@ -63,14 +63,14 @@ int	load_texture(t_game *game)
 
 void	texture_free(t_game *game)
 {
-	if (game->textures[0].img)
-		mlx_destroy_image(game->mlx_ptr, game->textures[0].img);
-	if (game->textures[1].img)
-		mlx_destroy_image(game->mlx_ptr, game->textures[1].img);
-	if (game->textures[2].img)
-		mlx_destroy_image(game->mlx_ptr, game->textures[2].img);
-	if (game->textures[3].img)
-		mlx_destroy_image(game->mlx_ptr, game->textures[3].img);
+	if (game->textures[N].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[N].img);
+	if (game->textures[E].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[E].img);
+	if (game->textures[S].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[S].img);
+	if (game->textures[W].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[W].img);
 }
 
 int	err_texture_free(t_game *game)

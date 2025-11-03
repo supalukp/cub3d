@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/02 13:49:12 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/03 13:23:07 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,5 +59,5 @@ void	player_init(t_game *game)
 	player->key_press_d = false;
 	player->key_press_left = false;
 	player->key_press_right = false;
-	player->angle = set_angle('E'); // take direction from t_data and calculate to radian degree
+	player->angle = set_angle('N'); // take direction from t_data and calculate to radian degree
 }

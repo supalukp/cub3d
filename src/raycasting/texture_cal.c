@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_cal.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/31 16:30:08 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/03 13:42:32 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,9 +88,11 @@ static void	texture_coordinate_point(t_game *game, t_wall *wall)
 		wall->tex_x = wall->hit_ratio_x * game->textures[wall->wall_side].width;
 	else
 		wall->tex_x = wall->hit_ratio_y * game->textures[wall->wall_side].width;
-	if (wall->wall_side == E || wall->wall_side == S)
+
+	if (wall->wall_side == S || wall->wall_side == W)
 		wall->tex_x = game->textures[wall->wall_side].width - wall->tex_x - 1;
 }
+
 
 /**
  * Function: get_texture_color

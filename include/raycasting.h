@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/31 08:50:13 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/03 13:41:49 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,15 @@
 # define HEIGHT 720
 # define FOV (66 * (M_PI / 180.0))
 
-# define NORTH "textures/north.xpm"
-# define SOUTH "textures/south.xpm"
-# define EAST "textures/east.xpm"
-# define WEST "textures/west.xpm"
+// # define NORTH "textures/north.xpm"
+// # define SOUTH "textures/south.xpm"
+// # define EAST "textures/east.xpm"
+// # define WEST "textures/west.xpm"
+
+# define NORTH "textures/N.xpm"
+# define SOUTH "textures/S.xpm"
+# define EAST "textures/E.xpm"
+# define WEST "textures/W.xpm"
 
 typedef struct s_img
 {
