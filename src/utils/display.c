@@ -65,6 +65,6 @@ void	display_data(t_data *data)
 	ft_printf("C: R: %d G: %d B: %d\n", data->c.r, data->c.g, data->c.b);
 	ft_printf("F: R: %d G: %d B: %d\n", data->f.r, data->f.g, data->f.b);
 	ft_printf("player: x: %d, y: %d, dir: %d\n", data->p.x, data->p.y, data->d);
-	ft_printf("map: x: %d, y: %d\n", data->map.x, data->map.y);
+	ft_printf("map: width: %d, height: %d\n", data->map.width, data->map.height);
 	display_array(data->map.array);
 }

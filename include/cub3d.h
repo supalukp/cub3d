@@ -22,8 +22,8 @@
 typedef struct s_map
 {
 	char	**array;
-	int		x; // width
-	int		y; // height
+	int		width;
+	int		height;
 }	t_map;
 
 typedef struct s_texture

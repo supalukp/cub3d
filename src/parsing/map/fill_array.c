@@ -99,7 +99,7 @@ static int	fill_array_lines(t_map *map, int fd, int i, int *start)
 	char	c;
 
 	j = 0;
-	while (j <= map->x + 1)
+	while (j <= map->width + 1)
 	{
 		if (read_bytes(fd, &c) == ERROR)
 			break ;
@@ -125,17 +125,17 @@ int	fill_array(t_data *data, int fd, char *cub, int start)
 {
 	int	i;
 
-	if (get_map_size(fd, &data->map.x, &data->map.y, start) == ERROR)
+	if (get_map_size(fd, &data->map.width, &data->map.height, start) == ERROR)
 		return (ERROR);
 	if (open_cub_file(&fd, cub) == ERROR)
 		return (ERROR);
-	if (alloc_array(data->map.y, data->map.x, &data->map.array) == ERROR)
+	if (alloc_array(data->map.height, data->map.width, &data->map.array) == ERROR)
 	{
 		close(fd);
 		return (ERROR);
 	}
 	i = 0;
-	while (i < data->map.y + 1)
+	while (i < data->map.height + 1)
 	{
 		if (fill_array_lines(&data->map, fd, i, &start) == ERROR)
 		{
