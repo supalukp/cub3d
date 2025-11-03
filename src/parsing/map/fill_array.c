@@ -39,7 +39,7 @@ static int	get_map_size(int fd, int *width, int *height, int start)
 {
 	char	*line;
 
-	*height = -1;
+	*height = 0;
 	while (true)
 	{
 		line = get_next_line(fd);
@@ -58,7 +58,6 @@ static int	get_map_size(int fd, int *width, int *height, int start)
 		}
 		free(line);
 	}
-	(*width)--;
 	if (check_error_map_size(fd, *height, *width) == ERROR)
 		return (ERROR);
 	return (SUCCESS);
@@ -69,15 +68,15 @@ static int	alloc_array(int height, int width, char ***array)
 	int	i;
 
 	i = -1;
-	*array = malloc(sizeof(char *) * (height + 2));
+	*array = malloc(sizeof(char *) * (height + 1));
 	if (!*array)
 	{
 		perror("Error\nMalloc");
 		return (ERROR);
 	}
-	while (++i <= height)
+	while (++i < height)
 	{
-		(*array)[i] = malloc(sizeof(char) * (width + 2));
+		(*array)[i] = malloc(sizeof(char) * (width + 1));
 		if (!(*array)[i])
 		{
 			perror("Error\nMalloc");
@@ -86,8 +85,8 @@ static int	alloc_array(int height, int width, char ***array)
 			free(*array);
 			return (ERROR);
 		}
-		ft_memset((*array)[i], ' ', width + 1);
-		(*array)[i][width + 1] = '\0';
+		ft_memset((*array)[i], ' ', width);
+		(*array)[i][width] = '\0';
 	}
 	(*array)[height + 1] = NULL;
 	return (SUCCESS);
@@ -99,7 +98,7 @@ static int	fill_array_lines(t_map *map, int fd, int i, int *start)
 	char	c;
 
 	j = 0;
-	while (j <= map->width + 1)
+	while (j <= map->width)
 	{
 		if (read_bytes(fd, &c) == ERROR)
 			break ;
@@ -135,7 +134,7 @@ int	fill_array(t_data *data, int fd, char *cub, int start)
 		return (ERROR);
 	}
 	i = 0;
-	while (i < data->map.height + 1)
+	while (i < data->map.height)
 	{
 		if (fill_array_lines(&data->map, fd, i, &start) == ERROR)
 		{
