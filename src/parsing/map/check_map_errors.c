@@ -46,8 +46,8 @@ static int	check_map_walls(t_map *m, int x, int y)
 	int		ymax;
 
 	map = m->array;
-	ymax = m->y;
-	xmax = m->x;
+	ymax = m->height;
+	xmax = m->width;
 	if (y == 0 || y >= ymax)
 		return (ERROR);
 	if (x == 0 || x >= xmax)
