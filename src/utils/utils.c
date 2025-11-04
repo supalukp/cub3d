@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 13:09:22 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/04 13:28:14 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 
 unsigned int	rgb_to_hex(t_color c)
 {
-	return ((unsigned int) (c.r & 0xFF) << 16) |
-		   ((unsigned int) (c.g & 0xFF) << 8)  |
-		   ((unsigned int) (c.b & 0xFF));
+	return (((unsigned int)(c.r & 0xFF) << 16) |
+		((unsigned int)(c.g & 0xFF) << 8) |
+		((unsigned int)(c.b & 0xFF)));
 }
