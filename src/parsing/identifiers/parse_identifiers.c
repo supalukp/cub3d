@@ -35,19 +35,19 @@ static int	parse_texture(char **path, char c, int fd, char *id)
 	return (SUCCESS);
 }
 
-static int	parse_color(t_color *rgb, char c, int fd, char id)
+static int	parse_color(t_color *rgb, char c, int fd, char *id)
 {
 	if (read_bytes(fd, &c) == ERROR)
-		return (display_err(COLOR_MISSING, &id));
+		return (display_err(COLOR_MISSING, id));
 	if (c == ' ')
 	{
 		if (get_color(rgb, c, fd, id) == ERROR)
 			return (ERROR);
 		if (rgb->r == ERROR || rgb->g == ERROR || rgb->b == ERROR)
-			return (display_err(COLOR_MISSING, &id));
+			return (display_err(COLOR_MISSING, id));
 	}
 	else
-		return (display_err(COLOR_SPACE_ERROR, &id));
+		return (display_err(COLOR_SPACE_ERROR, id));
 	return (SUCCESS);
 }
 
@@ -62,9 +62,9 @@ static int	parse_id(t_data *data, int fd, char c)
 	else if (c == 'W')
 		return (parse_texture(&data->t.west, c, fd, "WE"));
 	else if (c == 'F')
-		return (parse_color(&data->f, c, fd, 'F'));
+		return (parse_color(&data->f, c, fd, "F"));
 	else
-		return (parse_color(&data->c, c, fd, 'C'));
+		return (parse_color(&data->c, c, fd, "C"));
 }
 
 static int	read_ids(t_data *data, int fd)
