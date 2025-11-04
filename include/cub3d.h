@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/30 17:05:59 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/04 13:05:18 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,8 +67,10 @@ typedef struct s_data
 }	t_data;
 
 /*UTILS*/
-void	*ft_realloc_char(void *ptr, size_t old_size, size_t new_size);
-int		ft_strcmp(const char *s1, const char *s2);
+void			*ft_realloc_char(void *ptr, size_t old_size, size_t new_size);
+int				ft_strcmp(const char *s1, const char *s2);
+unsigned int	rgb_to_hex(t_color c);
+
 
 /*DISPLAY*/
 void	display_array(char **array);
