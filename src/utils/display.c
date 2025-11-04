@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 18:35:51 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/30 16:34:43 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/04 11:29:38 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ void	display_data(t_data *data)
 	ft_printf("C: R: %d G: %d B: %d\n", data->c.r, data->c.g, data->c.b);
 	ft_printf("F: R: %d G: %d B: %d\n", data->f.r, data->f.g, data->f.b);
 	ft_printf("player: x: %d, y: %d, dir: %d\n", data->p.x, data->p.y, data->d);
-	ft_printf("map: width: %d, height: %d\n", data->map.width, data->map.height);
+	ft_printf("map: width: %d, height: %d\n",
+		data->map.width, data->map.height);
 	display_array(data->map.array);
 }

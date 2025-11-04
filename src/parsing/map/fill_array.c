@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:18:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/30 16:35:43 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/04 11:28:17 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ static int	get_map_size(int fd, int *width, int *height, int start)
 	return (SUCCESS);
 }
 
-static int	alloc_array(int height, int width, char ***array)
+static int	alloc_map(int height, int width, char ***array)
 {
 	int	i;
 
@@ -88,7 +88,7 @@ static int	alloc_array(int height, int width, char ***array)
 		ft_memset((*array)[i], ' ', width);
 		(*array)[i][width] = '\0';
 	}
-	(*array)[height + 1] = NULL;
+	(*array)[height] = NULL;
 	return (SUCCESS);
 }
 
@@ -128,7 +128,7 @@ int	fill_array(t_data *data, int fd, char *cub, int start)
 		return (ERROR);
 	if (open_cub_file(&fd, cub) == ERROR)
 		return (ERROR);
-	if (alloc_array(data->map.height, data->map.width, &data->map.array) == ERROR)
+	if (alloc_map(data->map.height, data->map.width, &data->map.array) == ERROR)
 	{
 		close(fd);
 		return (ERROR);

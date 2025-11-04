@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:20:15 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/30 17:05:34 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/04 11:29:03 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	clean_array(char **array)
 {
 	size_t	i;
 
+	if (!array)
+		return ;
 	i = 0;
 	while (array[i])
 	{
