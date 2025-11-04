@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/10/31 11:06:01 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/04 13:09:27 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ static bool	hit_wall(int x, int y, t_game *game)
 /**
  * Function: calculate_lenght_to_wall
  *
- * Performs DDA raycasting to find the distance from the player to the nearest wall.
+ * Performs DDA raycasting to find the distance from
+ * the player to the nearest wall.
  * Updates ray->total_distance and ray->on_x_axis.
  *
  * @param game pointer to the main game structure
@@ -40,7 +41,7 @@ static bool	hit_wall(int x, int y, t_game *game)
  */
 void	calculate_lenght_to_wall(t_game *game)
 {
-	t_ray *ray;
+	t_ray	*ray;
 
 	ray = &game->ray;
 	while (!hit_wall(ray->map_x, ray->map_y, game))
@@ -57,10 +58,9 @@ void	calculate_lenght_to_wall(t_game *game)
 			ray->map_y += ray->step_y;
 			ray->on_x_axis = false;
 		}
-		if (ray->map_x < 0 || ray->map_y < 0
-			|| ray->map_x >= game->map_width
+		if (ray->map_x < 0 || ray->map_y < 0 || ray->map_x >= game->map_width
 			|| ray->map_y >= game->map_height)
-			break;
+			break ;
 	}
 	if (ray->on_x_axis == true)
 		ray->total_distance = ray->first_dist_x - ray->one_unit_dist_x;
@@ -80,8 +80,8 @@ void	calculate_lenght_to_wall(t_game *game)
  */
 void	draw_vertical_line(int col, t_game *game)
 {
-	t_wall *wall;
-	int	y;
+	t_wall	*wall;
+	int		y;
 
 	y = 0;
 	wall = &game->wall;
@@ -108,8 +108,10 @@ void	calculate_wall_height(t_game *game, double ray_angle)
 	t_wall	*wall;
 
 	wall = &game->wall;
-	wall->dist_fixed_fish_eye = game->ray.total_distance * cos(game->player.angle - ray_angle);
-	wall->wall_height = (game->tile_size / wall->dist_fixed_fish_eye) * (WIDTH / 2) / tan(FOV / 2);
+	wall->dist_fixed_fish_eye = game->ray.total_distance
+		* cos(game->player.angle - ray_angle);
+	wall->wall_height = (game->tile_size / wall->dist_fixed_fish_eye)
+		* (WIDTH / 2) / tan(FOV / 2);
 	wall->start_point = (HEIGHT - wall->wall_height) / 2;
 	if (wall->start_point < 0)
 		wall->start_point = 0;
@@ -132,7 +134,7 @@ void	raycasting(t_game *game)
 {
 	int		col;
 	double	start_angle;
-	double 	angle_step;
+	double	angle_step;
 	double	ray_angle;
 
 	col = 0;
@@ -146,10 +148,6 @@ void	raycasting(t_game *game)
 		calculate_wall_height(game, ray_angle);
 		texture_calculate(game);
 		draw_wall(game, &game->wall, col);
-
-		// for debug
-		// draw_vertical_line(col, game);
-		// draw_line_ray(game, &game->ray, game->ray.total_distance, 0xFFFFFF);
 		col++;
 	}
 }
