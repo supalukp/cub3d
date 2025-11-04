@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/03 17:36:11 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/04 13:32:51 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,7 @@ typedef struct s_game
 {
 	void		*mlx_ptr;
 	void		*win_ptr;
+	t_data		data;
 	t_img		mlx_img;
 	t_ray		ray;
 	t_player	player;
@@ -104,6 +105,8 @@ typedef struct s_game
 	char		**map;
 	int			map_width; // map dimension
 	int			map_height;
+	int			floor_color;
+	int			ceiling_color;
 }	t_game;
 
 //delete later after merge
@@ -130,14 +133,12 @@ void	draw_wall(t_game *game, t_wall *wall, int col);
 void	clean_window(t_game *game);
 void	put_pixel(t_game *game, int x, int y, int color);
 void	draw_square(int x, int y, int size, int color, t_game *game);
-void	draw_square_from_center(int x, int y, int size, int color, t_game *game);
-void	draw_line(t_game *game, int line_len, int color);
 int		draw_all(t_game *game);
+void	draw_minimap(t_game *game);
 void	draw_floor_and_ceiling(t_game *game, int floor_color, int ceiling_color);
 
 /* raycasting */
 void	ray_init(t_game *game, double ray_angle);
-void	print_ray_data(t_ray *ray);
 void	raycasting(t_game *game);
 void	draw_line_ray(t_game *game, t_ray *ray, int line_len, int color);
 

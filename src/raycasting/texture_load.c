@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_load.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/03 13:41:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/04 13:58:26 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,14 +32,16 @@ void	texture_init(t_game *game)
 
 int	get_texture(t_game *game, t_img *texture, char *path)
 {
-	texture->img = mlx_xpm_file_to_image(game->mlx_ptr, path, &texture->width, &texture->height);
+	texture->img = mlx_xpm_file_to_image(game->mlx_ptr, path,
+			&texture->width, &texture->height);
 	if (!texture->img)
 	{
 		display_err("Texture load failed", path);
 		texture_free(game);
 		return (ERROR);
 	}
-	texture->addr = mlx_get_data_addr(texture->img, &texture->bpp, &texture->size_line, &texture->endian);
+	texture->addr = mlx_get_data_addr(texture->img, &texture->bpp,
+			&texture->size_line, &texture->endian);
 	texture->width = 600;
 	texture->height = 600;
 	return (0);
@@ -48,8 +50,6 @@ int	get_texture(t_game *game, t_img *texture, char *path)
 // Need to add parsing t_data and assign new path
 int	load_texture(t_game *game)
 {
-	// t_data / t_texture 
-	
 	texture_init(game);
 	if (get_texture(game, &game->textures[N], NORTH)
 		|| get_texture(game, &game->textures[E], EAST)
@@ -60,6 +60,19 @@ int	load_texture(t_game *game)
 	}
 	return (SUCCESS);
 }
+
+// int	load_texture(t_game *game, t_data *data)
+// {
+// 	texture_init(game);
+// 	if (get_texture(game, &game->textures[N], data->t.north)
+// 		|| get_texture(game, &game->textures[E], data->t.east)
+// 		|| get_texture(game, &game->textures[S], data->t.south)
+// 		|| get_texture(game, &game->textures[W], data->t.west))
+// 	{
+// 		return (ERROR);
+// 	}
+// 	return (SUCCESS);
+// }
 
 void	texture_free(t_game *game)
 {
@@ -75,7 +88,6 @@ void	texture_free(t_game *game)
 
 int	err_texture_free(t_game *game)
 {
-	// also need to free parsing
 	if (game->map)
 		free(game->map);
 	if (game->mlx_ptr)
@@ -84,3 +96,15 @@ int	err_texture_free(t_game *game)
 		free(game->mlx_ptr);
 	return (ERROR);
 }
+// int	err_texture_free(t_game *game, t_data *data)
+// {
+// 	if (data->map.array)
+// 		clean_array(data->map.array);
+// 	if (data->t)
+// 		clean_textures(data->t);
+// 	if (game->mlx_ptr)
+// 		mlx_destroy_display(game->mlx_ptr);
+// 	if (game->mlx_ptr)
+// 		free(game->mlx_ptr);
+// 	return (ERROR);
+// }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_init.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/02 13:45:14 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/04 12:48:33 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 /**
  * Function: calculate_tile_size
- * 
+ *
  * Calculates the optimal tile size so that the map fits within the screen.
  *
  * @param map_width Number of tiles horizontally
@@ -35,7 +35,7 @@ static double	calculate_tile_size(int map_width, int map_height)
 
 /**
  * Function: game_init
- * 
+ *
  * Initializes the game: sets tile sizes, movement/rotation speed,
 	player position, and init MLX.
  *
@@ -44,20 +44,36 @@ static double	calculate_tile_size(int map_width, int map_height)
  */
 void	game_init(t_game *game)
 {
-	game->map = create_map(); // no need after have t_data
-	game->map_width = 15; // should take w/h from map size (parsing t_data)
+	game->map = create_map();
+	game->map_width = 15;
 	game->map_height = 10;
-	game->tile_size = calculate_tile_size(15, 10); // should take w/h from map size (parsing t_data)
+	game->tile_size = calculate_tile_size(15, 10);
 	game->minimap_tile_size = game->tile_size / 3;
-	game->move_speed = game->tile_size * 0.03; //player moves 3% of a tile per frame & if tiles are bigger (larger map), player moves faster. If smaller, slower
-	game->rotate_speed = M_PI / 180; //1 degree in radians
+	game->move_speed = game->tile_size * 0.03;
+	game->rotate_speed = M_PI / 180;
 	player_init(game);
 	game->mlx_ptr = mlx_init();
 }
 
+// void	game_init(t_game *game, t_data *data)
+// {
+// 	game->data = data;
+// 	game->map = data->map.array;
+// 	game->map_width = data->map.width;
+// 	game->map_height = data->map.height;
+// 	game->floor_color = data->f.hex; // might change the name viable
+// 	game->ceiling_color = data->c.hex;
+// 	game->tile_size = calculate_tile_size(game->map_width, game->map_height);
+// 	game->minimap_tile_size = game->tile_size / 3;
+// 	game->move_speed = game->tile_size * 0.03;
+// 	game->rotate_speed = M_PI / 180;
+// 	player_init(game);
+// 	game->mlx_ptr = mlx_init();
+// }
+
 /**
  * Function: open_window
- * 
+ *
  * Creates the game window and initializes the image buffer for drawing.
  *
  * @param game Pointer to the main game structure
@@ -72,7 +88,8 @@ int	open_window(t_game *game)
 	game->mlx_img.addr = mlx_get_data_addr(game->mlx_img.img,
 			&game->mlx_img.bpp, &game->mlx_img.size_line,
 			&game->mlx_img.endian);
-	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->mlx_img.img, 0, 0);
+	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr,
+		game->mlx_img.img, 0, 0);
 	game->mlx_img.width = WIDTH;
 	game->mlx_img.height = HEIGHT;
 	return (SUCCESS);
