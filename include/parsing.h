@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/31 12:52:43 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/04 16:45:00 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@
 # define NO_MAP "Map does not exist"
 # define MAP_TOO_SMALL "Map is too small"
 # define WALL_ERROR "Map must be surrounded by walls"
-# define NEWLINES_IN_MAP "Newlines inside or after the map"
-# define MAP_CHAR_ERROR "Map can contain N, E, S, W, 1, 0, space" // Dd bonus
+# define NEWLINES_IN_MAP "Newlines inside the map"
+# define MAP_CHAR_ERROR "Map can contain N, E, S, W, 1, 0, space"
 # define NO_PLAYER_POS "Player position not found. Use N, E, S or W."
 
 # define NO_PATH "no path found"
@@ -48,8 +48,10 @@ three numbers separated by commas."
 # define COMMA_END_ERROR "comma is unused at the end"
 # define SAME_COLOR "same color for both floor and ceiling is invalid."
 
-# define MISSING_COLOR_ID "identifier and color values missing"
-# define MISSING_POS_ID "identifier and path missing"
+# define MISSING_COLOR_ID "identifier and color values missing at the \
+beginning of the file"
+# define MISSING_POS_ID "identifier and path missing at the beginning of\
+ the file"
 # define INVALID_ID "Invalid identifier"
 
 /*PARSING*/

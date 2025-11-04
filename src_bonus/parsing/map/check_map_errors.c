@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:09 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/04 17:13:27 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 int	check_error_map_size(int fd, int height, int width)
 {
 	close(fd);
-	if (height < 2 || width < 2)
+	if (height < 3 || width < 3)
 	{
-		if (height < 0 || width < 0)
+		if (height == 0 || width == 0)
 			return (display_map_error(NULL, NO_MAP));
 		return (display_map_error(NULL, MAP_TOO_SMALL));
 	}
