@@ -1,0 +1,9 @@
+
+NO     ./pathN    ORTH
+SO ./pathSOUTH
+EA ./pathEAST
+WE ./pathWEST
+F 56,54,64 
+C 54,54,65
+
+
