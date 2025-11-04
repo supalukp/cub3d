@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 13:58:26 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/04 14:39:38 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,32 +47,18 @@ int	get_texture(t_game *game, t_img *texture, char *path)
 	return (0);
 }
 
-// Need to add parsing t_data and assign new path
-int	load_texture(t_game *game)
+int	load_texture(t_game *game, t_data *data)
 {
 	texture_init(game);
-	if (get_texture(game, &game->textures[N], NORTH)
-		|| get_texture(game, &game->textures[E], EAST)
-		|| get_texture(game, &game->textures[S], SOUTH)
-		|| get_texture(game, &game->textures[W], WEST))
+	if (get_texture(game, &game->textures[N], data->t.north)
+		|| get_texture(game, &game->textures[E], data->t.east)
+		|| get_texture(game, &game->textures[S], data->t.south)
+		|| get_texture(game, &game->textures[W], data->t.west))
 	{
 		return (ERROR);
 	}
 	return (SUCCESS);
 }
-
-// int	load_texture(t_game *game, t_data *data)
-// {
-// 	texture_init(game);
-// 	if (get_texture(game, &game->textures[N], data->t.north)
-// 		|| get_texture(game, &game->textures[E], data->t.east)
-// 		|| get_texture(game, &game->textures[S], data->t.south)
-// 		|| get_texture(game, &game->textures[W], data->t.west))
-// 	{
-// 		return (ERROR);
-// 	}
-// 	return (SUCCESS);
-// }
 
 void	texture_free(t_game *game)
 {
@@ -88,23 +74,11 @@ void	texture_free(t_game *game)
 
 int	err_texture_free(t_game *game)
 {
-	if (game->map)
-		free(game->map);
+	clean_array(game->data->map.array);
+	clean_textures(&game->data->t);
 	if (game->mlx_ptr)
 		mlx_destroy_display(game->mlx_ptr);
 	if (game->mlx_ptr)
 		free(game->mlx_ptr);
 	return (ERROR);
 }
-// int	err_texture_free(t_game *game, t_data *data)
-// {
-// 	if (data->map.array)
-// 		clean_array(data->map.array);
-// 	if (data->t)
-// 		clean_textures(data->t);
-// 	if (game->mlx_ptr)
-// 		mlx_destroy_display(game->mlx_ptr);
-// 	if (game->mlx_ptr)
-// 		free(game->mlx_ptr);
-// 	return (ERROR);
-// }

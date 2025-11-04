@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 13:31:42 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/04 14:35:07 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void	draw_floor_and_ceiling(t_game *game, int floor_color, int ceiling_color)
 
 int	draw_all(t_game *game)
 {
-	t_player	*player;
+	t_player *player;
 
 	player = &game->player;
 	move_player(player, game);
@@ -94,17 +94,3 @@ int	draw_all(t_game *game)
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->mlx_img.img, 0, 0);
 	return (0);
 }
-
-// int	draw_all(t_game *game)
-// {
-// 	t_player *player;
-
-// 	player = &game->player;
-// 	move_player(player, game);
-// 	clean_window(game);
-// 	draw_floor_and_ceiling(game, game->floor_color, game->ceiling_color);
-// 	raycasting(game);
-// 	draw_minimap(game);
-// 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr, game->mlx_img.img, 0, 0);
-// 	return (0);
-// }

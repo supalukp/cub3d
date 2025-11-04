@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 13:32:51 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/04 14:37:19 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,6 @@
 # define WIDTH 1280
 # define HEIGHT 720
 # define FOV (66 * (M_PI / 180.0))
-
-# define NORTH "textures/north.xpm"
-# define SOUTH "textures/south.xpm"
-# define EAST "textures/east.xpm"
-# define WEST "textures/west.xpm"
-
-// # define NORTH "textures/N.xpm"
-// # define SOUTH "textures/S.xpm"
-// # define EAST "textures/E.xpm"
-// # define WEST "textures/W.xpm"
 
 typedef struct s_img
 {
@@ -92,7 +82,7 @@ typedef struct s_game
 {
 	void		*mlx_ptr;
 	void		*win_ptr;
-	t_data		data;
+	t_data		*data;
 	t_img		mlx_img;
 	t_ray		ray;
 	t_player	player;
@@ -114,8 +104,8 @@ char	**create_map(void);
 int	draw_debug(t_game *game);
 
 /* init */
-void	game_init(t_game *game);
-void	player_init(t_game *game);
+void    game_init(t_game *game, t_data *data);
+void	player_init(t_game *game, t_data *data);
 int		open_window(t_game *game);
 
 /* keypress*/
@@ -125,7 +115,7 @@ int		key_release(int keysym, t_game *game);
 void	move_player(t_player *player, t_game *game);
 
 /* texture */
-int		load_texture(t_game *game);
+int		load_texture(t_game *game, t_data *data);
 void	texture_calculate(t_game *game);
 void	draw_wall(t_game *game, t_wall *wall, int col);
 
@@ -146,6 +136,7 @@ void	draw_line_ray(t_game *game, t_ray *ray, int line_len, int color);
 void	free_data(t_game *game);
 void	texture_free(t_game *game);
 int		err_texture_free(t_game *game);
+// int     err_texture_free(t_game *game, t_data *data);
 int		ft_close(t_game *game);
 
 #endif
