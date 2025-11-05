@@ -6,11 +6,29 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 13:30:28 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 13:57:11 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/05 15:40:35 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting.h"
+
+void	draw_square_double(double x, double y, int size, int color, t_game *game)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < size)
+	{
+		j = 0;
+		while (j < size)
+		{
+			put_pixel(game, x + i, y + j, color);
+			j++;
+		}
+		i++;
+	}
+}
 
 static void	draw_map(t_game *game)
 {
@@ -26,11 +44,11 @@ static void	draw_map(t_game *game)
 		while (map[y][x])
 		{
 			if (map[y][x] == '1')
-				draw_square(x * game->minimap_tile_size,
+				draw_square_double(x * game->minimap_tile_size,
 					y * game->minimap_tile_size, game->minimap_tile_size,
 					0x000000, game);
 			else
-				draw_square(x * game->minimap_tile_size,
+				draw_square_double(x * game->minimap_tile_size,
 					y * game->minimap_tile_size, game->minimap_tile_size,
 					0xC7CACE, game);
 			x++;

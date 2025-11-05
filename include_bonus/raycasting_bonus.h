@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:47:02 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/05 14:38:46 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ typedef struct s_player
 {
 	double	x; // in pixel
 	double	y;
+	int		map_x;
+	int		map_y;
 	double	angle; // base on start direction (N S W E) on radian
 	bool	key_press_w;
 	bool	key_press_a;
@@ -123,6 +125,8 @@ void	draw_wall(t_game *game, t_wall *wall, int col);
 void	clean_window(t_game *game);
 void	put_pixel(t_game *game, int x, int y, int color);
 void	draw_square(int x, int y, int size, int color, t_game *game);
+void	draw_line(t_game *game, int line_len, int color);
+void	draw_square_from_center(int x, int y, int size, t_game *game);
 int		draw_all(t_game *game);
 void	draw_minimap(t_game *game);
 void	draw_floor_and_ceiling(t_game *game, int floor_color, int ceiling_color);

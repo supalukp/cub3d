@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   minimap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 13:30:28 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:52 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/05 14:45:13 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting_bonus.h"
+#include "minimap_bonus.h"
 
 static void	draw_map(t_game *game)
 {
@@ -39,7 +40,7 @@ static void	draw_map(t_game *game)
 	}
 }
 
-static void	draw_square_from_center(int x, int y, int size, t_game *game)
+void	draw_square_from_center(int x, int y, int size, t_game *game)
 {
 	int	start_y;
 	int	start_x;
@@ -63,7 +64,7 @@ static void	draw_square_from_center(int x, int y, int size, t_game *game)
 	}
 }
 
-static void	draw_line(t_game *game, int line_len, int color)
+void	draw_line(t_game *game, int line_len, int color)
 {
 	double	x;
 	double	y;
@@ -72,8 +73,8 @@ static void	draw_line(t_game *game, int line_len, int color)
 	int		step;
 
 	step = 0;
-	start_y = game->player.y / game->tile_size * game->minimap_tile_size;
-	start_x = game->player.x / game->tile_size * game->minimap_tile_size;
+	start_y = ((game->player.y / game->tile_size) + 0.5)  * MINI_TILE_SIZE / 2;
+	start_x = ((game->player.x / game->tile_size) + 0.5) * MINI_TILE_SIZE / 2;
 	y = start_y;
 	x = start_x;
 	while (step < line_len)
