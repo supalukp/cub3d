@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 17:13:27 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/06 13:46:02 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,13 @@ static int	check_map_walls(t_map *m, int x, int y)
 	return (SUCCESS);
 }
 
+static int	is_player(char c)
+{
+	if (c == 'N' || c == 'S' || c == 'E' || c == 'W')
+		return (1);
+	return (0);
+}
+
 /**
  * @brief Validates the entire map for cub3D game rules
  * 
@@ -88,6 +95,8 @@ int	check_map(t_map *m, int x, int y)
 				if (check_map_walls(m, x, y) == ERROR)
 					return (display_map_error(map, WALL_ERROR));
 			}
+			else if (is_player(map[y][x]))
+				return (display_map_error(map, MULTIPLE_PLAYER));
 			else if (map[y][x] != '1' && map[y][x] != ' '
 				&& map[y][x] != '\n' && map[y][x] != '\0')
 				return (display_map_error(map, MAP_CHAR_ERROR));

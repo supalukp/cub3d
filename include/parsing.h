@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 16:45:00 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/06 13:43:21 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@
 # define NEWLINES_IN_MAP "Newlines inside the map"
 # define MAP_CHAR_ERROR "Map can contain N, E, S, W, 1, 0, space"
 # define NO_PLAYER_POS "Player position not found. Use N, E, S or W."
+# define MULTIPLE_PLAYER "Multiple player position given"
 
 # define NO_PATH "no path found"
 # define PATH_ALLOC_ERROR "path allocation failed"
