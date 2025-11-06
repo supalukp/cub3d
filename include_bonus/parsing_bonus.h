@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/06 16:53:53 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/06 17:26:55 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,10 @@
 # define MULTIPLE_DOORS "Multiple doors next to each other is not allowed"
 # define DOOR_WALLS_MISSING "A door must be surrounded by walls on each side"
 # define BLOCKED_DOOR "A door is blocked by a wall"
-# define BAD_POS_DOOR "A door's orientation should follow the same orientation\
- as the wall\nExamples:\n0 1 0      0 0 0\n0 | 0  or  1 _ 1\n0 1 0      0 0 0"
 # define NEWLINES_IN_MAP "Newlines inside the map"
 # define MAP_CHAR_ERROR "Map can contain:\n - 1 for walls\n - 0 for movable \
 space\n - space for padding around the map\n - N, E, S or W for the player \
-position\n - _ and | for doors"
+position\n - D for doors"
 # define NO_PLAYER_POS "Player position not found. Use N, E, S or W."
 # define MULTIPLE_PLAYER "Multiple player position given"
 
@@ -99,12 +97,12 @@ int		check_map_walls(t_map *m, int x, int y);
 int		check_map(t_map *m, int x, int y);
 
 /*CHECK ERROR DOORS*/
-int 	check_door_walls(t_map *m, int x, int y);
+int		check_door_walls(t_map *m, int x, int y);
 
 /*MAP UTILS*/
 bool	is_player(char c);
 bool	is_map(char c);
-bool	is_door(char c);
+bool	is_closed_door(char c);
 bool	is_wall(char c);
 int		check_above_wall(char c);
 

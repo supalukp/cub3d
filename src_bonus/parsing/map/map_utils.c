@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 15:17:19 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/06 16:03:38 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/06 17:24:26 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,9 @@ bool	is_map(char c)
 	return (false);
 }
 
-bool	is_door(char c)
+bool	is_closed_door(char c)
 {
-	if (c == '_' || c == '|')
+	if (c == 'D')
 		return (true);
 	return (false);
 }
