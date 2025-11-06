@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/05 14:38:46 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/06 16:55:51 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,13 @@
 #include <stdbool.h>
 #include <math.h>
 #include "cub3d_bonus.h"
+#include "minimap_bonus.h"
 
 # define WIDTH 1280
 # define HEIGHT 720
 # define FOV (66 * (M_PI / 180.0))
+
+typedef	struct s_minimap_bonus t_minimap_bonus;
 
 typedef struct s_img
 {
@@ -90,6 +93,7 @@ typedef struct s_game
 	t_player	player;
 	t_wall		wall;
 	t_img		textures[4]; // array of wall textures (N S E W)
+	t_minimap_bonus	minimap;
 	double		tile_size;
 	double		minimap_tile_size;
 	double		rotate_speed;
@@ -126,9 +130,8 @@ void	clean_window(t_game *game);
 void	put_pixel(t_game *game, int x, int y, int color);
 void	draw_square(int x, int y, int size, int color, t_game *game);
 void	draw_line(t_game *game, int line_len, int color);
-void	draw_square_from_center(int x, int y, int size, t_game *game);
 int		draw_all(t_game *game);
-void	draw_minimap(t_game *game);
+// void	draw_minimap(t_game *game);
 void	draw_floor_and_ceiling(t_game *game, int floor_color, int ceiling_color);
 
 /* raycasting */

@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:27:08 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/06 13:28:01 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,8 @@ void	player_init(t_game *game, t_data *data)
 	t_player *player;
 
 	player = &game->player;
-	player->x = (data->p.x - 0.5) * game->tile_size;
-	player->y = (data->p.y - 0.5) * game->tile_size;
+	player->x = (data->p.x + 0.5) * game->tile_size;
+	player->y = (data->p.y + 0.5) * game->tile_size;
 	player->key_press_w = false;
 	player->key_press_s = false;
 	player->key_press_a = false;
