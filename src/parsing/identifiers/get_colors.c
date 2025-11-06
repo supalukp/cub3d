@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/31 11:59:45 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/04 16:57:45 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ int	get_color(t_color *rgb, char c, int fd, char *id)
 	while (true)
 	{
 		if (read_bytes(fd, &c) == ERROR)
-			break ;
+			return (get_each_color(nb, rgb, &i, id));
 		if (handle_space_with_nb(fd, id, nb, &c) == ERROR)
 			return (ERROR);
 		if (c == ' ')
