@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 13:30:24 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/06 14:16:47 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,11 @@ int	main(int argc, char **argv)
 	game_init(&game, &data);
 	if (load_texture(&game, &data))
 		return (err_texture_free(&game));
-	open_window(&game);
-	event_manage(&game);
-	mlx_loop_hook(game.mlx_ptr, draw_all, &game);
-	mlx_loop(game.mlx_ptr);
+	// open_window(&game);
+	// event_manage(&game);
+	// mlx_loop_hook(game.mlx_ptr, draw_all, &game);
+	// mlx_loop(game.mlx_ptr);
+	display_data(&data);
 	free_data(&game);
 	return (SUCCESS);
 }
