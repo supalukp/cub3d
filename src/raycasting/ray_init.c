@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 13:06:17 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/07 14:59:46 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,20 +127,3 @@ void	ray_init(t_game *game, double ray_angle)
 	calculate_one_unit_dist(game);
 	calculate_first_dist(game);
 }
-
-// #include <stdio.h>
-// void	print_ray_data(t_ray *ray)
-// {
-// 	printf("ray->r_x = %f\n", ray->r_x);
-// 	printf("ray->r_y = %f\n", ray->r_y);
-// 	printf("ray->map_x = %d\n", ray->map_x);
-// 	printf("ray->map_y = %d\n", ray->map_y);
-// 	printf("ray->dir_x = %lf\n", ray->dir_x);
-// 	printf("ray->dir_y = %lf\n", ray->dir_y);
-// 	printf("ray->first_dist_x = %lf\n", ray->first_dist_x);
-// 	printf("ray->first_dist_y = %lf\n", ray->first_dist_y);
-// 	printf("ray->one_unit_dist_x = %lf\n", ray->one_unit_dist_x);
-// 	printf("ray->one_unit_dist_y = %lf\n", ray->one_unit_dist_y);
-// 	printf("ray->step_x = %d\n", ray->step_x);
-// 	printf("ray->step_y = %d\n", ray->step_y);
-// }
