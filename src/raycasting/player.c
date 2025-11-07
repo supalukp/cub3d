@@ -47,7 +47,7 @@ static double	set_angle(t_cd dir)
  */
 void	player_init(t_game *game, t_data *data)
 {
-	t_player *player;
+	t_player	*player;
 
 	player = &game->player;
 	player->x = (data->p.x + 0.5) * game->tile_size;
