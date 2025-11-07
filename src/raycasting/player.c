@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 13:28:01 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/07 14:34:09 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ static double	set_angle(t_cd dir)
  */
 void	player_init(t_game *game, t_data *data)
 {
-	t_player *player;
+	t_player	*player;
 
 	player = &game->player;
 	player->x = (data->p.x + 0.5) * game->tile_size;

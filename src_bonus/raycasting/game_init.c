@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 17:34:48 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/07 15:04:44 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ void	game_init(t_game *game, t_data *data)
 	game->minimap_tile_size = game->tile_size / 3;
 	game->move_speed = game->tile_size * 0.05;
 	game->rotate_speed = M_PI / 120;
+	game->fov_radians = FOV * (M_PI / 180.0);
 	player_init(game, data);
 	game->mlx_ptr = mlx_init();
 }

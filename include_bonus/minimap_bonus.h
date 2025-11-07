@@ -6,30 +6,30 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:30:27 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 17:02:01 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/07 15:07:54 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINIMAP_BONUS_H
 # define MINIMAP_BONUS_H
 
-#define MINI_WIDTH 320
-#define MINI_HEIGHT 240
-#define MINI_TILE 20
-#define WALL_COLOR 0
-#define SPACE_COLOR 0xFFFFFF
-#define BG_COLOR 0xFF0000
+# define MINI_WIDTH 320
+# define MINI_HEIGHT 240
+# define MINI_TILE 20
+# define WALL_COLOR 0
+# define SPACE_COLOR 0xFFFFFF
+# define BG_COLOR 0xFF0000
 
-typedef struct s_game t_game;
+typedef struct s_game	t_game;
 
 struct s_minimap_bonus
 {
-	int	width;
-	int	height;
-	int	tile_size;
-	int	color_wall;
-	int	color_space;
-	int	color_bg;
+	int		width;
+	int		height;
+	int		tile_size;
+	int		color_wall;
+	int		color_space;
+	int		color_bg;
 	double	player_map_x;
 	double	player_map_y;
 	double	center_x;

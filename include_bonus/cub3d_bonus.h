@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:45:45 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/07 15:10:37 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,17 +71,16 @@ void			*ft_realloc_char(void *ptr, size_t old_size, size_t new_size);
 int				ft_strcmp(const char *s1, const char *s2);
 unsigned int	rgb_to_hex(t_color c);
 
-
 /*DISPLAY*/
-void	display_array(char **array);
-int		display_map_error(char **map, char *error);
-int		display_err(char *error, char *id);
-void	display_string(char *id, char *s);
-void	display_data(t_data *data);
+void			display_array(char **array);
+int				display_map_error(char **map, char *error);
+int				display_err(char *error, char *id);
+void			display_string(char *id, char *s);
+void			display_data(t_data *data);
 
 /*CLEAN*/
-void	clean_array(char **array);
-void	clean_textures(t_texture *t);
-int		clean_and_return(char **array, t_texture *t, int ret);
+void			clean_array(char **array);
+void			clean_textures(t_texture *t);
+int				clean_and_return(char **array, t_texture *t, int ret);
 
 #endif

@@ -6,23 +6,23 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 16:55:51 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/07 15:49:45 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef RAYCASTING_BONUS_H
 # define RAYCASTING_BONUS_H
 
-#include <stdbool.h>
-#include <math.h>
-#include "cub3d_bonus.h"
-#include "minimap_bonus.h"
+# include <stdbool.h>
+# include <math.h>
+# include "cub3d_bonus.h"
+# include "minimap_bonus.h"
 
 # define WIDTH 1280
 # define HEIGHT 720
-# define FOV (66 * (M_PI / 180.0))
+# define FOV 66
 
-typedef	struct s_minimap_bonus t_minimap_bonus;
+typedef struct s_minimap_bonus	t_minimap_bonus;
 
 typedef struct s_img
 {
@@ -60,7 +60,7 @@ typedef struct s_ray
 	double	dir_y;
 	int		step_x; // direction the ray moves in the grid
 	int		step_y;
-	double	one_unit_dist_x; // distance the ray travels to cross one grid square
+	double	one_unit_dist_x;
 	double	one_unit_dist_y;
 	double	first_dist_x; // distance from player to the first grid intersection
 	double	first_dist_y;
@@ -70,47 +70,44 @@ typedef struct s_ray
 
 typedef struct s_wall
 {
-	double		dist_fixed_fish_eye; //corrected distance to avoid fish-eye
-	int			wall_height; // wall height on screen
-	int			start_point; // start of vertical pixel to draw a wall
-	int			end_point; // finish point on vertical
-	t_cd		wall_side; // N S W E
-	double		hit_x;
-	double		hit_y;
-	double		hit_frac_x;
-	double		hit_frac_y;
-	int			tex_x;
-	int			tex_y;
+	double	dist_fixed_fish_eye; //corrected distance to avoid fish-eye
+	int		wall_height; // wall height on screen
+	int		start_point; // start of vertical pixel to draw a wall
+	int		end_point; // finish point on vertical
+	t_cd	wall_side; // N S W E
+	double	hit_x;
+	double	hit_y;
+	double	hit_frac_x;
+	double	hit_frac_y;
+	int		tex_x;
+	int		tex_y;
 }	t_wall;
 
 typedef struct s_game
 {
-	void		*mlx_ptr;
-	void		*win_ptr;
-	t_data		*data;
-	t_img		mlx_img;
-	t_ray		ray;
-	t_player	player;
-	t_wall		wall;
-	t_img		textures[4]; // array of wall textures (N S E W)
+	void			*mlx_ptr;
+	void			*win_ptr;
+	t_data			*data;
+	t_img			mlx_img;
+	t_ray			ray;
+	t_player		player;
+	t_wall			wall;
+	t_img			textures[4]; // array of wall textures (N S E W)
 	t_minimap_bonus	minimap;
-	double		tile_size;
-	double		minimap_tile_size;
-	double		rotate_speed;
-	double		move_speed;
-	char		**map;
-	int			map_width; // map dimension
-	int			map_height;
-	int			floor_color;
-	int			ceiling_color;
+	double			tile_size;
+	double			minimap_tile_size;
+	double			rotate_speed;
+	double			move_speed;
+	double			fov_radians;
+	char			**map;
+	int				map_width; // map dimension
+	int				map_height;
+	int				floor_color;
+	int				ceiling_color;
 }	t_game;
 
-//delete later after merge
-char	**create_map(void);
-int	draw_debug(t_game *game);
-
 /* init */
-void    game_init(t_game *game, t_data *data);
+void	game_init(t_game *game, t_data *data);
 void	player_init(t_game *game, t_data *data);
 int		open_window(t_game *game);
 
@@ -124,26 +121,23 @@ void	move_player(t_player *player, t_game *game);
 int		load_texture(t_game *game, t_data *data);
 void	texture_calculate(t_game *game);
 void	draw_wall(t_game *game, t_wall *wall, int col);
+int		wall_tex_limit(int value, int max);
 
 /* rendering */
 void	clean_window(t_game *game);
 void	put_pixel(t_game *game, int x, int y, int color);
-void	draw_square(int x, int y, int size, int color, t_game *game);
-void	draw_line(t_game *game, int line_len, int color);
 int		draw_all(t_game *game);
-// void	draw_minimap(t_game *game);
-void	draw_floor_and_ceiling(t_game *game, int floor_color, int ceiling_color);
+void	draw_floor_and_ceiling(t_game *game,
+			int floor_color, int ceiling_color);
 
 /* raycasting */
 void	ray_init(t_game *game, double ray_angle);
 void	raycasting(t_game *game);
-void	draw_line_ray(t_game *game, t_ray *ray, int line_len, int color);
 
 /* free */
 void	free_data(t_game *game);
 void	texture_free(t_game *game);
 int		err_texture_free(t_game *game);
-// int     err_texture_free(t_game *game, t_data *data);
 int		ft_close(t_game *game);
 
 #endif

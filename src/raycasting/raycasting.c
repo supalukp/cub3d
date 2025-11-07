@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 13:09:27 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/07 15:02:16 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,7 @@ void	calculate_wall_height(t_game *game, double ray_angle)
 	wall->dist_fixed_fish_eye = game->ray.total_distance
 		* cos(game->player.angle - ray_angle);
 	wall->wall_height = (game->tile_size / wall->dist_fixed_fish_eye)
-		* (WIDTH / 2) / tan(FOV / 2);
+		* (WIDTH / 2) / tan(game->fov_radians / 2);
 	wall->start_point = (HEIGHT - wall->wall_height) / 2;
 	if (wall->start_point < 0)
 		wall->start_point = 0;
@@ -138,8 +138,8 @@ void	raycasting(t_game *game)
 	double	ray_angle;
 
 	col = 0;
-	start_angle = game->player.angle - (FOV / 2);
-	angle_step = FOV / WIDTH;
+	start_angle = game->player.angle - (game->fov_radians / 2);
+	angle_step = game->fov_radians / WIDTH;
 	while (col < WIDTH)
 	{
 		ray_angle = start_angle + (col * angle_step);

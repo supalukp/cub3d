@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:29:16 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 17:33:40 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/07 11:40:02 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,10 @@ int	get_object_color(t_game *game, int tile_x, int tile_y)
 
 void	minimap(t_game *game)
 {
-	int				x;
-	int				y;
-	double			world_x;
-	double			world_y;
+	int		x;
+	int		y;
+	double	world_x;
+	double	world_y;
 
 	minimap_init(game);
 	y = 0;
