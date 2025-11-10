@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 13:29:36 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 15:04:26 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
  * @param angle direction character
  * @return the angle in radians
  */
-static double	set_angle(t_cd dir)
+static double	set_angle(t_side dir)
 {
 	if (dir == N)
 		return (3 * M_PI / 2);

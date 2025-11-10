@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:49:45 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/10 15:03:55 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ typedef struct s_wall
 	int		wall_height; // wall height on screen
 	int		start_point; // start of vertical pixel to draw a wall
 	int		end_point; // finish point on vertical
-	t_cd	wall_side; // N S W E
+	t_side	wall_side; // N S W E D
 	double	hit_x;
 	double	hit_y;
 	double	hit_frac_x;
@@ -92,7 +92,7 @@ typedef struct s_game
 	t_ray			ray;
 	t_player		player;
 	t_wall			wall;
-	t_img			textures[4]; // array of wall textures (N S E W)
+	t_img			textures[5]; // array of wall textures (N S E W D)
 	t_minimap_bonus	minimap;
 	double			tile_size;
 	double			minimap_tile_size;
