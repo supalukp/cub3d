@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:04:58 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/10 16:01:53 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,11 @@
  */
 static bool	hit_wall(int x, int y, t_game *game)
 {
+	if (game->map[y][x] == 'D')
+	{
+		game->wall.door = true;
+		return (true);
+	}
 	if (game->map[y][x] == '1')
 		return (true);
 	return (false);

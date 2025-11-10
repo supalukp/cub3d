@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 15:03:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 15:47:33 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ typedef struct s_wall
 	int		start_point; // start of vertical pixel to draw a wall
 	int		end_point; // finish point on vertical
 	t_side	wall_side; // N S W E D
+	bool	door;
 	double	hit_x;
 	double	hit_y;
 	double	hit_frac_x;

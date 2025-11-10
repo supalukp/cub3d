@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 15:19:48 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,19 +31,19 @@ static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 	wall_distance = game->tile_size * 0.2;
 	tile_x = (int)((new_x + wall_distance) / game->tile_size);
 	tile_y = (int)((new_y) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1')
+	if (game->map[tile_y][tile_x] == '1' || game->map[tile_y][tile_x] == 'D')
 		return (false);
 	tile_x = (int)((new_x - wall_distance) / game->tile_size);
 	tile_y = (int)(new_y / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1')
+	if (game->map[tile_y][tile_x] == '1' || game->map[tile_y][tile_x] == 'D')
 		return (false);
 	tile_x = (int)((new_x) / game->tile_size);
 	tile_y = (int)((new_y + wall_distance) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1')
+	if (game->map[tile_y][tile_x] == '1' || game->map[tile_y][tile_x] == 'D')
 		return (false);
 	tile_x = (int)((new_x) / game->tile_size);
 	tile_y = (int)((new_y - wall_distance) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1')
+	if (game->map[tile_y][tile_x] == '1' || game->map[tile_y][tile_x] == 'D')
 		return (false);
 	return (true);
 }

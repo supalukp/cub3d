@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minimap_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:30:27 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:07:54 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/10 16:39:17 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ struct s_minimap_bonus
 	int		height;
 	int		tile_size;
 	int		color_wall;
+	int		color_door_closed;
+	int		color_door_open;
 	int		color_space;
 	int		color_bg;
 	double	player_map_x;
