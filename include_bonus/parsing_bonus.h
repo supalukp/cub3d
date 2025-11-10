@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/06 17:26:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 13:55:13 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PARSING_BONUS_H
 
 # include "cub3d_bonus.h"
-# include <stdbool.h>
 
 /*ERRORS*/
 # define MISSING_FILE "Missing .cub file"
@@ -69,7 +68,7 @@ int		parse_identifiers(t_data *data, int fd);
 
 /*INIT IDENTIFIERS*/
 void	init_colors(t_color *ceiling, t_color *floor);
-void	init_textures(t_texture *t);
+void	init_textures(t_texture *t, bool *door);
 
 /*CHECK ERROR IDENTIFIERS*/
 int		check_error_ids(t_data *data);
@@ -94,10 +93,10 @@ int		parse_player_pos(char **map, t_data *data);
 /*CHECK ERROR MAP*/
 int		check_error_map_size(int fd, int height, int width);
 int		check_map_walls(t_map *m, int x, int y);
-int		check_map(t_map *m, int x, int y);
+int		check_map(t_map *m, int x, int y, bool *door);
 
 /*CHECK ERROR DOORS*/
-int		check_door_walls(t_map *m, int x, int y);
+int		check_door_walls(t_map *m, int x, int y, bool *door);
 
 /*MAP UTILS*/
 bool	is_player(char c);

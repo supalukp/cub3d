@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/06 17:26:34 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 13:53:24 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ int	check_map_walls(t_map *m, int x, int y)
  * 2. Checking that all walkable areas ('0') are surrounded by walls or other
  * valid characters
  * 3. Verifying that only valid characters exist in the map ('1', '0', ' ')*/
-int	check_map(t_map *m, int x, int y)
+int	check_map(t_map *m, int x, int y, bool *door)
 {
 	char	**map;
 
@@ -79,7 +79,7 @@ int	check_map(t_map *m, int x, int y)
 			if (map[y][x] == '0' && check_map_walls(m, x, y) == ERROR)
 				return (display_map_error(map, WALL_ERROR));
 			else if (is_closed_door(map[y][x])
-				&& check_door_walls(m, x, y) == ERROR)
+				&& check_door_walls(m, x, y, door) == ERROR)
 				return (ERROR);
 			else if (is_player(map[y][x]))
 				return (display_map_error(map, MULTIPLE_PLAYER));

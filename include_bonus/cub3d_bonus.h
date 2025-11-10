@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:10:37 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/10 13:40:50 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <mlx.h>
 # include "../libft/libft.h"
+# include <stdbool.h>
 
 # define SUCCESS 0
 # define ERROR -1
@@ -32,6 +33,7 @@ typedef struct s_texture
 	char	*south;
 	char	*west;
 	char	*east;
+	char	*door;
 }	t_texture;
 
 typedef struct s_color
@@ -64,6 +66,7 @@ typedef struct s_data
 	t_color		c; //ceiling
 	t_pos		p; //player
 	t_cd		d; //cardinal direction
+	bool		door;
 }	t_data;
 
 /*UTILS*/

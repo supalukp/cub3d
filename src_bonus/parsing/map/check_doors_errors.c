@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 16:51:57 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/06 17:28:33 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 14:07:57 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,10 +48,11 @@ static int	check_door(t_map *m, int x, int y)
 	return (SUCCESS);
 }
 
-int	check_door_walls(t_map *m, int x, int y)
+int	check_door_walls(t_map *m, int x, int y, bool *door)
 {
 	char	c;
 
+	*door = true;
 	c = m->array[y][x];
 	if (check_map_walls(m, x, y) == ERROR)
 		return (display_map_error(m->array, DOOR_EDGE_ERROR));

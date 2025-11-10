@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:19 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 14:12:00 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,13 @@ static int	parse_map(t_data *data, int fd, char *cub, int start)
 		return (ERROR);
 	if (parse_player_pos(data->map.array, data) == ERROR)
 		return (ERROR);
-	if (check_map(&data->map, data->p.x, data->p.y) == ERROR)
+	if (check_map(&data->map, data->p.x, data->p.y, &data->door) == ERROR)
 		return (ERROR);
+	if (data->door == true && (!data->t.door))
+	{
+		clean_array(data->map.array);
+		return (display_err(MISSING_POS_ID, "D"));
+	}
 	return (SUCCESS);
 }
 
