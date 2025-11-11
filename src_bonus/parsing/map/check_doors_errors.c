@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_doors_errors.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 16:51:57 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/10 14:07:57 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:04:32 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

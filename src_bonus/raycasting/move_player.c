@@ -3,47 +3,62 @@
 /*                                                        :::      ::::::::   */
 /*   move_player.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 15:19:48 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:06:29 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting_bonus.h"
 
-/**
- * Function: check_able_to_move
- *
- * Checks if the player can move to a new position without colliding with walls.
- *
- * @param game pointer to the main game structure
- * @param new_x new x-coordinate
- * @param new_y new y-coordinate
- * @return true if the position is valid, false if blocked
- */
+
+static	bool	is_inside_door(t_game *game, int tile_x, int tile_y)
+{
+	int	player_map_x;
+	int	player_map_y;
+
+	player_map_x = game->player.x / game->tile_size;
+	player_map_y = game->player.y / game->tile_size;
+	if (player_map_x == tile_x && player_map_y == tile_y)
+		return (true);
+	return (false);
+}
+
+static bool	is_moveable_tile(t_game *game, int x, int y)
+{
+	char tile;
+	
+	tile = game->map[y][x];
+	if (tile == '1')
+		return (false);
+	if (tile == 'D' && !is_inside_door(game, x, y))
+		return (false);
+	return (true);
+}
+
 static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 {
 	int		tile_x;
 	int		tile_y;
 	double	wall_distance;
-
-	wall_distance = game->tile_size * 0.2;
+	
+	wall_distance = game->tile_size * 0.05;
 	tile_x = (int)((new_x + wall_distance) / game->tile_size);
 	tile_y = (int)((new_y) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1' || game->map[tile_y][tile_x] == 'D')
+	if (!is_moveable_tile(game, tile_x, tile_y))
 		return (false);
 	tile_x = (int)((new_x - wall_distance) / game->tile_size);
 	tile_y = (int)(new_y / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1' || game->map[tile_y][tile_x] == 'D')
+	if (!is_moveable_tile(game, tile_x, tile_y))
 		return (false);
 	tile_x = (int)((new_x) / game->tile_size);
 	tile_y = (int)((new_y + wall_distance) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1' || game->map[tile_y][tile_x] == 'D')
+	if (!is_moveable_tile(game, tile_x, tile_y))
 		return (false);
 	tile_x = (int)((new_x) / game->tile_size);
 	tile_y = (int)((new_y - wall_distance) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1' || game->map[tile_y][tile_x] == 'D')
+	if (!is_moveable_tile(game, tile_x, tile_y))
 		return (false);
 	return (true);
 }

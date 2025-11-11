@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_identifiers.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 20:31:12 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/10 13:42:56 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:04:36 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
