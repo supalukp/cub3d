@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 16:26:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:21:32 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ static void	subtract_fractional_part(t_wall *wall)
  */
 static void	tex_x_coordinate_point(t_game *game, t_wall *wall)
 {
-if (wall->wall_side == N || wall->wall_side == S)
+	if (wall->wall_side == N || wall->wall_side == S)
 	{
 		if (wall->door == true)
 			wall->tex_x = wall->hit_frac_x * game->textures[D].width;

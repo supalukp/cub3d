@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 14:56:22 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:31:57 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,8 @@ int	load_texture(t_game *game, t_data *data)
 		|| get_texture(game, &game->textures[E], data->t.east)
 		|| get_texture(game, &game->textures[S], data->t.south)
 		|| get_texture(game, &game->textures[W], data->t.west)
-		|| (data->door == true 
-		&& get_texture(game, &game->textures[4], data->t.door)))
+		|| (data->door == true
+			&& get_texture(game, &game->textures[4], data->t.door)))
 	{
 		return (ERROR);
 	}

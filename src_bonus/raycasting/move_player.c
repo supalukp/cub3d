@@ -3,46 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   move_player.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/11 16:06:29 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/11 16:24:24 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting_bonus.h"
-
-
-static	bool	is_inside_door(t_game *game, int tile_x, int tile_y)
-{
-	int	player_map_x;
-	int	player_map_y;
-
-	player_map_x = game->player.x / game->tile_size;
-	player_map_y = game->player.y / game->tile_size;
-	if (player_map_x == tile_x && player_map_y == tile_y)
-		return (true);
-	return (false);
-}
-
-static bool	is_moveable_tile(t_game *game, int x, int y)
-{
-	char tile;
-	
-	tile = game->map[y][x];
-	if (tile == '1')
-		return (false);
-	if (tile == 'D' && !is_inside_door(game, x, y))
-		return (false);
-	return (true);
-}
 
 static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 {
 	int		tile_x;
 	int		tile_y;
 	double	wall_distance;
-	
+
 	wall_distance = game->tile_size * 0.05;
 	tile_x = (int)((new_x + wall_distance) / game->tile_size);
 	tile_y = (int)((new_y) / game->tile_size);
