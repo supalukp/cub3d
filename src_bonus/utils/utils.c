@@ -6,11 +6,11 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 14:44:23 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 19:21:05 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing_bonus.h"
+#include "cub3d_bonus.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -72,4 +72,18 @@ unsigned int	rgb_to_hex(t_color c)
 	return (((unsigned int)(c.r & 0xFF) << 16) |
 		((unsigned int)(c.g & 0xFF) << 8) |
 		((unsigned int)(c.b & 0xFF)));
+}
+
+bool	is_closed_door(char c)
+{
+	if (c == 'D')
+		return (true);
+	return (false);
+}
+
+bool	is_opened_door(char c)
+{
+	if (c == 'd')
+		return (true);
+	return (false);
 }

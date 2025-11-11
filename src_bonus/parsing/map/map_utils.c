@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 15:17:19 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/06 17:24:26 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 18:21:37 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,6 @@ bool	is_player(char c)
 bool	is_map(char c)
 {
 	if (c == '0' || c == '1' || c == ' ')
-		return (true);
-	return (false);
-}
-
-bool	is_closed_door(char c)
-{
-	if (c == 'D')
 		return (true);
 	return (false);
 }

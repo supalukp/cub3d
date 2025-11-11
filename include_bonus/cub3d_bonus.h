@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 15:03:48 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 19:25:22 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,8 @@ typedef struct s_data
 void			*ft_realloc_char(void *ptr, size_t old_size, size_t new_size);
 int				ft_strcmp(const char *s1, const char *s2);
 unsigned int	rgb_to_hex(t_color c);
+bool			is_closed_door(char c);
+bool			is_opened_door(char c);
 
 /*DISPLAY*/
 void			display_array(char **array);

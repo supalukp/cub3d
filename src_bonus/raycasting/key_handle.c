@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:47 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 19:39:00 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ int	key_press(int keysym, t_game *game)
 		game->player.key_press_left = true;
 	if (keysym == XK_Right)
 		game->player.key_press_right = true;
+	if (keysym == XK_o)
+		game->key_press_o = true;
 	return (0);
 }
 

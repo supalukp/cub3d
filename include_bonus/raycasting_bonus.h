@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 15:47:33 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 13:20:45 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,11 @@
 # define WIDTH 1280
 # define HEIGHT 720
 # define FOV 66
+
+# define SE (M_PI / 4)
+# define SW (3 * (M_PI / 4))
+# define NW (5 * (M_PI / 4))
+# define NE (7 * (M_PI / 4))
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
 
@@ -105,6 +110,7 @@ typedef struct s_game
 	int				map_height;
 	int				floor_color;
 	int				ceiling_color;
+	bool			key_press_o; //door opening/closing
 }	t_game;
 
 /* init */
@@ -117,6 +123,9 @@ void	event_manage(t_game *game);
 int		key_press(int keysym, t_game *game);
 int		key_release(int keysym, t_game *game);
 void	move_player(t_player *player, t_game *game);
+
+/*doors*/
+void	manage_door(t_game *game);
 
 /* texture */
 int		load_texture(t_game *game, t_data *data);
@@ -136,7 +145,7 @@ void	ray_init(t_game *game, double ray_angle);
 void	raycasting(t_game *game);
 
 /* free */
-void	free_data(t_game *game);
+void	free_game(t_game *game);
 void	texture_free(t_game *game);
 int		err_texture_free(t_game *game);
 int		ft_close(t_game *game);

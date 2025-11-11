@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_init.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:04:44 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/10 17:57:03 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ void	game_init(t_game *game, t_data *data)
 	game->move_speed = game->tile_size * 0.05;
 	game->rotate_speed = M_PI / 120;
 	game->fov_radians = FOV * (M_PI / 180.0);
+	game->key_press_o = false;
 	player_init(game, data);
 	game->mlx_ptr = mlx_init();
 }

@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/10 13:55:13 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 19:26:02 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,6 @@ int		check_door_walls(t_map *m, int x, int y, bool *door);
 /*MAP UTILS*/
 bool	is_player(char c);
 bool	is_map(char c);
-bool	is_closed_door(char c);
 bool	is_wall(char c);
 int		check_above_wall(char c);
 
