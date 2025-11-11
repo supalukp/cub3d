@@ -2,7 +2,7 @@ NO ./textures/mazenorth_600.xpm
 SO ./textures/mazesouth_600.xpm
 WE ./textures/mazewest_600.xpm
 EA ./textures/mazeeast_600.xpm
-D ./textures/door.xpm
+D ./textures/dg_door.xpm
 
 C 186,225,255
 F 241,253,208

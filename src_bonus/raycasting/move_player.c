@@ -6,14 +6,14 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/11 16:06:29 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/11 16:14:54 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting_bonus.h"
 
 
-static	bool	is_inside_door(t_game *game, int tile_x, int tile_y)
+static bool	is_inside_door(t_game *game, int tile_x, int tile_y)
 {
 	int	player_map_x;
 	int	player_map_y;
