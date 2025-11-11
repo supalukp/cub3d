@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:47 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 15:50:22 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,32 @@ int	key_release(int keysym, t_game *game)
 	return (0);
 }
 
+int	button_release(int button, int x, int y, t_game *game)
+{
+	(void) game;
+	(void) x;
+	(void) y;
+	ft_printf("release\n");
+	if (button == 1)
+		ft_printf("clic gauche fin\n");
+	if (button == 3)
+		ft_printf("clic droit fin\n");
+	return (0);
+}
+
+int	button_press(int button, int x, int y, t_game *game)
+{
+	(void) game;
+	(void) x;
+	(void) y;
+	ft_printf("press\n");
+	if (button == 1)
+		ft_printf("clic gauche deb\n");
+	if (button == 3)
+		ft_printf("clic droit deb\n");
+	return (0);
+}
+
 /**
  * Function: event_manage
  *
@@ -81,4 +107,13 @@ void	event_manage(t_game *game)
 	mlx_hook(game->win_ptr, 17, 0, ft_close, game);
 	mlx_hook(game->win_ptr, 2, 1L << 0, key_press, game);
 	mlx_hook(game->win_ptr, 3, 1L << 1, key_release, game);
+	mlx_hook(game->win_ptr, 4, 1L << 2, button_press, game);
+	mlx_hook(game->win_ptr, 5, 1L << 3, button_release, game);
 }
+
+
+/*Evènement de type ButtonPress (souris):
+int funct(int button, int x, int y, void *param);
+
+Evènement de type MotionNotify (mouvement de la souris):
+int funct(int x, int y, void *param);*/

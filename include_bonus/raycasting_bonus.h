@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:49:45 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/11 15:44:18 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,8 @@ void	player_init(t_game *game, t_data *data);
 int		open_window(t_game *game);
 
 /* keypress*/
-void	event_manage(t_game *game);
+void event_manage(t_game *game);
+void NewFunction(t_game *game);
 int		key_press(int keysym, t_game *game);
 int		key_release(int keysym, t_game *game);
 void	move_player(t_player *player, t_game *game);
