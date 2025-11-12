@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 14:28:28 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 14:30:51 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/12 13:40:43 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	wall_tex_limit(int value, int max)
  * @param y Y coordinate in the texture
  * @return The color of the pixel as an unsigned int
  */
-static unsigned int	get_texture_color(t_img *texture, int x, int y)
+unsigned int	get_texture_color(t_img *texture, int x, int y)
 {
 	char	*pixel;
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_wall.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 14:40:03 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 15:53:38 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/12 14:02:50 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	wall_tex_limit(int value, int max)
  * @param y Y coordinate in the texture
  * @return The color of the pixel as an unsigned int
  */
-static unsigned int	get_texture_color(t_img *texture, int x, int y)
+unsigned int	get_texture_color(t_img *texture, int x, int y)
 {
 	char	*pixel;
 
