@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/12 15:16:27 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/12 21:44:29 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -167,6 +167,11 @@ long	get_current_time(void);
 int		sprite_init(t_game *game);
 void	update_frames(t_game *game, long duration);
 void	draw_torch(t_game *game);
+
+/* shadow */
+double  calculate_brightness_factor(double distance_to_wall, double max_distance);
+t_color convert_to_rgb(unsigned int hex_color);
+unsigned int modify_color_opacity(t_color tex_color, int shadow_color, double factor);
 
 /* free */
 void	free_game(t_game *game);
