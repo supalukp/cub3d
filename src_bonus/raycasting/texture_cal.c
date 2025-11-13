@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_cal.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/11 16:21:32 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 15:46:34 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,14 +92,16 @@ static void	tex_x_coordinate_point(t_game *game, t_wall *wall)
 		if (wall->door == true)
 			wall->tex_x = wall->hit_frac_x * game->textures[D].width;
 		else
-			wall->tex_x = wall->hit_frac_x * game->textures[wall->wall_side].width;
+			wall->tex_x = wall->hit_frac_x
+				* game->textures[wall->wall_side].width;
 	}
 	else
 	{
 		if (wall->door == true)
 			wall->tex_x = wall->hit_frac_y * game->textures[D].width;
 		else
-			wall->tex_x = wall->hit_frac_y * game->textures[wall->wall_side].width;
+			wall->tex_x = wall->hit_frac_y
+				* game->textures[wall->wall_side].width;
 	}
 	if ((wall->wall_side == S && game->ray.dir_y > 0) || (wall->wall_side == W
 			&& game->ray.dir_x < 0))

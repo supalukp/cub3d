@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 18:26:04 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/12 14:13:21 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	main(int argc, char **argv)
 		return (1);
 	ft_memset(&game, 0, sizeof(game));
 	game_init(&game, &data);
-	if (load_texture(&game, &data))
+	if (load_texture(&game, &data) || sprite_init(&game))
 		return (err_texture_free(&game));
 	open_window(&game);
 	event_manage(&game);

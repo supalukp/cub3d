@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_wall.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 14:40:03 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 15:53:38 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 13:47:29 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	wall_tex_limit(int value, int max)
  * @param y Y coordinate in the texture
  * @return The color of the pixel as an unsigned int
  */
-static unsigned int	get_texture_color(t_img *texture, int x, int y)
+unsigned int	get_texture_color(t_img *texture, int x, int y)
 {
 	char	*pixel;
 
@@ -39,12 +39,13 @@ static unsigned int	get_texture_color(t_img *texture, int x, int y)
 	return (*(unsigned int *)pixel);
 }
 
-void	draw_wall(t_game *game, t_wall *wall, int col)
+void	draw_wall(t_game *game, t_wall *wall, int col, double factor)
 {
-	t_img	*tex;
-	double	step;
-	double	tex_pos;
-	int		y;
+	t_img			*tex;
+	double			step;
+	double			tex_pos;
+	int				y;
+	unsigned int	color;
 
 	if (wall->door == true)
 		wall->wall_side = D;
@@ -58,8 +59,9 @@ void	draw_wall(t_game *game, t_wall *wall, int col)
 		{
 			wall->tex_y = wall_tex_limit((int)tex_pos, tex->height - 1);
 			tex_pos += step;
-			put_pixel(game, col, y, get_texture_color(tex, wall->tex_x,
-					wall->tex_y));
+			color = get_texture_color(tex, wall->tex_x, wall->tex_y);
+			color = color_with_shadow(color, 0, factor);
+			put_pixel(game, col, y, color);
 		}
 		y++;
 	}

@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 20:31:12 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/11 16:04:36 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/12 20:46:23 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,6 @@ void	init_textures(t_texture *t, bool *door)
 	t->east = NULL;
 	t->west = NULL;
 	t->door = NULL;
-	door = false;
+	if (door)
+		*door = false;
 }

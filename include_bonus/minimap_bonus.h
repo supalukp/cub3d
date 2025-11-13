@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minimap_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:30:27 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 16:39:17 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 16:06:26 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # define WALL_COLOR 0
 # define SPACE_COLOR 0xFFFFFF
 # define BG_COLOR 0xFF0000
+# define BG_MINI_PATH "./textures/dg_minimap_bg.xpm"
 
 typedef struct s_game	t_game;
 
@@ -44,6 +45,7 @@ struct s_minimap_bonus
 void	minimap_init(t_game *game);
 void	draw_square_from_center(int x, int y, int size, t_game *game);
 void	draw_line(t_game *game, int line_len, int color);
+void	draw_minimap_bg(t_game *game);
 void	minimap(t_game *game);
 
 #endif

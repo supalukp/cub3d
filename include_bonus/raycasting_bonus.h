@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/11 16:21:07 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 14:44:52 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@
 # define WIDTH 1280
 # define HEIGHT 720
 # define FOV 66
+# define TORCH_PATH "./textures/dg_torch_bg.xpm"
+# define SPRITE_BG 0xFF00FF
 
 # define SE (M_PI / 4)
 # define SW (3 * (M_PI / 4))
@@ -28,6 +30,7 @@
 # define NE (7 * (M_PI / 4))
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
+typedef struct s_sprites_bonus t_sprites_bonus;
 
 typedef struct s_img
 {
@@ -38,7 +41,7 @@ typedef struct s_img
 	int		endian;
 	int		width;
 	int		height;
-}	t_img;
+} t_img;
 
 typedef struct s_player
 {
@@ -89,6 +92,18 @@ typedef struct s_wall
 	int		tex_y;
 }	t_wall;
 
+typedef struct s_sprites_bonus
+{
+	int		total_frames;
+	int		frame_width;
+	int		frame_height;
+	int		current_frame;
+	long	last_time_frame;
+	int		current_x;
+	int		current_y;
+	t_img	img;
+}	t_sprites_bonus;
+
 typedef struct s_game
 {
 	void			*mlx_ptr;
@@ -100,6 +115,8 @@ typedef struct s_game
 	t_wall			wall;
 	t_img			textures[5]; // array of wall textures (N S E W D)
 	t_minimap_bonus	minimap;
+	t_sprites_bonus	sprite;
+	t_img			minimap_bg;
 	double			tile_size;
 	double			minimap_tile_size;
 	double			rotate_speed;
@@ -114,40 +131,54 @@ typedef struct s_game
 }	t_game;
 
 /* init */
-void	game_init(t_game *game, t_data *data);
-void	player_init(t_game *game, t_data *data);
-int		open_window(t_game *game);
+void			game_init(t_game *game, t_data *data);
+void			player_init(t_game *game, t_data *data);
+int				open_window(t_game *game);
 
 /* keypress*/
-void	event_manage(t_game *game);
-int		key_press(int keysym, t_game *game);
-int		key_release(int keysym, t_game *game);
-void	move_player(t_player *player, t_game *game);
+void			event_manage(t_game *game);
+int				key_press(int keysym, t_game *game);
+int				key_release(int keysym, t_game *game);
+void			move_player(t_player *player, t_game *game);
 
 /*doors*/
-void	manage_door(t_game *game);
+void			manage_door(t_game *game);
 
 /* texture */
-int		load_texture(t_game *game, t_data *data);
-void	texture_calculate(t_game *game);
-void	draw_wall(t_game *game, t_wall *wall, int col);
-int		wall_tex_limit(int value, int max);
+void			img_default(t_img *img);
+int				load_texture(t_game *game, t_data *data);
+void			texture_calculate(t_game *game);
+void			draw_wall(t_game *game, t_wall *wall, int col, double factor);
+int				wall_tex_limit(int value, int max);
+unsigned int	get_texture_color(t_img *texture, int x, int y);
 
 /* rendering */
-void	clean_window(t_game *game);
-void	put_pixel(t_game *game, int x, int y, int color);
-int		draw_all(t_game *game);
-void	draw_floor_and_ceiling(t_game *game,
-			int floor_color, int ceiling_color);
+void			clean_window(t_game *game);
+void			put_pixel(t_game *game, int x, int y, int color);
+int				draw_all(t_game *game);
+void			draw_floor_and_ceiling(t_game *game,
+					int floor_color, int ceiling_color);
 
 /* raycasting */
-void	ray_init(t_game *game, double ray_angle);
-void	raycasting(t_game *game);
+void			ray_init(t_game *game, double ray_angle);
+void			raycasting(t_game *game);
+
+/* sprite */
+long			get_current_time(void);
+int				sprite_init(t_game *game);
+void			update_frames(t_game *game, long duration);
+void			draw_torch(t_game *game);
+
+/* shadow */
+double			calculate_brightness_factor(double distance_to_wall, double max_distance);
+t_color			convert_to_rgb(unsigned int hex_color);
+unsigned int	color_with_shadow(unsigned int tex_hex,
+	unsigned int shadow_hex, double factor);
 
 /* free */
-void	free_game(t_game *game);
-void	texture_free(t_game *game);
-int		err_texture_free(t_game *game);
-int		ft_close(t_game *game);
+void			free_game(t_game *game);
+void			texture_free(t_game *game);
+int				err_texture_free(t_game *game);
+int				ft_close(t_game *game);
 
 #endif
