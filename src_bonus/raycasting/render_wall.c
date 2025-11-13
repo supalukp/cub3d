@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 14:40:03 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/12 21:59:30 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 04:46:41 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,13 +55,13 @@ void	draw_wall(t_game *game, t_wall *wall, int col)
 	step = 1.0 * tex->height / wall->wall_height;
 	tex_pos = (wall->start_point - HEIGHT / 2 + wall->wall_height / 2) * step;
 	y = wall->start_point;
+	factor = calculate_brightness_factor(game->ray.total_distance, 200);
 	while (y < wall->end_point)
 	{
 		if (y >= 0 && y < HEIGHT)
 		{
 			wall->tex_y = wall_tex_limit((int)tex_pos, tex->height - 1);
 			tex_pos += step;
-			factor = calculate_brightness_factor(game->ray.total_distance, 150);
 			color = get_texture_color(tex, wall->tex_x, wall->tex_y);
 			tex_color = convert_to_rgb(color); // store color in t_color
 			color = modify_color_opacity(tex_color, 0, factor); // call modify new color

@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:50:00 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/12 21:52:07 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 04:33:04 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,9 @@ t_color convert_to_rgb(unsigned int hex_color)
 {
     t_color color;
     
-    color.r = hex_color & 0xFF;
+    color.b = hex_color & 0xFF;
     color.g = (hex_color >> 8) & 0xFF;
-    color.b = (hex_color >> 16) & 0xFF;
+    color.r = (hex_color >> 16) & 0xFF;
     return (color);
 }
 
@@ -54,8 +54,8 @@ unsigned int modify_color_opacity(t_color tex_color, int shadow_color, double fa
     t_color shadow;
 
     shadow = convert_to_rgb(shadow_color);
-    tex_color.r  = (tex_color.r * factor) + (shadow.r * (1 - factor));
-    tex_color.g  = (tex_color.g * factor) + (shadow.g * (1 - factor));
-    tex_color.b  = (tex_color.b * factor) + (shadow.b * (1 - factor));
+    tex_color.r  = fmin(fmax((tex_color.r * factor) + (shadow.r * (1 - factor)), 0), 255);
+    tex_color.g  = fmin(fmax((tex_color.g * factor) + (shadow.g * (1 - factor)), 0), 255);
+    tex_color.b  = fmin(fmax((tex_color.b * factor) + (shadow.b * (1 - factor)), 0), 255);
     return (rgb_to_hex(tex_color));
 }
