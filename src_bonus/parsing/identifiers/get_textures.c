@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_textures.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/10 14:28:59 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 13:24:34 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 int	path_is_valid(char *path, char *id)
 {
 	int	fd;
-	
+
 	if (path[0] == '\0')
 		return (display_err(NO_PATH, id));
 	fd = open(path, O_RDONLY);

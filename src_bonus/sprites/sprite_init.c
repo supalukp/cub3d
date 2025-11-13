@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 11:18:18 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/12 15:51:22 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 13:21:42 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,15 @@
 
 static int	sprite_load(t_img *sprite, t_game *game)
 {
-	sprite->img = mlx_xpm_file_to_image(game->mlx_ptr, TORCH_PATH, &sprite->width, &sprite->height);
+	sprite->img = mlx_xpm_file_to_image(game->mlx_ptr, TORCH_PATH,
+			&sprite->width, &sprite->height);
 	if (!sprite->img)
 	{
 		display_err("Sprite sheet load failed", TORCH_PATH);
 		return (ERROR);
 	}
-	sprite->addr = mlx_get_data_addr(sprite->img, &sprite->bpp, &sprite->size_line, &sprite->endian);
+	sprite->addr = mlx_get_data_addr(sprite->img,
+			&sprite->bpp, &sprite->size_line, &sprite->endian);
 	return (SUCCESS);
 }
 

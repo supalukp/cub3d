@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 15:14:20 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/12 15:19:10 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 13:22:59 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	update_frames(t_game *game, long duration)
 {
-	t_sprites_bonus *sprite;
-	int	row;
-	int	col;
+	t_sprites_bonus	*sprite;
+	int				row;
+	int				col;
 
 	sprite = &game->sprite;
 	if (get_current_time() - sprite->last_time_frame >= duration)
@@ -26,7 +26,8 @@ void	update_frames(t_game *game, long duration)
 		col = sprite->current_frame % 4;
 		sprite->current_x = col * sprite->frame_width;
 		sprite->current_y = row * sprite->frame_height;
-		sprite->current_frame = (sprite->current_frame + 1) % sprite->total_frames;
+		sprite->current_frame = (sprite->current_frame + 1)
+			% sprite->total_frames;
 	}
 }
 
@@ -44,7 +45,8 @@ static void	render_scale_up(t_game *game, int color, int x, int y)
 		while (j < scale)
 		{
 			if (color != SPRITE_BG)
-				put_pixel(game, 600 + (x * scale) + i, 200 + (y * scale) +j, color);
+				put_pixel(game, 600 + (x * scale) + i, 200
+					+ (y * scale) + j, color);
 			j++;
 		}
 		i++;
@@ -65,7 +67,8 @@ void	draw_torch(t_game *game)
 		x = 0;
 		while (x < torch->frame_width)
 		{
-			color = get_texture_color(&torch->img, x + torch->current_x, y + torch->current_y);
+			color = get_texture_color(&torch->img,
+					x + torch->current_x, y + torch->current_y);
 			render_scale_up(game, color, x, y);
 			x++;
 		}

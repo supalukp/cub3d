@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 16:01:53 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 15:57:50 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,6 +141,7 @@ void	raycasting(t_game *game)
 	double	start_angle;
 	double	angle_step;
 	double	ray_angle;
+	double	brightness_factor;
 
 	col = 0;
 	start_angle = game->player.angle - (game->fov_radians / 2);
@@ -152,7 +153,9 @@ void	raycasting(t_game *game)
 		calculate_lenght_to_wall(game);
 		calculate_wall_height(game, ray_angle);
 		texture_calculate(game);
-		draw_wall(game, &game->wall, col);
+		brightness_factor = calculate_brightness_factor
+			(game->ray.total_distance, 200);
+		draw_wall(game, &game->wall, col, brightness_factor);
 		col++;
 	}
 }

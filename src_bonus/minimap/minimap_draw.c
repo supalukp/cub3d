@@ -6,12 +6,35 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 16:59:06 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 16:59:39 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 15:59:53 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minimap_bonus.h"
 #include "raycasting_bonus.h"
+
+void	draw_minimap_bg(t_game *game)
+{
+	t_img	*bg;
+	int		x;
+	int		y;
+	int		color;
+
+	bg = &game->minimap_bg;
+	y = 0;
+	while (y < 300)
+	{
+		x = 0;
+		while (x < 300)
+		{
+			color = get_texture_color(bg, x , y);
+			if (color != SPRITE_BG)
+				put_pixel(game, x, y, color);
+			x++;
+		}
+		y++;
+	}
+}
 
 void	draw_square_from_center(int x, int y, int size, t_game *game)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   display.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 18:35:51 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/10 14:25:20 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 13:26:09 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ void	display_data(t_data *data)
 		ft_printf("door bool is true\n");
 	}
 	else
-		ft_printf("door bool is false\n");	
+		ft_printf("door bool is false\n");
 	ft_printf("C: R: %d G: %d B: %d\n", data->c.r, data->c.g, data->c.b);
 	ft_printf("F: R: %d G: %d B: %d\n", data->f.r, data->f.g, data->f.b);
 	ft_printf("player: x: %d, y: %d, dir: %d\n", data->p.x, data->p.y, data->d);

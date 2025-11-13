@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/12 15:35:19 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 15:59:43 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ int	draw_all(t_game *game)
 	draw_floor_and_ceiling(game, game->floor_color, game->ceiling_color);
 	raycasting(game);
 	minimap(game);
+	draw_minimap_bg(game);
 	update_frames(game, 100);
 	draw_torch(game);
 	mlx_put_image_to_window(game->mlx_ptr, game->win_ptr,

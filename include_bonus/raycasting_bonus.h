@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/12 21:44:29 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 14:44:52 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,7 @@ typedef struct s_game
 	t_img			textures[5]; // array of wall textures (N S E W D)
 	t_minimap_bonus	minimap;
 	t_sprites_bonus	sprite;
+	t_img			minimap_bg;
 	double			tile_size;
 	double			minimap_tile_size;
 	double			rotate_speed;
@@ -130,53 +131,54 @@ typedef struct s_game
 }	t_game;
 
 /* init */
-void	game_init(t_game *game, t_data *data);
-void	player_init(t_game *game, t_data *data);
-int		open_window(t_game *game);
+void			game_init(t_game *game, t_data *data);
+void			player_init(t_game *game, t_data *data);
+int				open_window(t_game *game);
 
 /* keypress*/
-void	event_manage(t_game *game);
-int		key_press(int keysym, t_game *game);
-int		key_release(int keysym, t_game *game);
-void	move_player(t_player *player, t_game *game);
+void			event_manage(t_game *game);
+int				key_press(int keysym, t_game *game);
+int				key_release(int keysym, t_game *game);
+void			move_player(t_player *player, t_game *game);
 
 /*doors*/
-void	manage_door(t_game *game);
+void			manage_door(t_game *game);
 
 /* texture */
-void	img_default(t_img *img);
-int		load_texture(t_game *game, t_data *data);
-void	texture_calculate(t_game *game);
-void	draw_wall(t_game *game, t_wall *wall, int col);
-int		wall_tex_limit(int value, int max);
+void			img_default(t_img *img);
+int				load_texture(t_game *game, t_data *data);
+void			texture_calculate(t_game *game);
+void			draw_wall(t_game *game, t_wall *wall, int col, double factor);
+int				wall_tex_limit(int value, int max);
 unsigned int	get_texture_color(t_img *texture, int x, int y);
 
 /* rendering */
-void	clean_window(t_game *game);
-void	put_pixel(t_game *game, int x, int y, int color);
-int		draw_all(t_game *game);
-void	draw_floor_and_ceiling(t_game *game,
-			int floor_color, int ceiling_color);
+void			clean_window(t_game *game);
+void			put_pixel(t_game *game, int x, int y, int color);
+int				draw_all(t_game *game);
+void			draw_floor_and_ceiling(t_game *game,
+					int floor_color, int ceiling_color);
 
 /* raycasting */
-void	ray_init(t_game *game, double ray_angle);
-void	raycasting(t_game *game);
+void			ray_init(t_game *game, double ray_angle);
+void			raycasting(t_game *game);
 
 /* sprite */
-long	get_current_time(void);
-int		sprite_init(t_game *game);
-void	update_frames(t_game *game, long duration);
-void	draw_torch(t_game *game);
+long			get_current_time(void);
+int				sprite_init(t_game *game);
+void			update_frames(t_game *game, long duration);
+void			draw_torch(t_game *game);
 
 /* shadow */
-double  calculate_brightness_factor(double distance_to_wall, double max_distance);
-t_color convert_to_rgb(unsigned int hex_color);
-unsigned int modify_color_opacity(t_color tex_color, int shadow_color, double factor);
+double			calculate_brightness_factor(double distance_to_wall, double max_distance);
+t_color			convert_to_rgb(unsigned int hex_color);
+unsigned int	color_with_shadow(unsigned int tex_hex,
+	unsigned int shadow_hex, double factor);
 
 /* free */
-void	free_game(t_game *game);
-void	texture_free(t_game *game);
-int		err_texture_free(t_game *game);
-int		ft_close(t_game *game);
+void			free_game(t_game *game);
+void			texture_free(t_game *game);
+int				err_texture_free(t_game *game);
+int				ft_close(t_game *game);
 
 #endif

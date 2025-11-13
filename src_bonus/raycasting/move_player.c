@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   move_player.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/11 16:14:54 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 13:49:09 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting_bonus.h"
-
 
 static bool	is_inside_door(t_game *game, int tile_x, int tile_y)
 {
@@ -27,8 +26,8 @@ static bool	is_inside_door(t_game *game, int tile_x, int tile_y)
 
 static bool	is_moveable_tile(t_game *game, int x, int y)
 {
-	char tile;
-	
+	char	tile;
+
 	tile = game->map[y][x];
 	if (tile == '1')
 		return (false);
@@ -42,7 +41,7 @@ static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 	int		tile_x;
 	int		tile_y;
 	double	wall_distance;
-	
+
 	wall_distance = game->tile_size * 0.05;
 	tile_x = (int)((new_x + wall_distance) / game->tile_size);
 	tile_y = (int)((new_y) / game->tile_size);
