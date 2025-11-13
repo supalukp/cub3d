@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 16:44:07 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 17:05:44 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,6 @@
 # define FOV 66
 # define TORCH_PATH "./textures/dg_torch_bg.xpm"
 # define SPRITE_BG 0xFF00FF
-
-# define SE (M_PI / 4)
-# define SW (3 * (M_PI / 4))
-# define NW (5 * (M_PI / 4))
-# define NE (7 * (M_PI / 4))
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
 typedef struct s_sprites_bonus	t_sprites_bonus;
