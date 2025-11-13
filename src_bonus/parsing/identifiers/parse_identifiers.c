@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:04 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 14:37:32 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 static int	parse_texture(char **path, char c, int fd, char *id)
 {
-	if (read_bytes(fd, &c) == ERROR)
+	if (c != 'D' && read_bytes(fd, &c) == ERROR)
 		return (display_err(INVALID_ID, id));
-	if (c == id[1])
+	if ((c == 'D' && c == id[0]) || c == id[1])
 	{
 		if (read_bytes(fd, &c) == ERROR)
 			return (display_err(NO_PATH, id));
@@ -61,6 +61,8 @@ static int	parse_id(t_data *data, int fd, char c)
 		return (parse_texture(&data->t.east, c, fd, "EA"));
 	else if (c == 'W')
 		return (parse_texture(&data->t.west, c, fd, "WE"));
+	else if (c == 'D')
+		return (parse_texture(&data->t.door, c, fd, "D"));
 	else if (c == 'F')
 		return (parse_color(&data->f, c, fd, "F"));
 	else
@@ -83,8 +85,8 @@ static int	read_ids(t_data *data, int fd)
 			continue ;
 		if (c == '1' || c == '0')
 			break ;
-		if (c == 'N' || c == 'S' || c == 'W'
-			|| c == 'E' || c == 'F' || c == 'C')
+		if (c == 'N' || c == 'S' || c == 'W' || c == 'E'
+			|| c == 'D' || c == 'F' || c == 'C')
 		{
 			if (parse_id(data, fd, c) == ERROR)
 				return (ERROR);
@@ -101,7 +103,7 @@ int	parse_identifiers(t_data *data, int fd)
 	int	count;
 
 	count = 0;
-	init_textures(&data->t);
+	init_textures(&data->t, &data->door);
 	init_colors(&data->c, &data->f);
 	count = read_ids(data, fd);
 	if (count == ERROR)

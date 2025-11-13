@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 17:43:57 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:18:53 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 int	path_is_valid(char *path, char *id)
 {
 	int	fd;
-	
+
 	if (path[0] == '\0')
 		return (display_err(NO_PATH, id));
 	fd = open(path, O_RDONLY);
@@ -80,7 +80,7 @@ int	get_path(char **path, char c, int fd, char *id)
 	i = 0;
 	while (true)
 	{
-		if (read_bytes(fd, &(c)) == ERROR)
+		if (read_bytes(fd, &c) == ERROR)
 			break ;
 		if (c == '\n')
 			break ;

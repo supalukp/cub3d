@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:00:31 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:49:23 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/11 13:22:10 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ int	draw_all(t_game *game)
 
 	player = &game->player;
 	move_player(player, game);
+	manage_door(game);
 	clean_window(game);
 	draw_floor_and_ceiling(game, game->floor_color, game->ceiling_color);
 	raycasting(game);

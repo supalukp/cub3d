@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:44:00 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 16:17:40 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,7 @@ void	ray_init(t_game *game, double ray_angle)
 {
 	t_ray	*ray;
 
+	game->wall.door = false;
 	ray = &game->ray;
 	ray->r_x = game->player.x;
 	ray->r_y = game->player.y;

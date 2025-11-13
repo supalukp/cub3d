@@ -6,44 +6,34 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:24:24 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting_bonus.h"
 
-/**
- * Function: check_able_to_move
- *
- * Checks if the player can move to a new position without colliding with walls.
- *
- * @param game pointer to the main game structure
- * @param new_x new x-coordinate
- * @param new_y new y-coordinate
- * @return true if the position is valid, false if blocked
- */
 static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 {
 	int		tile_x;
 	int		tile_y;
 	double	wall_distance;
 
-	wall_distance = game->tile_size * 0.2;
+	wall_distance = game->tile_size * 0.05;
 	tile_x = (int)((new_x + wall_distance) / game->tile_size);
 	tile_y = (int)((new_y) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1')
+	if (!is_moveable_tile(game, tile_x, tile_y))
 		return (false);
 	tile_x = (int)((new_x - wall_distance) / game->tile_size);
 	tile_y = (int)(new_y / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1')
+	if (!is_moveable_tile(game, tile_x, tile_y))
 		return (false);
 	tile_x = (int)((new_x) / game->tile_size);
 	tile_y = (int)((new_y + wall_distance) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1')
+	if (!is_moveable_tile(game, tile_x, tile_y))
 		return (false);
 	tile_x = (int)((new_x) / game->tile_size);
 	tile_y = (int)((new_y - wall_distance) / game->tile_size);
-	if (game->map[tile_y][tile_x] == '1')
+	if (!is_moveable_tile(game, tile_x, tile_y))
 		return (false);
 	return (true);
 }

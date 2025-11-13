@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:44:17 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:31:57 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	texture_init(t_game *game)
 	int	i;
 
 	i = 0;
-	while (i < 4)
+	while (i < 5)
 	{
 		game->textures[i].img = NULL;
 		game->textures[i].addr = NULL;
@@ -53,7 +53,9 @@ int	load_texture(t_game *game, t_data *data)
 	if (get_texture(game, &game->textures[N], data->t.north)
 		|| get_texture(game, &game->textures[E], data->t.east)
 		|| get_texture(game, &game->textures[S], data->t.south)
-		|| get_texture(game, &game->textures[W], data->t.west))
+		|| get_texture(game, &game->textures[W], data->t.west)
+		|| (data->door == true
+			&& get_texture(game, &game->textures[4], data->t.door)))
 	{
 		return (ERROR);
 	}
@@ -70,6 +72,8 @@ void	texture_free(t_game *game)
 		mlx_destroy_image(game->mlx_ptr, game->textures[S].img);
 	if (game->textures[W].img)
 		mlx_destroy_image(game->mlx_ptr, game->textures[W].img);
+	if (game->textures[4].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[4].img);
 }
 
 int	err_texture_free(t_game *game)

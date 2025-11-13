@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/06 13:46:26 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 19:26:02 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PARSING_BONUS_H
 
 # include "cub3d_bonus.h"
-# include <stdbool.h>
 
 /*ERRORS*/
 # define MISSING_FILE "Missing .cub file"
@@ -23,8 +22,14 @@
 # define NO_MAP "Map does not exist"
 # define MAP_TOO_SMALL "Map is too small"
 # define WALL_ERROR "Map must be surrounded by walls"
+# define DOOR_EDGE_ERROR "A door cannot lead outside the map"
+# define MULTIPLE_DOORS "Multiple doors next to each other is not allowed"
+# define DOOR_WALLS_MISSING "A door must be surrounded by walls on each side"
+# define BLOCKED_DOOR "A door is blocked by a wall"
 # define NEWLINES_IN_MAP "Newlines inside the map"
-# define MAP_CHAR_ERROR "Map can contain N, E, S, W, 1, 0, D, d, space"
+# define MAP_CHAR_ERROR "Map can contain:\n - 1 for walls\n - 0 for movable \
+space\n - space for padding around the map\n - N, E, S or W for the player \
+position\n - D for doors"
 # define NO_PLAYER_POS "Player position not found. Use N, E, S or W."
 # define MULTIPLE_PLAYER "Multiple player position given"
 
@@ -63,7 +68,7 @@ int		parse_identifiers(t_data *data, int fd);
 
 /*INIT IDENTIFIERS*/
 void	init_colors(t_color *ceiling, t_color *floor);
-void	init_textures(t_texture *t);
+void	init_textures(t_texture *t, bool *door);
 
 /*CHECK ERROR IDENTIFIERS*/
 int		check_error_ids(t_data *data);
@@ -87,6 +92,16 @@ int		parse_player_pos(char **map, t_data *data);
 
 /*CHECK ERROR MAP*/
 int		check_error_map_size(int fd, int height, int width);
-int		check_map(t_map *m, int x, int y);
+int		check_map_walls(t_map *m, int x, int y);
+int		check_map(t_map *m, int x, int y, bool *door);
+
+/*CHECK ERROR DOORS*/
+int		check_door_walls(t_map *m, int x, int y, bool *door);
+
+/*MAP UTILS*/
+bool	is_player(char c);
+bool	is_map(char c);
+bool	is_wall(char c);
+int		check_above_wall(char c);
 
 #endif

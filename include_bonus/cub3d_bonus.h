@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:10:37 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/10 19:25:22 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <mlx.h>
 # include "../libft/libft.h"
+# include <stdbool.h>
 
 # define SUCCESS 0
 # define ERROR -1
@@ -32,6 +33,7 @@ typedef struct s_texture
 	char	*south;
 	char	*west;
 	char	*east;
+	char	*door;
 }	t_texture;
 
 typedef struct s_color
@@ -48,13 +50,14 @@ typedef struct s_pos
 	// int		z;
 }	t_pos; //2D position
 
-typedef enum e_cd
+typedef enum e_side
 {
 	N,
 	E,
 	S,
 	W,
-}	t_cd; //cardinal direction
+	D,
+}	t_side; //cardinal direction
 
 typedef struct s_data
 {
@@ -63,13 +66,16 @@ typedef struct s_data
 	t_color		f; //floor
 	t_color		c; //ceiling
 	t_pos		p; //player
-	t_cd		d; //cardinal direction
+	t_side		d; //cardinal direction
+	bool		door;
 }	t_data;
 
 /*UTILS*/
 void			*ft_realloc_char(void *ptr, size_t old_size, size_t new_size);
 int				ft_strcmp(const char *s1, const char *s2);
 unsigned int	rgb_to_hex(t_color c);
+bool			is_closed_door(char c);
+bool			is_opened_door(char c);
 
 /*DISPLAY*/
 void			display_array(char **array);

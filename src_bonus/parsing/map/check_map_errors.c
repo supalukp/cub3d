@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 18:37:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/06 13:46:02 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 13:53:24 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,6 @@ int	check_error_map_size(int fd, int height, int width)
 	return (SUCCESS);
 }
 
-static int	check_wall(char c)
-{
-	if (c == ' ')
-		return (ERROR);
-	return (SUCCESS);
-}
-
 /**
  * @brief Checks if a position in the map has valid walls around it
  * 
@@ -39,35 +32,28 @@ static int	check_wall(char c)
  * walkable areas ('0') are properly enclosed by walls ('1') and not adjacent
  * to void spaces.
  * */
-static int	check_map_walls(t_map *m, int x, int y)
+int	check_map_walls(t_map *m, int x, int y)
 {
 	char	**map;
 	int		xmax;
 	int		ymax;
 
 	map = m->array;
-	ymax = m->height;
-	xmax = m->width;
+	ymax = m->height - 1;
+	xmax = m->width - 1;
 	if (y == 0 || y >= ymax)
 		return (ERROR);
 	if (x == 0 || x >= xmax)
 		return (ERROR);
-	if (check_wall(map[y][x - 1]) == ERROR)
+	if (check_above_wall(map[y][x - 1]) == ERROR)
 		return (ERROR);
-	if (check_wall(map[y][x + 1]) == ERROR)
+	if (check_above_wall(map[y][x + 1]) == ERROR)
 		return (ERROR);
-	if (check_wall(map[y - 1][x]) == ERROR)
+	if (check_above_wall(map[y - 1][x]) == ERROR)
 		return (ERROR);
-	if (check_wall(map[y + 1][x]) == ERROR)
+	if (check_above_wall(map[y + 1][x]) == ERROR)
 		return (ERROR);
 	return (SUCCESS);
-}
-
-static int	is_player(char c)
-{
-	if (c == 'N' || c == 'S' || c == 'E' || c == 'W')
-		return (1);
-	return (0);
 }
 
 /**
@@ -78,7 +64,7 @@ static int	is_player(char c)
  * 2. Checking that all walkable areas ('0') are surrounded by walls or other
  * valid characters
  * 3. Verifying that only valid characters exist in the map ('1', '0', ' ')*/
-int	check_map(t_map *m, int x, int y)
+int	check_map(t_map *m, int x, int y, bool *door)
 {
 	char	**map;
 
@@ -90,14 +76,14 @@ int	check_map(t_map *m, int x, int y)
 		x = 0;
 		while (map[y][x])
 		{
-			if (map[y][x] == '0')
-			{
-				if (check_map_walls(m, x, y) == ERROR)
-					return (display_map_error(map, WALL_ERROR));
-			}
+			if (map[y][x] == '0' && check_map_walls(m, x, y) == ERROR)
+				return (display_map_error(map, WALL_ERROR));
+			else if (is_closed_door(map[y][x])
+				&& check_door_walls(m, x, y, door) == ERROR)
+				return (ERROR);
 			else if (is_player(map[y][x]))
 				return (display_map_error(map, MULTIPLE_PLAYER));
-			else if (map[y][x] != '1' && map[y][x] != ' '
+			else if (!is_map(map[y][x]) && !is_closed_door(map[y][x])
 				&& map[y][x] != '\n' && map[y][x] != '\0')
 				return (display_map_error(map, MAP_CHAR_ERROR));
 			x++;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_cal.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 14:40:46 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/11 16:21:32 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,14 +88,28 @@ static void	subtract_fractional_part(t_wall *wall)
 static void	tex_x_coordinate_point(t_game *game, t_wall *wall)
 {
 	if (wall->wall_side == N || wall->wall_side == S)
-		wall->tex_x = wall->hit_frac_x * game->textures[wall->wall_side].width;
+	{
+		if (wall->door == true)
+			wall->tex_x = wall->hit_frac_x * game->textures[D].width;
+		else
+			wall->tex_x = wall->hit_frac_x * game->textures[wall->wall_side].width;
+	}
 	else
-		wall->tex_x = wall->hit_frac_y * game->textures[wall->wall_side].width;
+	{
+		if (wall->door == true)
+			wall->tex_x = wall->hit_frac_y * game->textures[D].width;
+		else
+			wall->tex_x = wall->hit_frac_y * game->textures[wall->wall_side].width;
+	}
 	if ((wall->wall_side == S && game->ray.dir_y > 0) || (wall->wall_side == W
 			&& game->ray.dir_x < 0))
 	{
+		if (wall->door == true)
+			wall->wall_side = D;
 		wall->tex_x = game->textures[wall->wall_side].width - wall->tex_x - 1;
 	}
+	if (wall->door == true)
+		wall->wall_side = D;
 	wall->tex_x = wall_tex_limit((int)wall->tex_x,
 			game->textures[wall->wall_side].width - 1);
 }

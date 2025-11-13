@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_wall.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 14:40:03 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 14:40:24 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/10 15:53:38 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,8 @@ void	draw_wall(t_game *game, t_wall *wall, int col)
 	double	tex_pos;
 	int		y;
 
+	if (wall->door == true)
+		wall->wall_side = D;
 	tex = &game->textures[wall->wall_side];
 	step = 1.0 * tex->height / wall->wall_height;
 	tex_pos = (wall->start_point - HEIGHT / 2 + wall->wall_height / 2) * step;

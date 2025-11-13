@@ -6,13 +6,13 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 15:30:19 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:14 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 15:04:13 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing_bonus.h"
 
-static int	get_position(int x, int y, t_cd cd, t_data *data)
+static int	get_position(int x, int y, t_side cd, t_data *data)
 {
 	data->p.x = x;
 	data->p.y = y;

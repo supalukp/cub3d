@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 19:20:15 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 14:56:12 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 14:35:04 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ void	clean_textures(t_texture *t)
 		free(t->east);
 	if (t->west)
 		free(t->west);
+	if (t->door)
+		free(t->door);
 }
 
 int	clean_and_return(char **array, t_texture *t, int ret)

@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 18:35:51 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 14:44:21 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 16:33:35 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,13 @@ void	display_data(t_data *data)
 	display_string("SO", data->t.south);
 	display_string("WE", data->t.west);
 	display_string("EA", data->t.east);
+	if (data->door == true)
+	{
+		display_string("D", data->t.door);
+		ft_printf("door bool is true\n");
+	}
+	else
+		ft_printf("door bool is false\n");
 	ft_printf("C: R: %d G: %d B: %d\n", data->c.r, data->c.g, data->c.b);
 	ft_printf("F: R: %d G: %d B: %d\n", data->f.r, data->f.g, data->f.b);
 	ft_printf("player: x: %d, y: %d, dir: %d\n", data->p.x, data->p.y, data->d);

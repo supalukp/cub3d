@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minimap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:29:16 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 11:40:02 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/10 16:39:37 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,10 @@ int	get_object_color(t_game *game, int tile_x, int tile_y)
 		return (minimap->color_bg);
 	else if (game->map[tile_y][tile_x] == '1')
 		return (minimap->color_wall);
+	else if (game->map[tile_y][tile_x] == 'D')
+		return (minimap->color_door_closed);
+	else if (game->map[tile_y][tile_x] == 'd')
+		return (minimap->color_door_open);
 	else
 		return (minimap->color_space);
 }

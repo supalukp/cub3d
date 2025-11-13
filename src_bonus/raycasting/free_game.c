@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   free_data.c                                        :+:      :+:    :+:   */
+/*   free_game.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:38 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 18:30:23 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 int	ft_close(t_game *game)
 {
-	free_data(game);
+	free_game(game);
 	exit(0);
 }
 
-void	free_data(t_game *game)
+void	free_game(t_game *game)
 {
 	clean_array(game->data->map.array);
 	clean_textures(&game->data->t);
