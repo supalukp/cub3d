@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   key_handle.c                                       :+:      :+:    :+:   */
+/*   key_manage.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 19:39:00 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 16:30:31 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ int	key_release(int keysym, t_game *game)
  * @param game pointer to the main game structure
  * @return void
  */
-void	event_manage(t_game *game)
+void	key_manage(t_game *game)
 {
 	mlx_hook(game->win_ptr, 17, 0, ft_close, game);
 	mlx_hook(game->win_ptr, 2, 1L << 0, key_press, game);

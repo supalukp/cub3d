@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minimap_draw.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 16:59:06 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 15:59:53 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 16:47:55 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	draw_minimap_bg(t_game *game)
 		x = 0;
 		while (x < 300)
 		{
-			color = get_texture_color(bg, x , y);
+			color = get_texture_color(bg, x, y);
 			if (color != SPRITE_BG)
 				put_pixel(game, x, y, color);
 			x++;

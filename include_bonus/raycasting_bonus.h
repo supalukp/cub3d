@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 14:44:52 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 16:44:07 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@
 # define NE (7 * (M_PI / 4))
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
-typedef struct s_sprites_bonus t_sprites_bonus;
+typedef struct s_sprites_bonus	t_sprites_bonus;
 
 typedef struct s_img
 {
@@ -41,7 +41,7 @@ typedef struct s_img
 	int		endian;
 	int		width;
 	int		height;
-} t_img;
+}	t_img;
 
 typedef struct s_player
 {
@@ -56,6 +56,8 @@ typedef struct s_player
 	bool	key_press_d;
 	bool	key_press_left;
 	bool	key_press_right;
+	bool	mouse_click;
+	int		mouse_x;
 }	t_player;
 
 typedef struct s_ray
@@ -136,9 +138,25 @@ void			player_init(t_game *game, t_data *data);
 int				open_window(t_game *game);
 
 /* keypress*/
-void			event_manage(t_game *game);
+void			key_manage(t_game *game);
 int				key_press(int keysym, t_game *game);
 int				key_release(int keysym, t_game *game);
+
+/* mouse */
+void			button_manage(t_game *game);
+int				button_press(int button, int x, int y, t_game *game);
+int				button_release(int button, int x, int y, t_game *game);
+int				motion_notify(int x, int y, t_game *game);
+
+/* texture */
+void			img_default(t_img *img);
+int				load_texture(t_game *game, t_data *data);
+void			texture_calculate(t_game *game);
+void			draw_wall(t_game *game, t_wall *wall, int col, double factor);
+int				wall_tex_limit(int value, int max);
+unsigned int	get_texture_color(t_img *texture, int x, int y);
+
+/* movement */
 void			move_player(t_player *player, t_game *game);
 
 /*doors*/
@@ -151,6 +169,10 @@ void			texture_calculate(t_game *game);
 void			draw_wall(t_game *game, t_wall *wall, int col, double factor);
 int				wall_tex_limit(int value, int max);
 unsigned int	get_texture_color(t_img *texture, int x, int y);
+
+/* movement */
+void			move_player(t_player *player, t_game *game);
+bool			is_moveable_tile(t_game *game, int x, int y);
 
 /* rendering */
 void			clean_window(t_game *game);
@@ -170,10 +192,11 @@ void			update_frames(t_game *game, long duration);
 void			draw_torch(t_game *game);
 
 /* shadow */
-double			calculate_brightness_factor(double distance_to_wall, double max_distance);
+double			calculate_brightness_factor(double distance_to_wall,
+					double max_distance);
 t_color			convert_to_rgb(unsigned int hex_color);
 unsigned int	color_with_shadow(unsigned int tex_hex,
-	unsigned int shadow_hex, double factor);
+					unsigned int shadow_hex, double factor);
 
 /* free */
 void			free_game(t_game *game);

@@ -3,38 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   move_player.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 13:49:09 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 16:43:15 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting_bonus.h"
-
-static bool	is_inside_door(t_game *game, int tile_x, int tile_y)
-{
-	int	player_map_x;
-	int	player_map_y;
-
-	player_map_x = game->player.x / game->tile_size;
-	player_map_y = game->player.y / game->tile_size;
-	if (player_map_x == tile_x && player_map_y == tile_y)
-		return (true);
-	return (false);
-}
-
-static bool	is_moveable_tile(t_game *game, int x, int y)
-{
-	char	tile;
-
-	tile = game->map[y][x];
-	if (tile == '1')
-		return (false);
-	if (tile == 'D' && !is_inside_door(game, x, y))
-		return (false);
-	return (true);
-}
 
 static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 {
@@ -64,9 +40,11 @@ static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 
 static void	rotate_player(t_player *player, t_game *game)
 {
-	if (player->key_press_left)
+	if (player->key_press_left
+		|| (player->mouse_click && player->mouse_x < WIDTH / 2))
 		player->angle -= game->rotate_speed;
-	if (player->key_press_right)
+	if (player->key_press_right
+		|| (player->mouse_click && player->mouse_x > WIDTH / 2))
 		player->angle += game->rotate_speed;
 	if (player->angle > 2 * M_PI)
 		player->angle = 0;
