@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/11 15:44:18 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 15:57:55 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ typedef struct s_player
 	bool	key_press_d;
 	bool	key_press_left;
 	bool	key_press_right;
+	bool	mouse_click;
+	int		mouse_x;
 }	t_player;
 
 typedef struct s_ray
@@ -112,17 +114,24 @@ void	player_init(t_game *game, t_data *data);
 int		open_window(t_game *game);
 
 /* keypress*/
-void event_manage(t_game *game);
-void NewFunction(t_game *game);
+void	key_manage(t_game *game);
 int		key_press(int keysym, t_game *game);
 int		key_release(int keysym, t_game *game);
-void	move_player(t_player *player, t_game *game);
+
+/* mouse */
+void	button_manage(t_game *game);
+int		button_press(int button, int x, int y, t_game *game);
+int		button_release(int button, int x, int y, t_game *game);
+int		motion_notify(int x, int y, t_game *game);
 
 /* texture */
 int		load_texture(t_game *game, t_data *data);
 void	texture_calculate(t_game *game);
 void	draw_wall(t_game *game, t_wall *wall, int col);
 int		wall_tex_limit(int value, int max);
+
+/* movement */
+void	move_player(t_player *player, t_game *game);
 
 /* rendering */
 void	clean_window(t_game *game);

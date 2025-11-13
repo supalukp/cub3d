@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 10:21:59 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/06 13:29:36 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 15:46:05 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,5 +58,6 @@ void	player_init(t_game *game, t_data *data)
 	player->key_press_d = false;
 	player->key_press_left = false;
 	player->key_press_right = false;
+	player->mouse_click = false;
 	player->angle = set_angle(data->d);
 }

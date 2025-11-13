@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 14:43:55 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 16:01:39 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,9 +50,11 @@ static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 
 static void	rotate_player(t_player *player, t_game *game)
 {
-	if (player->key_press_left)
+	if (player->key_press_left
+		|| (player->mouse_click && player->mouse_x < WIDTH / 2))
 		player->angle -= game->rotate_speed;
-	if (player->key_press_right)
+	if (player->key_press_right
+		|| (player->mouse_click && player->mouse_x > WIDTH / 2))
 		player->angle += game->rotate_speed;
 	if (player->angle > 2 * M_PI)
 		player->angle = 0;
