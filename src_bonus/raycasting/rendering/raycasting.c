@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 15:57:50 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/14 17:04:36 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,25 @@ static bool	hit_wall(int x, int y, t_game *game)
 {
 	if (game->map[y][x] == 'D')
 	{
-		game->wall.door = true;
+		game->wall.door = 1;
 		return (true);
 	}
+	if (game->map[y][x] == 'd' && game->map[(int) game->ray.r_y / (int) game->tile_size][(int) game->ray.r_x / (int) game->tile_size] != 'd')
+	{
+		game->wall.door = 2;
+		return (true);
+	}
+	// if (game->map[y][x] == 'd' && game->map[(int) game->ray.r_y / (int) game->tile_size][(int) game->ray.r_x / (int) game->tile_size] == 'd')
+	// {
+	// 	game->wall.inside_door = 3;
+	// 	return (false);
+	// }
 	if (game->map[y][x] == '1')
 		return (true);
 	return (false);
 }
 
+#include <stdio.h>
 /**
  * Function: calculate_lenght_to_wall
  *
@@ -67,10 +78,18 @@ void	calculate_lenght_to_wall(t_game *game)
 			|| ray->map_y >= game->map_height)
 			break ;
 	}
-	if (ray->on_x_axis == true)
+	if (is_opened_door(game->map[ray->map_y][ray->map_x]) == true && is_inside_door(game, ray->map_x, ray->map_y))
+	{
+		if (ray->on_x_axis == true)
+			ray->total_distance = ray->first_dist_x;
+		else
+			ray->total_distance = ray->first_dist_y;
+	}
+	else if (ray->on_x_axis == true)
 		ray->total_distance = ray->first_dist_x - ray->one_unit_dist_x;
 	else
 		ray->total_distance = ray->first_dist_y - ray->one_unit_dist_y;
+	// printf("Total dist: %f\n", ray->total_distance);
 }
 
 /**
@@ -150,6 +169,7 @@ void	raycasting(t_game *game)
 	{
 		ray_angle = start_angle + (col * angle_step);
 		ray_init(game, ray_angle);
+		
 		calculate_lenght_to_wall(game);
 		calculate_wall_height(game, ray_angle);
 		texture_calculate(game);

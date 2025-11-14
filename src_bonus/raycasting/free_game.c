@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 16:45:27 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/14 14:40:45 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ void	texture_free(t_game *game)
 		mlx_destroy_image(game->mlx_ptr, game->textures[W].img);
 	if (game->textures[4].img)
 		mlx_destroy_image(game->mlx_ptr, game->textures[4].img);
+	if (game->textures[5].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[5].img);
 	if (game->sprite.img.img)
 		mlx_destroy_image(game->mlx_ptr, game->sprite.img.img);
 	if (game->minimap_bg.img)

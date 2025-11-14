@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/10 14:37:32 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 17:37:08 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 static int	parse_texture(char **path, char c, int fd, char *id)
 {
-	if (c != 'D' && read_bytes(fd, &c) == ERROR)
+	if (c != 'D' && c != 'd' && read_bytes(fd, &c) == ERROR)
 		return (display_err(INVALID_ID, id));
-	if ((c == 'D' && c == id[0]) || c == id[1])
+	if (((c == 'D' || c == 'd') && c == id[0]) || c == id[1])
 	{
 		if (read_bytes(fd, &c) == ERROR)
 			return (display_err(NO_PATH, id));
@@ -62,7 +62,9 @@ static int	parse_id(t_data *data, int fd, char c)
 	else if (c == 'W')
 		return (parse_texture(&data->t.west, c, fd, "WE"));
 	else if (c == 'D')
-		return (parse_texture(&data->t.door, c, fd, "D"));
+		return (parse_texture(&data->t.door_closed, c, fd, "D"));
+	else if (c == 'd')
+		return (parse_texture(&data->t.door_opened, c, fd, "d"));
 	else if (c == 'F')
 		return (parse_color(&data->f, c, fd, "F"));
 	else
@@ -86,7 +88,7 @@ static int	read_ids(t_data *data, int fd)
 		if (c == '1' || c == '0')
 			break ;
 		if (c == 'N' || c == 'S' || c == 'W' || c == 'E'
-			|| c == 'D' || c == 'F' || c == 'C')
+			|| c == 'D' || c == 'd' || c == 'F' || c == 'C')
 		{
 			if (parse_id(data, fd, c) == ERROR)
 				return (ERROR);

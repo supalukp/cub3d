@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/10 19:26:02 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 17:47:27 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 # define NEWLINES_IN_MAP "Newlines inside the map"
 # define MAP_CHAR_ERROR "Map can contain:\n - 1 for walls\n - 0 for movable \
 space\n - space for padding around the map\n - N, E, S or W for the player \
-position\n - D for doors"
+position\n - D and d for closed and opened doors"
 # define NO_PLAYER_POS "Player position not found. Use N, E, S or W."
 # define MULTIPLE_PLAYER "Multiple player position given"
 
@@ -103,5 +103,6 @@ bool	is_player(char c);
 bool	is_map(char c);
 bool	is_wall(char c);
 int		check_above_wall(char c);
+bool	is_door(char c);
 
 #endif

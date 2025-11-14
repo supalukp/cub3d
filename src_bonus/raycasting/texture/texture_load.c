@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 16:45:21 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 18:23:25 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,9 @@ int	load_texture(t_game *game, t_data *data)
 		|| get_texture(game, &game->textures[W], data->t.west)
 		|| get_texture(game, &game->minimap_bg, BG_MINI_PATH)
 		|| (data->door == true
-			&& get_texture(game, &game->textures[4], data->t.door)))
+			&& get_texture(game, &game->textures[4], data->t.door_closed))
+		|| (data->door == true
+			&& get_texture(game, &game->textures[5], data->t.door_opened)))
 	{
 		return (ERROR);
 	}

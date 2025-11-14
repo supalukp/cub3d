@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 17:05:44 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/14 15:39:09 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,8 +79,8 @@ typedef struct s_wall
 	int		wall_height; // wall height on screen
 	int		start_point; // start of vertical pixel to draw a wall
 	int		end_point; // finish point on vertical
-	t_side	wall_side; // N S W E D
-	bool	door;
+	t_side	wall_side; // N S W E D d
+	int		door;
 	double	hit_x;
 	double	hit_y;
 	double	hit_frac_x;
@@ -110,7 +110,7 @@ typedef struct s_game
 	t_ray			ray;
 	t_player		player;
 	t_wall			wall;
-	t_img			textures[5]; // array of wall textures (N S E W D)
+	t_img			textures[6]; // array of wall textures (N S E W D)
 	t_minimap_bonus	minimap;
 	t_sprites_bonus	sprite;
 	t_img			minimap_bg;
@@ -168,6 +168,7 @@ unsigned int	get_texture_color(t_img *texture, int x, int y);
 /* movement */
 void			move_player(t_player *player, t_game *game);
 bool			is_moveable_tile(t_game *game, int x, int y);
+bool			is_inside_door(t_game *game, int tile_x, int tile_y);
 
 /* rendering */
 void			clean_window(t_game *game);

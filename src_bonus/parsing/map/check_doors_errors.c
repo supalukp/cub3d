@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 16:51:57 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/13 16:41:40 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 17:40:08 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@ static int	check_multiple_doors(t_map *m, int x, int y)
 	char	**map;
 
 	map = m->array;
-	if (is_closed_door(map[y][x - 1]))
+	if (is_closed_door(map[y][x - 1]) || is_opened_door(map[y][x - 1]))
 		return (ERROR);
-	if (is_closed_door(map[y][x + 1]))
+	if (is_closed_door(map[y][x + 1]) || is_opened_door(map[y][x + 1]))
 		return (ERROR);
-	if (is_closed_door(map[y - 1][x]))
+	if (is_closed_door(map[y - 1][x]) || is_opened_door(map[y - 1][x]))
 		return (ERROR);
-	if (is_closed_door(map[y + 1][x]))
+	if (is_closed_door(map[y + 1][x]) || is_opened_door(map[y + 1][x]))
 		return (ERROR);
 	return (SUCCESS);
 }
