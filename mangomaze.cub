@@ -4,8 +4,8 @@ WE ./textures/mazewest_600.xpm
 EA ./textures/mazeeast_600.xpm
 D ./textures/dg_door.xpm
 
-C 186,225,255
-F 241,253,208
+C 2,0,12
+F 40,65,79
 
 1111111111111
 1E00D01000001
