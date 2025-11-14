@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 11:11:07 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/14 17:04:36 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/14 19:48:33 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,7 +169,6 @@ void	raycasting(t_game *game)
 	{
 		ray_angle = start_angle + (col * angle_step);
 		ray_init(game, ray_angle);
-		
 		calculate_lenght_to_wall(game);
 		calculate_wall_height(game, ray_angle);
 		texture_calculate(game);
