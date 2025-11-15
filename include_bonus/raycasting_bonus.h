@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/15 11:41:10 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/15 11:45:27 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@
 # define SPRITE_BG 0xFF00FF
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
-typedef struct s_sprites_bonus	t_sprites_bonus;
 
 typedef struct s_img
 {
@@ -42,8 +41,6 @@ typedef struct s_player
 {
 	double	x; // in pixel
 	double	y;
-	int		map_x;
-	int		map_y;
 	double	angle; // base on start direction (N S W E) on radian
 	bool	key_press_w;
 	bool	key_press_a;
