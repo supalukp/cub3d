@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 17:05:44 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/15 11:41:10 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 # define WIDTH 1280
 # define HEIGHT 720
 # define FOV 66
-# define TORCH_PATH "./textures/dg_torch_bg.xpm"
+# define TORCH_PATH "./textures/dungeon/dg_torch_bg.xpm"
 # define SPRITE_BG 0xFF00FF
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
@@ -115,7 +115,6 @@ typedef struct s_game
 	t_sprites_bonus	sprite;
 	t_img			minimap_bg;
 	double			tile_size;
-	double			minimap_tile_size;
 	double			rotate_speed;
 	double			move_speed;
 	double			fov_radians;

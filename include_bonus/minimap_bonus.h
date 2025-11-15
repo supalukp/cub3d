@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minimap_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:30:27 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 16:06:26 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/15 10:48:11 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # define WALL_COLOR 0
 # define SPACE_COLOR 0xFFFFFF
 # define BG_COLOR 0xFF0000
-# define BG_MINI_PATH "./textures/dg_minimap_bg.xpm"
+# define BG_MINI_PATH "./textures/dungeon/dg_minimap_bg.xpm"
 
 typedef struct s_game	t_game;
 

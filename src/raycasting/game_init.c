@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_init.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:02:16 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/15 11:40:30 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,8 @@ void	game_init(t_game *game, t_data *data)
 	game->floor_color = rgb_to_hex(data->f);
 	game->ceiling_color = rgb_to_hex(data->c);
 	game->tile_size = calculate_tile_size(game->map_width, game->map_height);
-	game->minimap_tile_size = game->tile_size / 3;
-	game->move_speed = game->tile_size * 0.03;
-	game->rotate_speed = M_PI / 180;
+	game->move_speed = game->tile_size * 0.08;
+	game->rotate_speed = M_PI / 45;
 	game->fov_radians = FOV * (M_PI / 180.0);
 	player_init(game, data);
 	game->mlx_ptr = mlx_init();
