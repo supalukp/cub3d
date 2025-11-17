@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   manage_door.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 13:19:49 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/14 16:38:39 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/17 13:20:46 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,9 @@ void	manage_door(t_game *game)
 
 	x = (int)(game->player.x / game->tile_size);
 	y = (int)(game->player.y / game->tile_size);
-	if (game->key_press_o == true)
+	if (game->player.key_press_o == true)
 	{
 		check_door_ahead(&game->map, x, y, game->player.angle);
-		game->key_press_o = false;
+		game->player.key_press_o = false;
 	}
 }
