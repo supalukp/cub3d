@@ -1,10 +1,10 @@
-F 76,76,76
-C 99,99,99
+C 2,1,21
+F 0,0,0
 
-NO textures/simonkraft/cobblestone.xpm
-SO textures/simonkraft/cobblestone_01.xpm
-WE textures/simonkraft/mossy_cobblestone1.xpm
-EA textures/simonkraft/cobblestone_02.xpm
+NO ./textures/dungeon/dg_wall_n.xpm
+SO ./textures/dungeon/dg_wall_s.xpm
+WE ./textures/dungeon/dg_wall_w.xpm
+EA ./textures/dungeon/dg_wall_e.xpm
 
 1111111111111111111
 10W1001001001000001

@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 13:34:48 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 15:00:10 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,6 @@ typedef struct s_game
 	t_wall		wall;
 	t_img		textures[4];
 	double		tile_size;
-	double		minimap_tile_size;
 	double		rotate_speed;
 	double		move_speed;
 	double		fov_radians;

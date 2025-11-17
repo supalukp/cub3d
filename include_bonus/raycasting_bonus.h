@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 14:25:05 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 15:02:35 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 # define WIDTH 1280
 # define HEIGHT 720
 # define FOV 66
-# define TORCH_PATH "./textures/dg_torch_bg.xpm"
+# define TORCH_PATH "./textures/dungeon/dg_torch_bg.xpm"
 # define SPRITE_BG 0xFF00FF
 # define KEY_S 115
 # define KEY_W 119
@@ -33,7 +33,6 @@
 # define KEY_ESC 65307
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
-typedef struct s_sprites_bonus	t_sprites_bonus;
 
 typedef struct s_img
 {
@@ -50,8 +49,6 @@ typedef struct s_player
 {
 	double	x; // in pixel
 	double	y;
-	int		map_x;
-	int		map_y;
 	double	angle; // base on start direction (N S W E) on radian
 	bool	key_press_w;
 	bool	key_press_a;
@@ -124,7 +121,6 @@ typedef struct s_game
 	t_sprites_bonus	sprite;
 	t_img			minimap_bg;
 	double			tile_size;
-	double			minimap_tile_size;
 	double			rotate_speed;
 	double			move_speed;
 	double			fov_radians;

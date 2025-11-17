@@ -1,12 +1,9 @@
-NO ./textures/dg_wall_n.xpm
-SO ./textures/dg_wall_s.xpm
-WE ./textures/dg_wall_w.xpm
-EA ./textures/dg_wall_e.xpm
-D ./textures/dg_door.xpm
-
-C 0,0,1
-F 0,0,0
-
+NO ./textures/monet/north.xpm
+SO ./textures/monet/south.xpm
+WE ./textures/monet/west.xpm
+EA ./textures/monet/east.xpm
+C 186,225,255
+F 241,253,208
         1111111111111111111111111
         1000000000110000000000001
         1011000001110000000000001
