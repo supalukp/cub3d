@@ -2,7 +2,8 @@ NO ./textures/maze/mazenorth_600.xpm
 SO ./textures/maze/mazesouth_600.xpm
 WE ./textures/maze/mazewest_600.xpm
 EA ./textures/maze/mazeeast_600.xpm
-D ./textures/dungeon/dg_door_red.xpm
+D ./textures/dungeon/dg_door_close.xpm
+d ./textures/dungeon/dg_door.xpm
 
 C 2,0,12
 F 40,65,79

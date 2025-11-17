@@ -2,7 +2,8 @@ NO ./textures/dungeon/dg_wall_n.xpm
 SO ./textures/dungeon/dg_wall_s.xpm
 WE ./textures/dungeon/dg_wall_w.xpm
 EA ./textures/dungeon/dg_wall_e.xpm
-D ./textures/dungeon/dg_door_red.xpm
+D ./textures/dungeon/dg_door_close.xpm
+d ./textures/dungeon/dg_door.xpm
 
 
 
