@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 13:32:21 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 13:59:37 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,29 @@ void	free_data(t_game *game)
 		mlx_destroy_display(game->mlx_ptr);
 	if (game->mlx_ptr)
 		free(game->mlx_ptr);
+}
+
+void	texture_free(t_game *game)
+{
+	if (game->textures[N].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[N].img);
+	if (game->textures[E].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[E].img);
+	if (game->textures[S].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[S].img);
+	if (game->textures[W].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[W].img);
+}
+
+int	texture_error_free(t_game *game)
+{
+	clean_array(game->data->map.array);
+	clean_textures(&game->data->t);
+	if (game->mlx_ptr)
+		mlx_destroy_display(game->mlx_ptr);
+	if (game->mlx_ptr)
+		free(game->mlx_ptr);
+	return (ERROR);
 }
 
 int	mlx_error_free(t_game *game)
