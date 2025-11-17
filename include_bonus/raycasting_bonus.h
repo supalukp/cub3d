@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/14 15:39:09 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/17 13:01:41 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,14 @@
 # define FOV 66
 # define TORCH_PATH "./textures/dg_torch_bg.xpm"
 # define SPRITE_BG 0xFF00FF
+# define KEY_S 115
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_D 100
+# define KEY_O 111
+# define KEY_RIGHT 65363
+# define KEY_LEFT 65361
+# define KEY_ESC 65307
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
 typedef struct s_sprites_bonus	t_sprites_bonus;
@@ -49,6 +57,7 @@ typedef struct s_player
 	bool	key_press_a;
 	bool	key_press_s;
 	bool	key_press_d;
+	bool	key_press_o;
 	bool	key_press_left;
 	bool	key_press_right;
 	bool	mouse_click;
@@ -124,7 +133,6 @@ typedef struct s_game
 	int				map_height;
 	int				floor_color;
 	int				ceiling_color;
-	bool			key_press_o; //door opening/closing
 }	t_game;
 
 /* init */
