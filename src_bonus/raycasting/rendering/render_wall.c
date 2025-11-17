@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 14:40:03 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 14:09:55 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 16:24:07 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	draw_wall(t_game *game, t_wall *wall, int col, double factor)
 			wall->tex_y = wall_tex_limit((int)tex_pos, tex->height - 1);
 			tex_pos += step;
 			color = get_texture_color(tex, wall->tex_x, wall->tex_y);
-			put_pixel(game, col, y, color_with_shadow(color, 0, factor));
+			put_pixel(game, col, y, color_with_brightness(color, factor));
 		}
 		y++;
 	}

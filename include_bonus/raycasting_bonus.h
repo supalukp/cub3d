@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 15:02:35 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 16:20:14 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,12 +194,10 @@ int				sprite_init(t_game *game);
 void			update_frames(t_game *game, long duration);
 void			draw_torch(t_game *game);
 
-/* shadow */
+/* brightness */
 double			calculate_brightness_factor(double distance_to_wall,
 					double max_distance);
-t_color			convert_to_rgb(unsigned int hex_color);
-unsigned int	color_with_shadow(unsigned int tex_hex,
-					unsigned int shadow_hex, double factor);
+unsigned int	color_with_brightness(unsigned int color, double factor);
 
 /* free */
 void			free_game(t_game *game);
