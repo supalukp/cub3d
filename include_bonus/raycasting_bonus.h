@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 13:41:06 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 14:25:05 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -172,6 +172,8 @@ void			texture_calculate(t_game *game);
 void			draw_wall(t_game *game, t_wall *wall, int col, double factor);
 int				wall_tex_limit(int value, int max);
 unsigned int	get_texture_color(t_img *texture, int x, int y);
+void			set_wall_direction(t_game *game);
+void			set_door_texture(t_wall *wall);
 
 /* movement */
 void			move_player(t_player *player, t_game *game);
@@ -188,6 +190,7 @@ void			draw_floor_and_ceiling(t_game *game,
 /* raycasting */
 void			ray_init(t_game *game, double ray_angle);
 void			raycasting(t_game *game);
+void			calculate_lenght_to_wall(t_game *game);
 
 /* sprite */
 long			get_current_time(void);
