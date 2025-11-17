@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 13:01:41 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 13:41:06 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,7 +136,7 @@ typedef struct s_game
 }	t_game;
 
 /* init */
-void			game_init(t_game *game, t_data *data);
+int				game_init(t_game *game, t_data *data);
 void			player_init(t_game *game, t_data *data);
 int				open_window(t_game *game);
 
@@ -205,7 +205,8 @@ unsigned int	color_with_shadow(unsigned int tex_hex,
 /* free */
 void			free_game(t_game *game);
 void			texture_free(t_game *game);
-int				err_texture_free(t_game *game);
+int				texture_error_free(t_game *game);
 int				ft_close(t_game *game);
+int				mlx_error_free(t_game *game);
 
 #endif

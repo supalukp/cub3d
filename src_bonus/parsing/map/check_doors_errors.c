@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_doors_errors.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 16:51:57 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/14 19:23:31 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 13:47:37 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,10 +50,10 @@ static int	check_door(t_map *m, int x, int y)
 
 int	check_door_walls(t_map *m, int x, int y, bool *door)
 {
-	// char	c;
+	char	c;
 
 	*door = true;
-	// c = m->array[y][x];
+	c = m->array[y][x];
 	if (check_map_walls(m, x, y) == ERROR)
 		return (display_map_error(m->array, DOOR_EDGE_ERROR));
 	if (check_multiple_doors(m, x, y) == ERROR)

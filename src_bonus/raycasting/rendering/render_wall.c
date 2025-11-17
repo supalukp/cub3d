@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_wall.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 14:40:03 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/14 16:14:11 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/17 13:46:15 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	draw_wall(t_game *game, t_wall *wall, int col, double factor)
 	double			tex_pos;
 	int				y;
 	unsigned int	color;
- 
+
 	if (wall->door == 1)
 		wall->wall_side = D;
 	if (wall->door == 2)
