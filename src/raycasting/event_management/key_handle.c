@@ -6,38 +6,36 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:59:49 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 12:53:57 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 12:52:59 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting.h"
-#include <math.h>
-#include <X11/keysym.h>
 
 /**
  * Function: key_press
  *
  * Handles key press events and updates player movement flags.
  *
- * @param keysym key code from X11
+ * @param keysym key code
  * @param game pointer to the main game structure
  * @return 0
  */
 int	key_press(int keysym, t_game *game)
 {
-	if (keysym == XK_Escape)
+	if (keysym == KEY_ESC)
 		ft_close(game);
-	if (keysym == XK_w)
+	if (keysym == KEY_W)
 		game->player.key_press_w = true;
-	if (keysym == XK_s)
+	if (keysym == KEY_S)
 		game->player.key_press_s = true;
-	if (keysym == XK_a)
+	if (keysym == KEY_A)
 		game->player.key_press_a = true;
-	if (keysym == XK_d)
+	if (keysym == KEY_D)
 		game->player.key_press_d = true;
-	if (keysym == XK_Left)
+	if (keysym == KEY_LEFT)
 		game->player.key_press_left = true;
-	if (keysym == XK_Right)
+	if (keysym == KEY_RIGHT)
 		game->player.key_press_right = true;
 	return (0);
 }
@@ -47,23 +45,23 @@ int	key_press(int keysym, t_game *game)
  *
  * Handles key release events and resets player movement flags.
  *
- * @param keysym key code from X11
+ * @param keysym key code
  * @param game pointer to the main game structure
  * @return 0
  */
 int	key_release(int keysym, t_game *game)
 {
-	if (keysym == XK_w)
+	if (keysym == KEY_W)
 		game->player.key_press_w = false;
-	if (keysym == XK_s)
+	if (keysym == KEY_S)
 		game->player.key_press_s = false;
-	if (keysym == XK_a)
+	if (keysym == KEY_A)
 		game->player.key_press_a = false;
-	if (keysym == XK_d)
+	if (keysym == KEY_D)
 		game->player.key_press_d = false;
-	if (keysym == XK_Left)
+	if (keysym == KEY_LEFT)
 		game->player.key_press_left = false;
-	if (keysym == XK_Right)
+	if (keysym == KEY_RIGHT)
 		game->player.key_press_right = false;
 	return (0);
 }

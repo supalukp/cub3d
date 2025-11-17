@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 17:54:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/10 14:12:00 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 18:01:26 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,15 @@ static int	parse_map(t_data *data, int fd, char *cub, int start)
 		return (ERROR);
 	if (check_map(&data->map, data->p.x, data->p.y, &data->door) == ERROR)
 		return (ERROR);
-	if (data->door == true && (!data->t.door))
+	if (data->door == true && (!data->t.door_closed))
 	{
 		clean_array(data->map.array);
 		return (display_err(MISSING_POS_ID, "D"));
+	}
+	if (data->door == true && (!data->t.door_opened))
+	{
+		clean_array(data->map.array);
+		return (display_err(MISSING_POS_ID, "d"));
 	}
 	return (SUCCESS);
 }

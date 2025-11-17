@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:48:01 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 16:41:02 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/17 13:55:18 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,10 +23,12 @@ int	main(int argc, char **argv)
 	if (parser(argc, argv, &data) == ERROR)
 		return (1);
 	ft_memset(&game, 0, sizeof(game));
-	game_init(&game, &data);
+	if (game_init(&game, &data))
+		return (mlx_error_free(&game));
 	if (load_texture(&game, &data) || sprite_init(&game))
-		return (err_texture_free(&game));
-	open_window(&game);
+		return (texture_error_free(&game));
+	if (open_window(&game))
+		return (mlx_error_free(&game));
 	key_manage(&game);
 	button_manage(&game);
 	mlx_loop_hook(game.mlx_ptr, draw_all, &game);

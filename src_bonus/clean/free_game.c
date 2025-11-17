@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free_game.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:50 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 16:45:27 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/17 13:43:49 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,15 @@ void	texture_free(t_game *game)
 		mlx_destroy_image(game->mlx_ptr, game->textures[W].img);
 	if (game->textures[4].img)
 		mlx_destroy_image(game->mlx_ptr, game->textures[4].img);
+	if (game->textures[5].img)
+		mlx_destroy_image(game->mlx_ptr, game->textures[5].img);
 	if (game->sprite.img.img)
 		mlx_destroy_image(game->mlx_ptr, game->sprite.img.img);
 	if (game->minimap_bg.img)
 		mlx_destroy_image(game->mlx_ptr, game->minimap_bg.img);
 }
 
-int	err_texture_free(t_game *game)
+int	texture_error_free(t_game *game)
 {
 	clean_array(game->data->map.array);
 	clean_textures(&game->data->t);
@@ -62,4 +64,10 @@ int	err_texture_free(t_game *game)
 	if (game->mlx_ptr)
 		free(game->mlx_ptr);
 	return (ERROR);
+}
+
+int	mlx_error_free(t_game *game)
+{
+	free_game(game);
+	return (1);
 }

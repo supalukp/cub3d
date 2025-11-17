@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/23 11:49:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/10 19:25:22 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 18:05:40 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ typedef struct s_texture
 	char	*south;
 	char	*west;
 	char	*east;
-	char	*door;
+	char	*door_closed;
+	char	*door_opened;
 }	t_texture;
 
 typedef struct s_color
@@ -57,6 +58,7 @@ typedef enum e_side
 	S,
 	W,
 	D,
+	d,
 }	t_side; //cardinal direction
 
 typedef struct s_data

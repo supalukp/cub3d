@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 17:05:44 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/17 14:25:05 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,14 @@
 # define FOV 66
 # define TORCH_PATH "./textures/dg_torch_bg.xpm"
 # define SPRITE_BG 0xFF00FF
+# define KEY_S 115
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_D 100
+# define KEY_O 111
+# define KEY_RIGHT 65363
+# define KEY_LEFT 65361
+# define KEY_ESC 65307
 
 typedef struct s_minimap_bonus	t_minimap_bonus;
 typedef struct s_sprites_bonus	t_sprites_bonus;
@@ -49,6 +57,7 @@ typedef struct s_player
 	bool	key_press_a;
 	bool	key_press_s;
 	bool	key_press_d;
+	bool	key_press_o;
 	bool	key_press_left;
 	bool	key_press_right;
 	bool	mouse_click;
@@ -79,8 +88,8 @@ typedef struct s_wall
 	int		wall_height; // wall height on screen
 	int		start_point; // start of vertical pixel to draw a wall
 	int		end_point; // finish point on vertical
-	t_side	wall_side; // N S W E D
-	bool	door;
+	t_side	wall_side; // N S W E D d
+	int		door;
 	double	hit_x;
 	double	hit_y;
 	double	hit_frac_x;
@@ -110,7 +119,7 @@ typedef struct s_game
 	t_ray			ray;
 	t_player		player;
 	t_wall			wall;
-	t_img			textures[5]; // array of wall textures (N S E W D)
+	t_img			textures[6]; // array of wall textures (N S E W D)
 	t_minimap_bonus	minimap;
 	t_sprites_bonus	sprite;
 	t_img			minimap_bg;
@@ -124,11 +133,10 @@ typedef struct s_game
 	int				map_height;
 	int				floor_color;
 	int				ceiling_color;
-	bool			key_press_o; //door opening/closing
 }	t_game;
 
 /* init */
-void			game_init(t_game *game, t_data *data);
+int				game_init(t_game *game, t_data *data);
 void			player_init(t_game *game, t_data *data);
 int				open_window(t_game *game);
 
@@ -164,10 +172,13 @@ void			texture_calculate(t_game *game);
 void			draw_wall(t_game *game, t_wall *wall, int col, double factor);
 int				wall_tex_limit(int value, int max);
 unsigned int	get_texture_color(t_img *texture, int x, int y);
+void			set_wall_direction(t_game *game);
+void			set_door_texture(t_wall *wall);
 
 /* movement */
 void			move_player(t_player *player, t_game *game);
 bool			is_moveable_tile(t_game *game, int x, int y);
+bool			is_inside_door(t_game *game, int tile_x, int tile_y);
 
 /* rendering */
 void			clean_window(t_game *game);
@@ -179,6 +190,7 @@ void			draw_floor_and_ceiling(t_game *game,
 /* raycasting */
 void			ray_init(t_game *game, double ray_angle);
 void			raycasting(t_game *game);
+void			calculate_lenght_to_wall(t_game *game);
 
 /* sprite */
 long			get_current_time(void);
@@ -196,7 +208,8 @@ unsigned int	color_with_shadow(unsigned int tex_hex,
 /* free */
 void			free_game(t_game *game);
 void			texture_free(t_game *game);
-int				err_texture_free(t_game *game);
+int				texture_error_free(t_game *game);
 int				ft_close(t_game *game);
+int				mlx_error_free(t_game *game);
 
 #endif

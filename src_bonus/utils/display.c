@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   display.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
+/*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 18:35:51 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/13 13:26:09 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/13 17:51:05 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,8 @@ void	display_data(t_data *data)
 	display_string("EA", data->t.east);
 	if (data->door == true)
 	{
-		display_string("D", data->t.door);
+		display_string("D", data->t.door_closed);
+		display_string("d", data->t.door_opened);
 		ft_printf("door bool is true\n");
 	}
 	else

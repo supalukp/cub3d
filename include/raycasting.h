@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 14:13:58 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:49:48 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 13:34:48 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,13 @@
 # define WIDTH 1280
 # define HEIGHT 720
 # define FOV 66
+# define KEY_S 115
+# define KEY_W 119
+# define KEY_A 97
+# define KEY_D 100
+# define KEY_RIGHT 65363
+# define KEY_LEFT 65361
+# define KEY_ESC 65307
 
 typedef struct s_img
 {
@@ -101,7 +108,7 @@ typedef struct s_game
 }	t_game;
 
 /* init */
-void	game_init(t_game *game, t_data *data);
+int		game_init(t_game *game, t_data *data);
 void	player_init(t_game *game, t_data *data);
 int		open_window(t_game *game);
 
@@ -131,7 +138,8 @@ void	raycasting(t_game *game);
 /* free */
 void	free_data(t_game *game);
 void	texture_free(t_game *game);
-int		err_texture_free(t_game *game);
+int		texture_error_free(t_game *game);
 int		ft_close(t_game *game);
+int		mlx_error_free(t_game *game);
 
 #endif

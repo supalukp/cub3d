@@ -6,41 +6,11 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 15:46:34 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 14:30:30 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "raycasting_bonus.h"
-
-/**
- * Function: set_wall_direction
- *
- * Check which wall side (N S E W) the ray hit.
- * This is used for textures rendering.
- *
- * @param game pointer to the main game structure
- * @return void
- */
-static void	set_wall_direction(t_game *game)
-{
-	t_ray	*ray;
-
-	ray = &game->ray;
-	if (ray->on_x_axis)
-	{
-		if (ray->dir_x > 0)
-			game->wall.wall_side = E;
-		else
-			game->wall.wall_side = W;
-	}
-	else
-	{
-		if (ray->dir_y > 0)
-			game->wall.wall_side = S;
-		else
-			game->wall.wall_side = N;
-	}
-}
 
 /**
  * Function: calculate_hit_point
@@ -75,6 +45,15 @@ static void	subtract_fractional_part(t_wall *wall)
 	wall->hit_frac_y = wall->hit_y - floor(wall->hit_y);
 }
 
+static void	mirror_wall(t_game *game, t_wall *wall)
+{
+	if ((wall->wall_side == N && game->ray.dir_y > 0) || (wall->wall_side == E
+			&& game->ray.dir_x < 0))
+	{
+		wall->tex_x = game->textures[wall->wall_side].width - wall->tex_x - 1;
+	}
+}
+
 /**
  * Function: texture_coordinate_point
  *
@@ -89,29 +68,26 @@ static void	tex_x_coordinate_point(t_game *game, t_wall *wall)
 {
 	if (wall->wall_side == N || wall->wall_side == S)
 	{
-		if (wall->door == true)
+		if (wall->door == 1)
 			wall->tex_x = wall->hit_frac_x * game->textures[D].width;
+		else if (wall->door == 2)
+			wall->tex_x = wall->hit_frac_x * game->textures[d].width;
 		else
 			wall->tex_x = wall->hit_frac_x
 				* game->textures[wall->wall_side].width;
 	}
 	else
 	{
-		if (wall->door == true)
+		if (wall->door == 1)
 			wall->tex_x = wall->hit_frac_y * game->textures[D].width;
+		else if (wall->door == 2)
+			wall->tex_x = wall->hit_frac_y * game->textures[d].width;
 		else
 			wall->tex_x = wall->hit_frac_y
 				* game->textures[wall->wall_side].width;
 	}
-	if ((wall->wall_side == S && game->ray.dir_y > 0) || (wall->wall_side == W
-			&& game->ray.dir_x < 0))
-	{
-		if (wall->door == true)
-			wall->wall_side = D;
-		wall->tex_x = game->textures[wall->wall_side].width - wall->tex_x - 1;
-	}
-	if (wall->door == true)
-		wall->wall_side = D;
+	set_door_texture(wall);
+	mirror_wall(game, wall);
 	wall->tex_x = wall_tex_limit((int)wall->tex_x,
 			game->textures[wall->wall_side].width - 1);
 }

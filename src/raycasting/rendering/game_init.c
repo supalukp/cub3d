@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:57:13 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 15:02:16 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 13:39:07 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,9 @@ static double	calculate_tile_size(int map_width, int map_height)
 	player position, and init MLX.
  *
  * @param game pointer to the main game structure
- * @return void
+ * @return int
  */
-void	game_init(t_game *game, t_data *data)
+int	game_init(t_game *game, t_data *data)
 {
 	game->data = data;
 	game->map = data->map.array;
@@ -52,11 +52,14 @@ void	game_init(t_game *game, t_data *data)
 	game->ceiling_color = rgb_to_hex(data->c);
 	game->tile_size = calculate_tile_size(game->map_width, game->map_height);
 	game->minimap_tile_size = game->tile_size / 3;
-	game->move_speed = game->tile_size * 0.03;
-	game->rotate_speed = M_PI / 180;
+	game->move_speed = game->tile_size * 0.08;
+	game->rotate_speed = M_PI / 45;
 	game->fov_radians = FOV * (M_PI / 180.0);
 	player_init(game, data);
 	game->mlx_ptr = mlx_init();
+	if (!game->mlx_ptr)
+		return (ERROR);
+	return (SUCCESS);
 }
 
 /**
@@ -73,6 +76,8 @@ int	open_window(t_game *game)
 	if (!game->win_ptr)
 		return (ERROR);
 	game->mlx_img.img = mlx_new_image(game->mlx_ptr, WIDTH, HEIGHT);
+	if (!game->mlx_img.img)
+		return (ERROR);
 	game->mlx_img.addr = mlx_get_data_addr(game->mlx_img.img,
 			&game->mlx_img.bpp, &game->mlx_img.size_line,
 			&game->mlx_img.endian);

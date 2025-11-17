@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 14:30:53 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 14:32:26 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,16 +29,16 @@ static void	set_wall_direction(t_game *game)
 	if (ray->on_x_axis)
 	{
 		if (ray->dir_x > 0)
-			game->wall.wall_side = E;
-		else
 			game->wall.wall_side = W;
+		else
+			game->wall.wall_side = E;
 	}
 	else
 	{
 		if (ray->dir_y > 0)
-			game->wall.wall_side = S;
-		else
 			game->wall.wall_side = N;
+		else
+			game->wall.wall_side = S;
 	}
 }
 
@@ -91,7 +91,7 @@ static void	tex_x_coordinate_point(t_game *game, t_wall *wall)
 		wall->tex_x = wall->hit_frac_x * game->textures[wall->wall_side].width;
 	else
 		wall->tex_x = wall->hit_frac_y * game->textures[wall->wall_side].width;
-	if ((wall->wall_side == S && game->ray.dir_y > 0) || (wall->wall_side == W
+	if ((wall->wall_side == N && game->ray.dir_y > 0) || (wall->wall_side == E
 			&& game->ray.dir_x < 0))
 	{
 		wall->tex_x = game->textures[wall->wall_side].width - wall->tex_x - 1;
