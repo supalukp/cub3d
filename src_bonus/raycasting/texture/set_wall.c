@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 14:22:09 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 14:23:43 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 14:29:16 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,16 +29,16 @@ void	set_wall_direction(t_game *game)
 	if (ray->on_x_axis)
 	{
 		if (ray->dir_x > 0)
-			game->wall.wall_side = E;
-		else
 			game->wall.wall_side = W;
+		else
+			game->wall.wall_side = E;
 	}
 	else
 	{
 		if (ray->dir_y > 0)
-			game->wall.wall_side = S;
-		else
 			game->wall.wall_side = N;
+		else
+			game->wall.wall_side = S;
 	}
 }
 

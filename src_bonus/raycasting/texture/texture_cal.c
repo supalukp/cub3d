@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 14:23:36 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/17 14:30:30 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ static void	subtract_fractional_part(t_wall *wall)
 
 static void	mirror_wall(t_game *game, t_wall *wall)
 {
-	if ((wall->wall_side == S && game->ray.dir_y > 0) || (wall->wall_side == W
+	if ((wall->wall_side == N && game->ray.dir_y > 0) || (wall->wall_side == E
 			&& game->ray.dir_x < 0))
 	{
 		wall->tex_x = game->textures[wall->wall_side].width - wall->tex_x - 1;
