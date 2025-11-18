@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 14:28:28 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/12 13:40:43 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/18 13:21:36 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,21 @@ unsigned int	get_texture_color(t_img *texture, int x, int y)
 	return (*(unsigned int *)pixel);
 }
 
+/**
+ * Function: draw_wall
+ *
+ * Draws a vertical slice of a wall on the screen with proper texture mapping.
+ * The function maps the wall texture to the height of the wall slice and
+ * draws each pixel from the start point to the end point on a given column.
+ *
+ * step = how much to move in the texture for each pixel drawn on the screen
+ * Texture height: 64 px, Wall height : 128 px, step = 0.5
+ *
+ * @param game Pointer to the game structure
+ * @param wall Pointer to the wall structure containing wall height,
+ * start/end points, and texture info
+ * @param col The screen column (x coordinate) where the wall slice will be drawn
+ */
 void	draw_wall(t_game *game, t_wall *wall, int col)
 {
 	t_img	*tex;

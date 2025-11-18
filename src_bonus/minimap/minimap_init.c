@@ -6,13 +6,24 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/06 16:33:26 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/13 14:40:49 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/18 13:28:33 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minimap_bonus.h"
 #include "raycasting_bonus.h"
 
+/**
+ * Function: minimap_init
+ *
+ * Initialize all parameters for the minimap, including size, colors, scaling,
+ * and the player's position on the map.
+ *
+ *
+ *
+ * @param game Pointer to the main game structure containing player and map data
+ * @return void
+ */
 void	minimap_init(t_game *game)
 {
 	t_minimap_bonus	*minimap;

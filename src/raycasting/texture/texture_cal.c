@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 14:08:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 14:32:26 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/18 12:56:20 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,10 @@ static void	set_wall_direction(t_game *game)
 /**
  * Function: calculate_hit_point
  *
- * Calculate the exact point where the ray hits the wall in world coordinates.
+ * Calculate the exact point where the ray hits the wall.
+ * ex. wall->hit_x = 5.3558 in map coordinate (1 unit)
+ * This hit point will be subtract by floor(hit_x)
+ * to get the fractional part (5.3558 - 5 = 0.3558) = ~35%
  *
  * @param game Pointer to the main game structure
  * @param ray Pointer to the ray structure
@@ -80,6 +83,9 @@ static void	subtract_fractional_part(t_wall *wall)
  *
  * Convert the hit ratio into the corresponding texture X coordinate.
  * Fixed wall mirror effect.
+ * ex. hit_frace * tex.width = 0.3558 * 600;
+ * to know where to start getting texture
+ * wall_tex_limit is check that tex_x must be between 0 - tex.width - 1
  *
  * @param game Pointer to the main game structure
  * @param wall Pointer to the wall structure
