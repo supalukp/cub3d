@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/13 16:00:34 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/18 11:49:39 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,7 @@ static int	realloc_path(char ***path, size_t *size, size_t i)
 		new_size = (*size) * 2;
 		tmp_path = ft_realloc_char(**path, *size, new_size);
 		if (!tmp_path)
-		{
-			free(**path);
 			return (ERROR);
-		}
 		ft_memset(tmp_path + (*size), '\0', new_size - (*size) + 1);
 		**path = tmp_path;
 		*size = new_size;

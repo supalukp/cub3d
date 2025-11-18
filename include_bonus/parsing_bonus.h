@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/07 13:17:13 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/13 17:47:27 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/18 11:38:22 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # define MISSING_FILE "Missing .cub file"
 # define WRONG_EXTENSION "file extension must be .cub"
 
+# define MAP_ALLOC "map allocation failed"
 # define NO_MAP "Map does not exist"
 # define MAP_TOO_SMALL "Map is too small"
 # define WALL_ERROR "Map must be surrounded by walls"

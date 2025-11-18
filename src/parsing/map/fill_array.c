@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:18:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 11:28:17 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/18 11:50:22 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,20 +70,16 @@ static int	alloc_map(int height, int width, char ***array)
 	i = -1;
 	*array = malloc(sizeof(char *) * (height + 1));
 	if (!*array)
-	{
-		perror("Error\nMalloc");
-		return (ERROR);
-	}
+		return (display_err(MAP_ALLOC, "Malloc"));
 	while (++i < height)
 	{
 		(*array)[i] = malloc(sizeof(char) * (width + 1));
 		if (!(*array)[i])
 		{
-			perror("Error\nMalloc");
 			while (--i >= 0)
 				free((*array)[i]);
 			free(*array);
-			return (ERROR);
+			return (display_err(MAP_ALLOC, "Malloc"));
 		}
 		ft_memset((*array)[i], ' ', width);
 		(*array)[i][width] = '\0';
