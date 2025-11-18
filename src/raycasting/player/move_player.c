@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 12:52:33 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/04 13:02:22 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/18 10:41:12 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
  * Function: check_able_to_move
  *
  * Checks if the player can move to a new position without colliding with walls.
+ * Check 4 sides from center of the player to have some small space between
+ * the player and the wall.
  *
  * @param game pointer to the main game structure
  * @param new_x new x-coordinate
@@ -28,7 +30,7 @@ static	bool	check_able_to_move(t_game *game, double new_x, double new_y)
 	int		tile_y;
 	double	wall_distance;
 
-	wall_distance = game->tile_size * 0.2;
+	wall_distance = game->tile_size * 0.05;
 	tile_x = (int)((new_x + wall_distance) / game->tile_size);
 	tile_y = (int)((new_y) / game->tile_size);
 	if (game->map[tile_y][tile_x] == '1')
