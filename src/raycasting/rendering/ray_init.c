@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:00:37 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/07 14:59:46 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/18 11:00:30 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ static void	calculate_first_dist(t_game *game)
  * or horizontal (for not devide by 0).
  * double/float fabs(double/float) : absolute value of
  * floating-point number (for non negative number)
- *
+ * ex. if dir_x is large means the ray moves quickly along X
  * @param game pointer to the main game structure
  * @return void
  */
