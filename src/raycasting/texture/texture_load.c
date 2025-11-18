@@ -6,7 +6,7 @@
 /*   By: spunyapr <spunyapr@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:36:11 by spunyapr          #+#    #+#             */
-/*   Updated: 2025/11/17 13:59:06 by spunyapr         ###   ########.fr       */
+/*   Updated: 2025/11/18 10:22:53 by spunyapr         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,6 @@ int	get_texture(t_game *game, t_img *texture, char *path)
 	}
 	texture->addr = mlx_get_data_addr(texture->img, &texture->bpp,
 			&texture->size_line, &texture->endian);
-	texture->width = 600;
-	texture->height = 600;
 	return (0);
 }
 
