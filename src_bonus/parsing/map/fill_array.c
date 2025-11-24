@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:18:56 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/18 11:53:37 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/24 11:12:18 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ static int	fill_array_lines(t_map *map, int fd, int i, int *start)
 	while (j <= map->width)
 	{
 		if (read_bytes(fd, &c) == ERROR)
-			break ;
+			return (display_map_error(map->array, READ_ERROR));
 		if (*start > 0)
 		{
 			if (c == '\n')
@@ -108,7 +108,7 @@ static int	fill_array_lines(t_map *map, int fd, int i, int *start)
 			continue ;
 		if (i > 0 && c == '\n' && j == 0)
 			return (display_map_error(map->array, NEWLINES_IN_MAP));
-		if (c == '\n')
+		if (c == '\n' || c == '\0')
 			break ;
 		map->array[i][j] = c;
 		j++;

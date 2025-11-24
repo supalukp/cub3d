@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:41:55 by eelissal          #+#    #+#             */
-/*   Updated: 2025/10/31 12:04:09 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/24 11:49:41 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,9 @@ int	read_bytes(int fd, char *c)
 	ssize_t	bytes;
 
 	bytes = read(fd, c, 1);
-	if (bytes <= 0)
+	if (bytes == -1)
 		return (ERROR);
+	if (bytes == 0)
+		*c = '\0';
 	return (SUCCESS);
 }

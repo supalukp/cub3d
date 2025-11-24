@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:40:03 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/13 17:37:08 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/24 11:21:46 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 
 static int	parse_texture(char **path, char c, int fd, char *id)
 {
-	if (c != 'D' && c != 'd' && read_bytes(fd, &c) == ERROR)
+	if ((c != 'D' && c != 'd' && read_bytes(fd, &c) == ERROR) || c == '\0')
 		return (display_err(INVALID_ID, id));
 	if (((c == 'D' || c == 'd') && c == id[0]) || c == id[1])
 	{
-		if (read_bytes(fd, &c) == ERROR)
+		if (read_bytes(fd, &c) == ERROR || c == '\0')
 			return (display_err(NO_PATH, id));
 		if (c == ' ')
 		{
@@ -37,7 +37,7 @@ static int	parse_texture(char **path, char c, int fd, char *id)
 
 static int	parse_color(t_color *rgb, char c, int fd, char *id)
 {
-	if (read_bytes(fd, &c) == ERROR)
+	if (read_bytes(fd, &c) == ERROR || c == '\0')
 		return (display_err(COLOR_MISSING, id));
 	if (c == ' ')
 	{
@@ -80,12 +80,12 @@ static int	read_ids(t_data *data, int fd)
 	while (true)
 	{
 		if (read_bytes(fd, &c) == ERROR)
-			break ;
+			return (display_err(READ_ERROR, NULL));
 		if (c == '\n')
 			count++;
 		if (c == ' ' || c == '\n')
 			continue ;
-		if (c == '1' || c == '0')
+		if (c == '1' || c == '0' || c == '\0')
 			break ;
 		if (c == 'N' || c == 'S' || c == 'W' || c == 'E'
 			|| c == 'D' || c == 'd' || c == 'F' || c == 'C')

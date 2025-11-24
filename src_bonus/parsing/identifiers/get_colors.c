@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 15:18:37 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/04 16:57:10 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/24 11:42:43 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,8 @@ static int	handle_space_with_nb(int fd, char *id, char nb[4], char *c)
 		while (nb[0])
 		{
 			if (read_bytes(fd, &tmp) == ERROR)
-				break ;
-			if (tmp == ',' || tmp == '\n')
+				return (display_err(READ_ERROR, id));
+			if (tmp == ',' || tmp == '\n' || tmp == '\0')
 				break ;
 			else if (tmp != ' ')
 				return (display_err(SPACE_IN_NB, id));
@@ -95,7 +95,7 @@ int	get_color(t_color *rgb, char c, int fd, char *id)
 	while (true)
 	{
 		if (read_bytes(fd, &c) == ERROR)
-			return (get_each_color(nb, rgb, &i, id));
+			return (display_err(READ_ERROR, id));
 		if (handle_space_with_nb(fd, id, nb, &c) == ERROR)
 			return (ERROR);
 		if (c == ' ')
@@ -106,7 +106,7 @@ int	get_color(t_color *rgb, char c, int fd, char *id)
 				return (ERROR);
 			continue ;
 		}
-		if (c == '\n')
+		if (c == '\n' || c == '\0')
 			return (get_each_color(nb, rgb, &i, id));
 		if (copy_digits(nb, &i, c, id) == ERROR)
 			return (ERROR);

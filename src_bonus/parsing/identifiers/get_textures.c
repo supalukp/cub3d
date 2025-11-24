@@ -6,7 +6,7 @@
 /*   By: eelissal <eelissal@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 14:35:30 by eelissal          #+#    #+#             */
-/*   Updated: 2025/11/18 11:52:42 by eelissal         ###   ########lyon.fr   */
+/*   Updated: 2025/11/24 11:09:20 by eelissal         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,8 +78,8 @@ int	get_path(char **path, char c, int fd, char *id)
 	while (true)
 	{
 		if (read_bytes(fd, &c) == ERROR)
-			break ;
-		if (c == '\n')
+			return (display_err(READ_ERROR, id));
+		if (c == '\n' || c == '\0')
 			break ;
 		if (c == ' ' && i == 0)
 			continue ;
